@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<title>Herramientas Fertilab</title>
+<link rel="icon" href="shared/logo.webp">
+<link rel="apple-touch-icon" href="shared/logo.webp">
+<link rel="stylesheet" href="shared/fonts.css">
+<style>
+:root{--bg:#fff;--ink:#1d2b44;--mute:#5b6b85;--line:#d3e2f3;--field:#eaf2fb;--deep:#2558a7;--sky:#5fb4e3;--acc:#1f6fc0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line);padding:22px max(5vw,16px)}
+.ttl{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.ttl img{height:38px;width:auto;padding-right:18px;border-right:1px solid var(--line);flex:none}
+h1{margin:0;font-family:Lora,Georgia,serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.1;background:linear-gradient(90deg,var(--deep),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(14px,2vw,24px)}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;color:inherit;text-decoration:none;background:var(--field);border:1px solid transparent;border-radius:24px;padding:22px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.app:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,88,167,.12)}
+.ic{grid-row:span 3;width:64px;height:64px;border-radius:18px;background:var(--bg);color:var(--deep);display:grid;place-items:center}
+.ic svg{width:38px;height:38px}
+.app b{font-size:19px;font-weight:600;line-height:1.25}
+.app span{font-size:15px;color:var(--mute)}
+.app .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.app .v{font-size:13px;white-space:nowrap}
+.app .go{font-size:14px;font-weight:500;color:#fff;background:var(--deep);border-radius:999px;padding:6px 16px;white-space:nowrap}
+.dl{display:inline-block;margin-top:22px;font-size:14px;color:var(--acc)}
+footer{max-width:1240px;margin:0 auto;padding:6px max(5vw,16px) 22px;text-align:center}
+.langs{display:inline-flex;border:1px solid var(--sky);border-radius:999px;overflow:hidden}
+.langs button{min-height:40px;min-width:58px;border:0;border-right:1px solid var(--line);background:var(--bg);font-weight:500;font-size:14px;color:var(--acc)}
+.langs button:last-child{border-right:0}.langs button[aria-pressed=true]{background:var(--deep);color:#fff}
+.ver{margin-top:8px;font-size:13px;color:var(--mute)}
+.ver a{font-weight:600;color:var(--ink)}
+@media(max-width:600px){header{padding:12px 14px}.ttl img{height:24px;padding-right:0;border-right:0}h1{font-size:26px}header p{font-size:14px}
+ main{padding:14px 12px}.app{padding:16px;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;border-radius:18px}.ic{width:52px;height:52px;border-radius:14px}.ic svg{width:30px;height:30px}.app b{font-size:17px}.app span{font-size:14px}
+ .dl{display:none}footer{padding:0 12px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl"><img src="shared/logo.webp" alt="Fertilab Barcelona" width="109" height="38"><h1 id="t-title">Herramientas</h1></div>
+  <p id="t-intro">Elige una herramienta. Funcionan en el móvil y en el ordenador; no guardan datos de pacientes.</p>
+</header>
+<main>
+  <div class="grid" id="grid"><a class="app" data-id="gestacion" href="apps/gestacion/?v=1.4"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 19h34M16 6v8M32 6v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M24 36s-7-4.2-7-8.6a3.6 3.6 0 0 1 7-1.3 3.6 3.6 0 0 1 7 1.3C31 31.8 24 36 24 36z" fill="currentColor"/></svg></div><b>Calculadora de gestación</b><span>Semanas de embarazo, fecha probable de parto y fechas de los controles a partir de la FUR, la punción o la transferencia.</span><div class="ft"><span class="v">v1.4 · 10/12/2026</span><span class="go">Abrir →</span></div></a><a class="app" data-id="medicacion" href="apps/medicacion/?v=1.13"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 15v10l7 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><b>¿A qué hora tomar la medicación?</b><span>Cuenta hacia atrás desde el procedimiento y da el día y la hora de cada toma.</span><div class="ft"><span class="v">v1.13 · 11/12/2026</span><span class="go">Abrir →</span></div></a></div>
+  <a class="dl" id="t-dl" href="dist/eines-fertilab.html" download>Descargar versión sin conexión</a>
+</main>
+<footer>
+  <div class="langs" role="group" aria-label="Idioma / Language" id="langs">
+    <button type="button" data-l="es">ESP</button><button type="button" data-l="ca">CAT</button><button type="button" data-l="en">ENG</button><button type="button" data-l="fr">FR</button><button type="button" data-l="it">ITA</button>
+  </div>
+  <div class="ver">Central v2.0 · 15/12/2026 · <a href="mailto:xavier.costa@fertilab.org">XCA</a></div>
+</footer>
+<script>
+{
+const APPS=[{"id": "gestacion", "lkey": "gestCalc.lang", "name": {"es": "Calculadora de gestación", "ca": "Calculadora de gestació", "en": "Pregnancy calculator", "fr": "Calculateur de grossesse", "it": "Calcolatore della gravidanza"}, "desc": {"es": "Semanas de embarazo, fecha probable de parto y fechas de los controles a partir de la FUR, la punción o la transferencia.", "ca": "Setmanes d’embaràs, data probable de part i dates dels controls a partir de la DUR, la punció o la transferència.", "en": "Weeks of pregnancy, due date and check-up dates from the LMP, egg retrieval or embryo transfer.", "fr": "Terme, date prévue d’accouchement et dates des examens à partir de la DDR, de la ponction ou du transfert.", "it": "Settimane di gravidanza, data presunta del parto e date dei controlli dall’UM, dal pick-up o dal transfer."}}, {"id": "medicacion", "lkey": "medTiming.lang", "name": {"es": "¿A qué hora tomar la medicación?", "ca": "A quina hora prendre la medicació?", "en": "What time to take the medication?", "fr": "À quelle heure prendre les médicaments ?", "it": "A che ora prendere i farmaci?"}, "desc": {"es": "Cuenta hacia atrás desde el procedimiento y da el día y la hora de cada toma.", "ca": "Compta enrere des del procediment i dona el dia i l’hora de cada presa.", "en": "Counts back from the procedure to give the day and time of each dose.", "fr": "Compte à rebours depuis l’intervention : jour et heure de chaque prise.", "it": "Conta all’indietro dalla procedura e indica giorno e ora di ogni assunzione."}}],T={"es": {"title": "Herramientas", "open": "Abrir", "back": "Herramientas", "dev": "Desarrollado por", "close": "Cerrar", "intro_offline": "Elige una herramienta. Todas van dentro de este archivo y funcionan sin conexión.", "intro": "Elige una herramienta. Funcionan en el móvil y en el ordenador; no guardan datos de pacientes.", "download": "Descargar versión sin conexión"}, "ca": {"title": "Eines", "open": "Obrir", "back": "Eines", "dev": "Desenvolupat per", "close": "Tancar", "intro_offline": "Tria una eina. Totes van dins d’aquest fitxer i funcionen sense connexió.", "intro": "Tria una eina. Funcionen al mòbil i a l’ordinador; no desen dades de pacients.", "download": "Descarregar versió sense connexió"}, "en": {"title": "Tools", "open": "Open", "back": "Tools", "dev": "Developed by", "close": "Close", "intro_offline": "Choose a tool. They are all inside this file and work offline.", "intro": "Choose a tool. They work on phone and computer and store no patient data.", "download": "Download offline version"}, "fr": {"title": "Outils", "open": "Ouvrir", "back": "Outils", "dev": "Développé par", "close": "Fermer", "intro_offline": "Choisissez un outil. Ils sont tous dans ce fichier et fonctionnent hors ligne.", "intro": "Choisissez un outil. Ils fonctionnent sur mobile et ordinateur et n’enregistrent aucune donnée de patient.", "download": "Télécharger la version hors ligne"}, "it": {"title": "Strumenti", "open": "Apri", "back": "Strumenti", "dev": "Sviluppato da", "close": "Chiudi", "intro_offline": "Scegli uno strumento. Sono tutti in questo file e funzionano offline.", "intro": "Scegli uno strumento. Funzionano su telefono e computer e non salvano dati dei pazienti.", "download": "Scarica la versione offline"}},HKEY='hubFertilab.lang',$=id=>document.getElementById(id);
+let lang='es';try{const s=localStorage.getItem(HKEY);if(T[s])lang=s}catch(e){}
+function render(){
+  const x=T[lang];document.documentElement.lang=lang;
+  $('t-title').textContent=x.title;$('t-intro').textContent=x.intro;$('t-dl').textContent=x.download;
+  APPS.forEach(a=>{const c=document.querySelector('.app[data-id="'+a.id+'"]');if(!c)return;
+    c.querySelector('b').textContent=a.name[lang];c.querySelector('span').textContent=a.desc[lang];c.querySelector('.go').textContent=x.open+' →'});
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  try{localStorage.setItem(HKEY,lang);APPS.forEach(a=>localStorage.setItem(a.lkey,lang))}catch(e){}
+}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){lang=b.dataset.l;render()}});
+render();
+}
+</script>
+</body>
+</html>

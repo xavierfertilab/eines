@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Construeix la web d'eines (GitHub Pages) i la versió sense connexió a partir de:
+  catalog.json      → quines apps hi ha, en quin ordre, textos i icona (el «patch panel»)
+  src/apps/<id>.html → l'HTML de cada app tal com surt del seu artifact
+
+Genera:
+  index.html                 → la central (enllaça a cada app)
+  apps/<id>/index.html       → cada app, amb les fonts compartides i un botó «← Menú»
+  shared/fonts.css, shared/logo.webp → peces comunes
+  dist/eines-fertilab.html   → tot en un sol fitxer, per a l'ordinador o Android sense connexió
+
+Ús: python3 tools/build.py
+"""
+import base64, datetime, html, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import bundle  # constructor del fitxer únic (sense connexió)
+
+P = lambda *a: os.path.join(ROOT, *a)
+FONT_RE = re.compile(r"<style>\s*/\* Fuentes incrustadas.*?</style>", re.S)
+LOGO_RE = re.compile(r'<img src="(data:image/[^"]+)" alt="Fertilab[^"]*"[^>]*>')
+VER_RE = re.compile(r"v\d+\.\d+ · \d{2}/\d{2}/\d{4}")
+
+BACK = ('<a href="../../" id="__menu" style="position:fixed;left:12px;bottom:12px;z-index:9999;display:flex;align-items:center;'
+        'gap:6px;padding:9px 16px;border-radius:999px;background:#2558a7;color:#fff;font:500 14px Poppins,system-ui,sans-serif;'
+        'text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Menú</a><style>body{padding-bottom:64px}</style>')
+
+def main():
+    cat = json.load(open(P("catalog.json"), encoding="utf-8"))
+    apps = [a for a in cat["apps"] if a.get("visible", True) and a.get("zone", "public") == "public"]
+    T = cat["central"]["texts"]
+    cver = cat["central"]["version"]
+    today = datetime.date.today().strftime("%d/%m/%Y")
+    fonts_css = logo_uri = None
+    for a in apps:
+        h = open(P("src", "apps", a["id"] + ".html"), encoding="utf-8").read()
+        m = VER_RE.search(h); a["ver"] = m.group(0) if m else ""
+        f = FONT_RE.search(h)
+        if f:
+            if fonts_css is None:
+                fonts_css = re.sub(r"^<style>|</style>$", "", f.group(0).strip()).strip()
+            h = h.replace(f.group(0), '<link rel="stylesheet" href="../../shared/fonts.css">')
+        lg = LOGO_RE.search(h)
+        if lg and logo_uri is None:
+            logo_uri = lg.group(1)
+        h = re.sub(r"</body>", BACK + "</body>", h, count=1, flags=re.I)
+        os.makedirs(P("apps", a["id"]), exist_ok=True)
+        open(P("apps", a["id"], "index.html"), "w", encoding="utf-8").write(h)
+    if fonts_css:
+        open(P("shared", "fonts.css"), "w", encoding="utf-8").write(fonts_css + "\n")
+    if logo_uri:
+        mime, b64 = re.match(r"data:(image/[\w+]+);base64,(.*)", logo_uri, re.S).groups()
+        ext = {"image/webp": "webp", "image/png": "png", "image/jpeg": "jpg"}.get(mime, "img")
+        open(P("shared", "logo." + ext), "wb").write(base64.b64decode(b64))
+        logo_file = "shared/logo." + ext
+    else:
+        logo_file = ""
+
+    x = T["es"]
+    cards = "".join(
+        f'<a class="app" data-id="{a["id"]}" href="apps/{a["id"]}/?v={re.sub(r"[^0-9.]", "", a["ver"].split(" ")[0])}">'
+        f'<div class="ic">{bundle.ICONS[a["icon"]]}</div><b>{html.escape(a["name"]["es"])}</b>'
+        f'<span>{html.escape(a["desc"]["es"])}</span><div class="ft"><span class="v">{html.escape(a["ver"])}</span>'
+        f'<span class="go">{x["open"]} →</span></div></a>' for a in apps)
+    js_apps = [{k: a[k] for k in ("id", "lkey", "name", "desc")} for a in apps]
+    page = (WEB.replace("__CARDS__", cards).replace("__TTL__", x["title"]).replace("__INTRO__", x["intro"])
+            .replace("__DL__", x["download"]).replace("__LOGO__", logo_file)
+            .replace("__VER__", f"Central v{cver} · {today}")
+            .replace("__APPS__", json.dumps(js_apps, ensure_ascii=False)).replace("__T__", json.dumps(T, ensure_ascii=False)))
+    open(P("index.html"), "w", encoding="utf-8").write(page)
+
+    # Versió sense connexió (un sol fitxer)
+    bundle.APPS = apps
+    bundle.T = {l: dict(t, intro=t["intro_offline"]) for l, t in T.items()}
+    bundle.main(P("src", "apps"), P("dist", "eines-fertilab.html"), cver)
+    print("central v" + cver, [(a["id"], a["ver"]) for a in apps])
+
+WEB = r'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<title>Herramientas Fertilab</title>
+<link rel="icon" href="__LOGO__">
+<link rel="apple-touch-icon" href="__LOGO__">
+<link rel="stylesheet" href="shared/fonts.css">
+<style>
+:root{--bg:#fff;--ink:#1d2b44;--mute:#5b6b85;--line:#d3e2f3;--field:#eaf2fb;--deep:#2558a7;--sky:#5fb4e3;--acc:#1f6fc0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line);padding:22px max(5vw,16px)}
+.ttl{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.ttl img{height:38px;width:auto;padding-right:18px;border-right:1px solid var(--line);flex:none}
+h1{margin:0;font-family:Lora,Georgia,serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.1;background:linear-gradient(90deg,var(--deep),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(14px,2vw,24px)}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;color:inherit;text-decoration:none;background:var(--field);border:1px solid transparent;border-radius:24px;padding:22px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.app:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,88,167,.12)}
+.ic{grid-row:span 3;width:64px;height:64px;border-radius:18px;background:var(--bg);color:var(--deep);display:grid;place-items:center}
+.ic svg{width:38px;height:38px}
+.app b{font-size:19px;font-weight:600;line-height:1.25}
+.app span{font-size:15px;color:var(--mute)}
+.app .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.app .v{font-size:13px;white-space:nowrap}
+.app .go{font-size:14px;font-weight:500;color:#fff;background:var(--deep);border-radius:999px;padding:6px 16px;white-space:nowrap}
+.dl{display:inline-block;margin-top:22px;font-size:14px;color:var(--acc)}
+footer{max-width:1240px;margin:0 auto;padding:6px max(5vw,16px) 22px;text-align:center}
+.langs{display:inline-flex;border:1px solid var(--sky);border-radius:999px;overflow:hidden}
+.langs button{min-height:40px;min-width:58px;border:0;border-right:1px solid var(--line);background:var(--bg);font-weight:500;font-size:14px;color:var(--acc)}
+.langs button:last-child{border-right:0}.langs button[aria-pressed=true]{background:var(--deep);color:#fff}
+.ver{margin-top:8px;font-size:13px;color:var(--mute)}
+.ver a{font-weight:600;color:var(--ink)}
+@media(max-width:600px){header{padding:12px 14px}.ttl img{height:24px;padding-right:0;border-right:0}h1{font-size:26px}header p{font-size:14px}
+ main{padding:14px 12px}.app{padding:16px;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;border-radius:18px}.ic{width:52px;height:52px;border-radius:14px}.ic svg{width:30px;height:30px}.app b{font-size:17px}.app span{font-size:14px}
+ .dl{display:none}footer{padding:0 12px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl"><img src="__LOGO__" alt="Fertilab Barcelona" width="109" height="38"><h1 id="t-title">__TTL__</h1></div>
+  <p id="t-intro">__INTRO__</p>
+</header>
+<main>
+  <div class="grid" id="grid">__CARDS__</div>
+  <a class="dl" id="t-dl" href="dist/eines-fertilab.html" download>__DL__</a>
+</main>
+<footer>
+  <div class="langs" role="group" aria-label="Idioma / Language" id="langs">
+    <button type="button" data-l="es">ESP</button><button type="button" data-l="ca">CAT</button><button type="button" data-l="en">ENG</button><button type="button" data-l="fr">FR</button><button type="button" data-l="it">ITA</button>
+  </div>
+  <div class="ver">__VER__ · <a href="mailto:xavier.costa@fertilab.org">XCA</a></div>
+</footer>
+<script>
+{
+const APPS=__APPS__,T=__T__,HKEY='hubFertilab.lang',$=id=>document.getElementById(id);
+let lang='es';try{const s=localStorage.getItem(HKEY);if(T[s])lang=s}catch(e){}
+function render(){
+  const x=T[lang];document.documentElement.lang=lang;
+  $('t-title').textContent=x.title;$('t-intro').textContent=x.intro;$('t-dl').textContent=x.download;
+  APPS.forEach(a=>{const c=document.querySelector('.app[data-id="'+a.id+'"]');if(!c)return;
+    c.querySelector('b').textContent=a.name[lang];c.querySelector('span').textContent=a.desc[lang];c.querySelector('.go').textContent=x.open+' →'});
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  try{localStorage.setItem(HKEY,lang);APPS.forEach(a=>localStorage.setItem(a.lkey,lang))}catch(e){}
+}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){lang=b.dataset.l;render()}});
+render();
+}
+</script>
+</body>
+</html>
+'''
+
+if __name__ == "__main__":
+    main()
