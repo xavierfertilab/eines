@@ -22,7 +22,7 @@ core=one(core,'if(letters<60||img>.3){','if((letters<60&&!(letters>=15&&img<.02)
 open('../separar-documentos/main.gen.js','w',encoding='utf8').write(open('../separar-documentos/text.js',encoding='utf8').read()+core+open('../separar-documentos/ui.js',encoding='utf8').read())
 a=open('app.html',encoding='utf8').read();css=a[a.index('<style>\n:root'):a.index('</style>',a.index('<style>\n:root'))]
 css+=open('../separar-documentos/extra.css',encoding='utf8').read()+'</style>\n</head>\n'
-head=a[:a.index('<title>')]+'<title>¿Qué documentos hay aquí?</title>\n<style>/*FONTS*/</style>\n'
+head=a[:a.index('<title>')]+'<title>Clasificador de documentos</title>\n<style>/*FONTS*/</style>\n'
 tail='<!--PAYLOADS-->\n<script>/*TESS*/</script>\n<script>/*PDFLIB*/</script>\n<script>/*MATCH*/</script>\n<script>/*MAIN*/</script>\n</body></html>\n'
 open('../separar-documentos/app.gen.html','w',encoding='utf8').write(head+css+open('../separar-documentos/body.html',encoding='utf8').read()+tail)
 b=open('build.py',encoding='utf8').read()

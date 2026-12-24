@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i);
 // Textos: es | ca | en | fr | it. «a|b» = singular|plural según el primer dato; {0}, {1} = datos.
 const LG=['es','ca','en','fr','it'];
 const S={
-title:['¿Qué documentos hay aquí?','Quins documents hi ha aquí?','Which documents are these?','Quels documents y a-t-il ici ?','Quali documenti ci sono qui?'],
+title:['Clasificador de documentos','Classificador de documents','Document sorter','Classement de documents','Classificatore di documenti'],
 intro:['Lee una carpeta o varios archivos, separa cada documento y le pone nombre: tipo, persona y fecha. Todo se hace en este ordenador: los documentos no se envían a ningún sitio.','Llegeix una carpeta o diversos arxius, separa cada document i li posa nom: tipus, persona i data. Tot es fa en aquest ordinador: els documents no s’envien enlloc.','Reads a folder or several files, separates each document and names it: type, person and date. Everything happens on this computer: the documents are not sent anywhere.','Lit un dossier ou plusieurs fichiers, sépare chaque document et le nomme : type, personne et date. Tout se fait sur cet ordinateur : les documents ne sont envoyés nulle part.','Legge una cartella o più file, separa ogni documento e gli dà un nome: tipo, persona e data. Tutto avviene su questo computer: i documenti non vengono inviati da nessuna parte.'],
 beta:['Versión beta: compruébalo todo antes de archivar.','Versió beta: comprova-ho tot abans d’arxivar.','Beta version: check everything before filing.','Version bêta : vérifiez tout avant d’archiver.','Versione beta: controlla tutto prima di archiviare.'],
 pat:['Paciente','Pacient','Patient','Patiente','Paziente'],par:['Pareja','Parella','Partner','Partenaire','Partner'],

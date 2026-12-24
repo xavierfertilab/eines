@@ -123,7 +123,7 @@ h1{margin:0;font-family:Lora,Georgia,serif;font-weight:700;font-size:clamp(28px,
 header p{margin:8px 0 0;color:var(--mute);max-width:62ch}
 main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(14px,2vw,24px)}
-.app{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;color:inherit;text-decoration:none;background:var(--field);border:1px solid transparent;border-radius:24px;padding:22px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:4px 18px;color:inherit;text-decoration:none;background:var(--field);border:1px solid transparent;border-radius:24px;padding:22px;transition:border-color .2s,transform .2s,box-shadow .2s}
 .app:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,88,167,.12)}
 .ic{grid-row:span 3;width:64px;height:64px;border-radius:18px;background:var(--bg);color:var(--deep);display:grid;place-items:center}
 .ic svg{width:38px;height:38px}

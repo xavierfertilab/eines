@@ -1,6 +1,6 @@
 {
  "central": {
-  "version": "2.2",
+  "version": "2.3",
   "texts": {
    "es": {
     "title": "Herramientas",
@@ -61,18 +61,18 @@
    "lkey": "gestCalc.lang",
    "icon": "cal",
    "name": {
-    "es": "Calculadora de gestación",
-    "ca": "Calculadora de gestació",
+    "es": "Calculadora gestacional",
+    "ca": "Calculadora gestacional",
     "en": "Pregnancy calculator",
     "fr": "Calculateur de grossesse",
-    "it": "Calcolatore della gravidanza"
+    "it": "Calcolatore gestazionale"
    },
    "desc": {
-    "es": "Semanas de embarazo, fecha probable de parto y fechas de los controles a partir de la FUR, la punción o la transferencia.",
-    "ca": "Setmanes d’embaràs, data probable de part i dates dels controls a partir de la DUR, la punció o la transferència.",
-    "en": "Weeks of pregnancy, due date and check-up dates from the LMP, egg retrieval or embryo transfer.",
-    "fr": "Terme, date prévue d’accouchement et dates des examens à partir de la DDR, de la ponction ou du transfert.",
-    "it": "Settimane di gravidanza, data presunta del parto e date dei controlli dall’UM, dal pick-up o dal transfer."
+    "es": "Gestograma digital: semanas de embarazo, fecha probable de parto y fechas de los controles, a partir de la FUR, la punción o la transferencia.",
+    "ca": "Gestograma digital: setmanes d’embaràs, data probable de part i dates dels controls, a partir de la DUR, la punció o la transferència.",
+    "en": "Digital pregnancy wheel: weeks of pregnancy, due date and check-up dates, from the LMP, egg retrieval or embryo transfer.",
+    "fr": "Disque de grossesse numérique : terme, date prévue d’accouchement et dates des examens, à partir de la DDR, de la ponction ou du transfert.",
+    "it": "Regolo ostetrico digitale: settimane di gravidanza, data presunta del parto e date dei controlli, dall’UM, dal pick-up o dal transfer."
    },
    "zone": "public",
    "visible": true
@@ -83,18 +83,18 @@
    "lkey": "medTiming.lang",
    "icon": "clock",
    "name": {
-    "es": "¿A qué hora tomar la medicación?",
-    "ca": "A quina hora prendre la medicació?",
-    "en": "What time to take the medication?",
-    "fr": "À quelle heure prendre les médicaments ?",
-    "it": "A che ora prendere i farmaci?"
+    "es": "Calculadora de horas de medicación",
+    "ca": "Calculadora d’hores de medicació",
+    "en": "Medication time calculator",
+    "fr": "Calculateur des heures de prise",
+    "it": "Calcolatore degli orari dei farmaci"
    },
    "desc": {
-    "es": "Cuenta hacia atrás desde el procedimiento y da el día y la hora de cada toma.",
-    "ca": "Compta enrere des del procediment i dona el dia i l’hora de cada presa.",
-    "en": "Counts back from the procedure to give the day and time of each dose.",
-    "fr": "Compte à rebours depuis l’intervention : jour et heure de chaque prise.",
-    "it": "Conta all’indietro dalla procedura e indica giorno e ora di ogni assunzione."
+    "es": "Indica el día y la hora de cada toma, contando hacia atrás desde la hora del procedimiento.",
+    "ca": "Indica el dia i l’hora de cada presa, comptant enrere des de l’hora del procediment.",
+    "en": "Gives the day and time of each dose, counting back from the time of the procedure.",
+    "fr": "Indique le jour et l’heure de chaque prise, à rebours depuis l’heure de l’intervention.",
+    "it": "Indica il giorno e l’ora di ogni assunzione, contando all’indietro dall’ora della procedura."
    },
    "zone": "public",
    "visible": true
@@ -105,18 +105,18 @@
    "icon": "split",
    "offline": false,
    "name": {
-    "es": "¿De quién es cada página?",
-    "ca": "De qui és cada pàgina?",
-    "en": "Whose page is it?",
-    "fr": "À qui est chaque page ?",
-    "it": "Di chi è ogni pagina?"
+    "es": "Clasificador por paciente",
+    "ca": "Classificador per pacient",
+    "en": "Sort by patient",
+    "fr": "Classement par patient",
+    "it": "Classificatore per paziente"
    },
    "desc": {
-    "es": "Separa el PDF de un historial en exámenes de ella, de la pareja y otros documentos. El PDF no sale del ordenador. Mejor en ordenador.",
-    "ca": "Separa el PDF d’un historial en exàmens d’ella, de la parella i altres documents. El PDF no surt de l’ordinador. Millor en ordinador.",
-    "en": "Splits a medical history PDF into her tests, her partner’s and other documents. The PDF never leaves your computer. In Spanish and Catalan.",
-    "fr": "Sépare le PDF d’un dossier médical : examens de la patiente, du partenaire et autres documents. Le PDF reste sur l’ordinateur. En espagnol et catalan.",
-    "it": "Divide il PDF di una cartella clinica: esami di lei, del partner e altri documenti. Il PDF resta sul computer. In spagnolo e catalano."
+    "es": "Separa un PDF con exámenes mezclados en un archivo para la paciente y otro para la pareja. Busca los nombres en cada página. El documento no sale del ordenador. Mejor en ordenador, con Chrome o Edge.",
+    "ca": "Separa un PDF amb exàmens barrejats en un arxiu per a la pacient i un altre per a la parella. Busca els noms a cada pàgina. El document no surt de l’ordinador. Millor en ordinador, amb Chrome o Edge.",
+    "en": "Splits a PDF of mixed tests into one file for the patient and one for the partner. Finds the names on each page. The document never leaves the computer. In Spanish and Catalan. Best on a computer, with Chrome or Edge.",
+    "fr": "Sépare un PDF d’examens mélangés en un fichier pour la patiente et un autre pour le partenaire. Cherche les noms sur chaque page. Le document ne quitte pas l’ordinateur. En espagnol et catalan. De préférence sur ordinateur, avec Chrome ou Edge.",
+    "it": "Divide un PDF con esami mescolati in un file per la paziente e uno per il partner. Cerca i nomi in ogni pagina. Il documento non esce dal computer. In spagnolo e catalano. Meglio al computer, con Chrome o Edge."
    },
    "zone": "public",
    "visible": true,
@@ -131,18 +131,18 @@
    "newtab": true,
    "beta": true,
    "name": {
-    "es": "¿Qué documentos hay aquí?",
-    "ca": "Quins documents hi ha aquí?",
-    "en": "Which documents are these?",
-    "fr": "Quels documents y a-t-il ici ?",
-    "it": "Quali documenti ci sono qui?"
+    "es": "Clasificador de documentos",
+    "ca": "Classificador de documents",
+    "en": "Document sorter",
+    "fr": "Classement de documents",
+    "it": "Classificatore di documenti"
    },
    "desc": {
-    "es": "Lee una carpeta de PDF y fotos, separa cada documento y le pone nombre: tipo, persona y fecha. Nada sale del ordenador. Mejor en ordenador, con Chrome o Edge.",
-    "ca": "Llegeix una carpeta de PDF i fotos, separa cada document i li posa nom: tipus, persona i data. Res no surt de l’ordinador. Millor en ordinador, amb Chrome o Edge.",
-    "en": "Reads a folder of PDFs and photos, separates each document and names it: type, person and date. Nothing leaves the computer. Best on a computer, with Chrome or Edge.",
-    "fr": "Lit un dossier de PDF et de photos, sépare chaque document et le nomme : type, personne et date. Rien ne quitte l’ordinateur. De préférence sur ordinateur, avec Chrome ou Edge.",
-    "it": "Legge una cartella di PDF e foto, separa ogni documento e gli dà un nome: tipo, persona e data. Nulla esce dal computer. Meglio al computer, con Chrome o Edge."
+    "es": "Lee una carpeta de PDF y fotos, separa cada documento y le pone nombre: tipo, persona y fecha. Los documentos no salen del ordenador. Mejor en ordenador, con Chrome o Edge.",
+    "ca": "Llegeix una carpeta de PDF i fotos, separa cada document i li posa nom: tipus, persona i data. Els documents no surten de l’ordinador. Millor en ordinador, amb Chrome o Edge.",
+    "en": "Reads a folder of PDFs and photos, separates each document and names it: type, person and date. The documents never leave the computer. Best on a computer, with Chrome or Edge.",
+    "fr": "Lit un dossier de PDF et de photos, sépare chaque document et le nomme : type, personne et date. Les documents ne quittent pas l’ordinateur. De préférence sur ordinateur, avec Chrome ou Edge.",
+    "it": "Legge una cartella di PDF e foto, separa ogni documento e gli dà un nome: tipo, persona e data. I documenti non escono dal computer. Meglio al computer, con Chrome o Edge."
    },
    "zone": "public",
    "visible": true
