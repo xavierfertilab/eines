@@ -71,7 +71,7 @@ def main():
     open(P("index.html"), "w", encoding="utf-8").write(page)
 
     # Versió sense connexió (un sol fitxer)
-    bundle.APPS = apps
+    bundle.APPS = [a for a in apps if a.get("offline", True)]  # "offline": false → massa gran per al fitxer únic
     bundle.T = {l: dict(t, intro=t["intro_offline"]) for l, t in T.items()}
     bundle.main(P("src", "apps"), P("dist", "eines-fertilab.html"), cver)
     print("central v" + cver, [(a["id"], a["ver"]) for a in apps])

@@ -2,7 +2,9 @@
 
 Web d'eines de Xavier Costa (XCA) per a l'equip de Fertilab: **https://xavierfertilab.github.io/eines/**
 
-Només eines **sense dades de pacient**. Tot el que porti dades reals es queda a Google amb accés restringit.
+Només eines **sense dades de pacient** publicades. Tot el que porti dades reals es queda a Google amb accés restringit.
+
+`separar-examenes` llegeix PDF de pacients, però tot passa dins del navegador: la pàgina té bloquejada qualsevol connexió (CSP `connect-src 'none'`). **No hi pugis mai cap PDF real ni de prova amb dades reals.** Com que pesa uns 6 MB, no va al fitxer sense connexió (`"offline": false` al catàleg).
 
 ## Com està muntat (el «patch panel»)
 

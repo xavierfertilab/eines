@@ -1,6 +1,6 @@
 {
  "central": {
-  "version": "2.0",
+  "version": "2.1",
   "texts": {
    "es": {
     "title": "Herramientas",
@@ -95,6 +95,28 @@
     "en": "Counts back from the procedure to give the day and time of each dose.",
     "fr": "Compte à rebours depuis l’intervention : jour et heure de chaque prise.",
     "it": "Conta all’indietro dalla procedura e indica giorno e ora di ogni assunzione."
+   },
+   "zone": "public",
+   "visible": true
+  },
+  {
+   "id": "separar-examenes",
+   "lkey": "xca-lang",
+   "icon": "split",
+   "offline": false,
+   "name": {
+    "es": "¿De quién es cada página?",
+    "ca": "De qui és cada pàgina?",
+    "en": "Whose page is it?",
+    "fr": "À qui est chaque page ?",
+    "it": "Di chi è ogni pagina?"
+   },
+   "desc": {
+    "es": "Separa el PDF de un historial en exámenes de ella, de la pareja y otros documentos. El PDF no sale del ordenador. Mejor en ordenador.",
+    "ca": "Separa el PDF d’un historial en exàmens d’ella, de la parella i altres documents. El PDF no surt de l’ordinador. Millor en ordinador.",
+    "en": "Splits a medical history PDF into her tests, her partner’s and other documents. The PDF never leaves your computer. In Spanish and Catalan.",
+    "fr": "Sépare le PDF d’un dossier médical : examens de la patiente, du partenaire et autres documents. Le PDF reste sur l’ordinateur. En espagnol et catalan.",
+    "it": "Divide il PDF di una cartella clinica: esami di lei, del partner e altri documenti. Il PDF resta sul computer. In spagnolo e catalano."
    },
    "zone": "public",
    "visible": true
