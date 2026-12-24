@@ -119,7 +119,8 @@
     "it": "Divide il PDF di una cartella clinica: esami di lei, del partner e altri documenti. Il PDF resta sul computer. In spagnolo e catalano."
    },
    "zone": "public",
-   "visible": true
+   "visible": true,
+   "newtab": true
   }
  ]
 }

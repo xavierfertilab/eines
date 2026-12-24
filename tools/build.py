@@ -63,7 +63,7 @@ def main():
         f'<div class="ic">{bundle.ICONS[a["icon"]]}</div><b>{html.escape(a["name"]["es"])}</b>'
         f'<span>{html.escape(a["desc"]["es"])}</span><div class="ft"><span class="v">{html.escape(a["ver"])}</span>'
         f'<span class="go">{x["open"]} →</span></div></a>' for a in apps)
-    js_apps = [{k: a[k] for k in ("id", "lkey", "name", "desc")} for a in apps]
+    js_apps = [{k: a[k] for k in ("id", "lkey", "name", "desc", "newtab") if k in a} for a in apps]
     page = (WEB.replace("__CARDS__", cards).replace("__TTL__", x["title"]).replace("__INTRO__", x["intro"])
             .replace("__DL__", x["download"]).replace("__LOGO__", logo_file)
             .replace("__VER__", f"Central v{cver} · {today}")
@@ -150,6 +150,8 @@ function render(){
   try{localStorage.setItem(HKEY,lang);APPS.forEach(a=>localStorage.setItem(a.lkey,lang))}catch(e){}
 }
 $('langs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){lang=b.dataset.l;render()}});
+// Dins d'un marc (portal de Google Sites), les apps amb "newtab" s'obren en una pestanya nova
+if(self!==top)APPS.filter(a=>a.newtab).forEach(a=>{const c=document.querySelector('.app[data-id="'+a.id+'"]');if(c){c.target='_blank';c.rel='noopener'}});
 render();
 }
 </script>
