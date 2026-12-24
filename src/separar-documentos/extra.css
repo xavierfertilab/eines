@@ -1,0 +1,38 @@
+/* azul = paciente, verde = pareja, morado = los dos, rojo = problema, rojo claro = comprobar, gris = otra persona, blanco = no incluida */
+.r{--c:#c3272b}.rl{--c:#eda5a3;--k:#6d1214}.g{--c:#4a5568}
+.soft{--c2:color-mix(in srgb,var(--c) 26%,#fff)}
+.map button.soft{background:var(--c2);color:var(--ink)}
+.th.soft{border-color:var(--c2)}.th.soft .cap{background:var(--c2);color:var(--ink)}
+.rules .note{margin-top:14px}
+.docs{display:grid;gap:18px}
+.doc{border:1px solid var(--line);border-radius:22px;padding:16px 20px;display:grid;gap:12px;scroll-margin-top:12px}.doc.r{border:2px solid var(--c)}.doc.rl{border:2px solid var(--c)}
+.dh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.dh i{width:16px;height:16px;border-radius:5px;background:var(--c)}.dh h3{margin:0;font-size:18px;font-weight:600}.dp{color:var(--mute);font-size:14px}
+.lk{border:0;background:none;color:var(--acc);font-weight:500;font-size:14px;min-height:34px;padding:4px 8px;border-radius:9px;text-decoration:underline;text-underline-offset:3px}.lk:hover{background:var(--field)}.dh .lk{margin-left:auto}
+.df{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px 16px}@media(max-width:760px){.df{grid-template-columns:1fr}}.fd label{margin:0 0 3px}.fd select,.fd input{margin:0;width:100%;min-height:42px;font-size:15px}
+input[type=date]{padding:6px 11px;border:1px solid #b9cfe8;border-radius:12px;background:#fff}
+.alt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px;font-size:13px;color:var(--mute)}.chip{min-height:32px;border:1px solid #b9cfe8;border-radius:99px;background:#fff;padding:3px 12px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}.chip:hover{background:var(--field)}.chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.has{margin:0;font-size:14px;color:var(--mute)}.has b{font-weight:600;color:var(--ink)}
+.iss{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fdeeee;color:#8e1a1d;border-radius:14px;padding:10px 14px;font-weight:500;font-size:15px;margin:0}.iss i{width:22px;height:22px;flex:none}.iss i svg{width:100%;height:100%;display:block}.iss span{flex:1 1 180px}.iss .b{min-height:38px;padding:5px 16px;color:#8e1a1d;border-color:#dc9a99}.iss.rl{background:#fdf5f4}.iss ul{margin:4px 0 0;padding-left:20px}
+.lrn{background:var(--field);border-radius:14px;padding:12px 14px;font-size:14px}.lrn b{display:block;font-weight:600}.lrn span{color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.ds{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}.ds b{font-weight:500;overflow-wrap:anywhere;flex:1 1 260px}
+#selb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#selb select{width:auto;max-width:100%;margin:0}
+.rh{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.rh h2{margin-right:auto!important}
+.learned ul{list-style:none;margin:8px 0;padding:0}.learned li{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:4px 0;font-size:15px;overflow-wrap:anywhere}.learned h2{margin:0;font-size:18px;font-weight:600}
+#vd{margin:0;font-size:14px;color:var(--mute);overflow-wrap:anywhere}#va{display:grid;gap:8px}#va .b{border-radius:12px}
+.th .tp{gap:1px}
+
+.map{display:flex;flex-wrap:wrap;gap:6px 12px}.grp{display:flex;flex-wrap:wrap;gap:3px}.map button{width:38px;height:38px}
+.map button.r{background:var(--c)}.map button.r.soft{background:var(--c2);color:var(--ink)}
+.map button.d,.th.d .cap{background:#fff;color:#66748c}.map button.d{box-shadow:inset 0 0 0 1.5px #aab4c3;text-decoration:line-through}.th.d{border:1.5px solid #aab4c3}.th.d .cap b{text-decoration:line-through}.th.r{border-style:solid}
+.fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}.th .cap small.fn{display:block}
+.beta{display:inline-block;vertical-align:middle;font:600 13px Poppins,system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:#c3272b;border-radius:7px;padding:3px 9px}.bn{font-weight:500;color:#8e1a1d!important}
+.setup{grid-template-columns:1.35fr 1fr 1fr}.drop{cursor:default}.dbs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}.setup.lock .dbs{display:none}@media(max-width:940px){.setup{grid-template-columns:1fr 1fr}}@media(max-width:600px){.setup{grid-template-columns:1fr}}
+input:disabled{background:#f3f6fa;color:var(--mute)}
+.skw{border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-size:14px}.skw>b{font-weight:600}.skw ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}.skw li b{font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.who{border:2px solid var(--deep);border-radius:22px;padding:18px 22px;display:grid;gap:14px;scroll-margin-top:12px}.who h2{margin:0;font-size:21px;font-weight:600}.who .card h2{font-size:18px}.wg{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.wg{grid-template-columns:1fr}}.ws{margin:7px 0 0;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+select.nd,.ndb{color:#7b8698;font-style:italic}.nd option{color:var(--ink);font-style:normal}.ndb{width:100%;min-height:42px;text-align:left;padding:6px 11px;border:1px dashed #9fb0c6;border-radius:12px;background:#fff;font-size:15px}select.nd{border-style:dashed;border-color:#9fb0c6}
+.fd small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.vh{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}#vf{display:grid;gap:10px}#vf h3{margin:0}#vf .df{grid-template-columns:1fr;gap:9px}.fnm{margin:0;font-size:14px;font-weight:500;overflow-wrap:anywhere}#why{margin:0;font-size:13px;color:var(--mute)}.vw{grid-template-columns:1fr 360px}@media(max-width:760px){.vw{grid-template-columns:1fr}.side{max-height:58vh}}
+.flg{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;font-size:13px}.flg select{width:auto;margin:0;min-height:38px}#svh,#done{margin:8px 0 0}.okm{color:#0b6b54!important;font-weight:500}.note.err{color:#8e1a1d;font-weight:500}
+.res{scroll-margin-top:12px}.pend .w{color:#b02024}

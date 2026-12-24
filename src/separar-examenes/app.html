@@ -98,6 +98,7 @@ select{font:inherit;font-size:15px;color:var(--ink);width:100%;min-height:42px;p
 .map button.d{background:#fff;color:var(--n);box-shadow:inset 0 0 0 2px var(--n);text-decoration:line-through}
 .th.d img{opacity:.35}.th .cap span{display:block}.th .cap small{display:block;font-size:12.5px}
 .sum.det dt,.sum .x0 dt{color:var(--ink)}
+.beta{display:inline-block;vertical-align:middle;font:600 13px Poppins,system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:#c3272b;border-radius:7px;padding:3px 9px}
 footer{text-align:center;padding:4px 16px 24px;font-size:13px;color:var(--mute)}
 .langs{display:inline-flex;border:1px solid var(--sky);border-radius:999px;overflow:hidden;margin-bottom:8px}
 .langs button{min-height:38px;min-width:58px;border:0;background:#fff;font-weight:500;font-size:14px;color:var(--acc)}
@@ -108,7 +109,7 @@ footer{text-align:center;padding:4px 16px 24px;font-size:13px;color:var(--mute)}
 <body>
 <header>
 <img class="logo" alt="Fertilab Barcelona" src="/*LOGO*/">
-<h1 data-t="title"></h1><p data-t="intro"></p>
+<h1><span data-t="title"></span> <span class="beta">BETA</span></h1><p data-t="intro"></p>
 </header>
 <main>
 <div class="setup">
@@ -146,7 +147,7 @@ footer{text-align:center;padding:4px 16px 24px;font-size:13px;color:var(--mute)}
 </section>
 </main>
 <footer><div class="langs" id="langs" role="group" aria-label="Idioma"><button type="button" data-l="es">ESP</button><button type="button" data-l="ca">CAT</button></div>
-<div>v1.0 · 24/12/2026 · <a href="mailto:xavier.costa@fertilab.org" style="color:inherit;font-weight:600">XCA</a></div></footer>
+<div>v1.1 beta · 25/12/2026 · <a href="mailto:xavier.costa@fertilab.org" style="color:inherit;font-weight:600">XCA</a><!--VERS--></div></footer>
 <dialog id="dlg"><div class="vw"><div class="pg" id="pg" tabindex="0"><div class="sheet" id="sheet"></div></div>
 <div class="side"><h2 id="vt"></h2><ul id="why"></ul><div class="turn"><button class="b" id="rl" type="button">↺ <span data-t="rl"></span></button><button class="b" id="rr" type="button">↻ <span data-t="rr"></span></button></div><h3 id="qt" data-t="where"></h3><div class="cat" id="cat"></div><label class="fl" id="vf"><input type="checkbox" id="vfc" checked><span id="vft"></span></label>
 <button class="b" id="auto" type="button" data-t="auto"></button>

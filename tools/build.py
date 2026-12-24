@@ -20,11 +20,32 @@ import bundle  # constructor del fitxer únic (sense connexió)
 P = lambda *a: os.path.join(ROOT, *a)
 FONT_RE = re.compile(r"<style>\s*/\* Fuentes incrustadas.*?</style>", re.S)
 LOGO_RE = re.compile(r'<img src="(data:image/[^"]+)" alt="Fertilab[^"]*"[^>]*>')
-VER_RE = re.compile(r"v\d+\.\d+ · \d{2}/\d{2}/\d{4}")
+VER_RE = re.compile(r"v\d+\.\d+(?: beta)? · \d{2}/\d{2}/\d{4}")
 
 BACK = ('<a href="../../" id="__menu" style="position:fixed;left:12px;bottom:12px;z-index:9999;display:flex;align-items:center;'
         'gap:6px;padding:9px 16px;border-radius:999px;background:#2558a7;color:#fff;font:500 14px Poppins,system-ui,sans-serif;'
         'text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Menú</a><style>body{padding-bottom:64px}</style>')
+
+BETA = ' <i class="beta">BETA</i>'
+
+def versions(a, cur):
+    """Versions anteriors: src/versions/<id>/<versió>.html → apps/<id>/v/<versió>/ i una llista a apps/<id>/v/"""
+    d = P("src", "versions", a["id"])
+    vs = sorted((f[:-5] for f in os.listdir(d) if f.endswith(".html")), key=lambda v: [int(n) for n in v.split(".")], reverse=True) if os.path.isdir(d) else []
+    if not vs:
+        return cur.replace("<!--VERS-->", "")
+    rows = f'<li><a href="../">{html.escape(a["ver"])}</a> (actual)</li>'
+    for v in vs:
+        h = open(os.path.join(d, v + ".html"), encoding="utf-8").read()
+        m = VER_RE.search(h); rows += f'<li><a href="{v}/">{html.escape(m.group(0) if m else "v" + v)}</a></li>'
+        os.makedirs(P("apps", a["id"], "v", v), exist_ok=True)
+        open(P("apps", a["id"], "v", v, "index.html"), "w", encoding="utf-8").write(
+            re.sub(r"</body>", BACK.replace("../../", "../").replace("← Menú", "← Versión anterior") + "</body>", h, count=1, flags=re.I))
+    open(P("apps", a["id"], "v", "index.html"), "w", encoding="utf-8").write(
+        '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
+        f'<title>Versiones</title><link rel="stylesheet" href="../../../shared/fonts.css"><style>body{{font:17px/1.7 Poppins,system-ui,sans-serif;color:#1d2b44;margin:0 auto;max-width:640px;padding:32px 20px}}h1{{font-family:Lora,Georgia,serif;color:#2558a7;line-height:1.2}}a{{color:#1f6fc0}}</style></head>'
+        f'<body><h1>{html.escape(a["name"]["es"])}</h1><p>Versiones disponibles. Usa una anterior solo si la actual falla.</p><ul>{rows}</ul><p><a href="../../../">← Menú</a></p></body></html>')
+    return cur.replace("<!--VERS-->", ' · <a href="v/" style="color:inherit">Versiones</a>')
 
 def main():
     cat = json.load(open(P("catalog.json"), encoding="utf-8"))
@@ -44,6 +65,7 @@ def main():
         lg = LOGO_RE.search(h)
         if lg and logo_uri is None:
             logo_uri = lg.group(1)
+        h = versions(a, h)
         h = re.sub(r"</body>", BACK + "</body>", h, count=1, flags=re.I)
         os.makedirs(P("apps", a["id"]), exist_ok=True)
         open(P("apps", a["id"], "index.html"), "w", encoding="utf-8").write(h)
@@ -60,10 +82,10 @@ def main():
     x = T["es"]
     cards = "".join(
         f'<a class="app" data-id="{a["id"]}" href="apps/{a["id"]}/?v={re.sub(r"[^0-9.]", "", a["ver"].split(" ")[0])}">'
-        f'<div class="ic">{bundle.ICONS[a["icon"]]}</div><b>{html.escape(a["name"]["es"])}</b>'
+        f'<div class="ic">{bundle.ICONS[a["icon"]]}</div><b>{html.escape(a["name"]["es"])}{BETA if a.get("beta") else ""}</b>'
         f'<span>{html.escape(a["desc"]["es"])}</span><div class="ft"><span class="v">{html.escape(a["ver"])}</span>'
         f'<span class="go">{x["open"]} →</span></div></a>' for a in apps)
-    js_apps = [{k: a[k] for k in ("id", "lkey", "name", "desc", "newtab") if k in a} for a in apps]
+    js_apps = [{k: a[k] for k in ("id", "lkey", "name", "desc", "newtab", "beta") if k in a} for a in apps]
     page = (WEB.replace("__CARDS__", cards).replace("__TTL__", x["title"]).replace("__INTRO__", x["intro"])
             .replace("__DL__", x["download"]).replace("__LOGO__", logo_file)
             .replace("__VER__", f"Central v{cver} · {today}")
@@ -107,6 +129,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px)}
 .ic svg{width:38px;height:38px}
 .app b{font-size:19px;font-weight:600;line-height:1.25}
 .app span{font-size:15px;color:var(--mute)}
+.beta{display:inline-block;vertical-align:2px;font:600 11px Poppins,system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:#c3272b;border-radius:6px;padding:2px 7px}
 .app .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
 .app .v{font-size:13px;white-space:nowrap}
 .app .go{font-size:14px;font-weight:500;color:#fff;background:var(--deep);border-radius:999px;padding:6px 16px;white-space:nowrap}
@@ -145,7 +168,7 @@ function render(){
   const x=T[lang];document.documentElement.lang=lang;
   $('t-title').textContent=x.title;$('t-intro').textContent=x.intro;$('t-dl').textContent=x.download;
   APPS.forEach(a=>{const c=document.querySelector('.app[data-id="'+a.id+'"]');if(!c)return;
-    c.querySelector('b').textContent=a.name[lang];c.querySelector('span').textContent=a.desc[lang];c.querySelector('.go').textContent=x.open+' →'});
+    const n=c.querySelector('b');n.textContent=a.name[lang];if(a.beta)n.insertAdjacentHTML('beforeend',' <i class="beta">BETA</i>');c.querySelector('span').textContent=a.desc[lang];c.querySelector('.go').textContent=x.open+' →'});
   document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   try{localStorage.setItem(HKEY,lang);APPS.forEach(a=>localStorage.setItem(a.lkey,lang))}catch(e){}
 }

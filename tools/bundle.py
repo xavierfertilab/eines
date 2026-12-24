@@ -25,6 +25,7 @@ APPS = [
 ]
 
 ICONS = {
+ "folder": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13a3 3 0 0 1 3-3h9l4 5h17a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 24h18M15 31h11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
  "split": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 9h13v30H9zM26 9h13v30H26z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M13 17h5M13 23h5M30 17h5M30 23h5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
  "cal": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 19h34M16 6v8M32 6v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M24 36s-7-4.2-7-8.6a3.6 3.6 0 0 1 7-1.3 3.6 3.6 0 0 1 7 1.3C31 31.8 24 36 24 36z" fill="currentColor"/></svg>',
  "clock": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 15v10l7 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 5h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',

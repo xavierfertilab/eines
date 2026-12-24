@@ -1,6 +1,6 @@
 {
  "central": {
-  "version": "2.1",
+  "version": "2.2",
   "texts": {
    "es": {
     "title": "Herramientas",
@@ -120,7 +120,32 @@
    },
    "zone": "public",
    "visible": true,
-   "newtab": true
+   "newtab": true,
+   "beta": true
+  },
+  {
+   "id": "separar-documentos",
+   "lkey": "xca-lang",
+   "icon": "folder",
+   "offline": false,
+   "newtab": true,
+   "beta": true,
+   "name": {
+    "es": "¿Qué documentos hay aquí?",
+    "ca": "Quins documents hi ha aquí?",
+    "en": "Which documents are these?",
+    "fr": "Quels documents y a-t-il ici ?",
+    "it": "Quali documenti ci sono qui?"
+   },
+   "desc": {
+    "es": "Lee una carpeta de PDF y fotos, separa cada documento y le pone nombre: tipo, persona y fecha. Nada sale del ordenador. Mejor en ordenador, con Chrome o Edge.",
+    "ca": "Llegeix una carpeta de PDF i fotos, separa cada document i li posa nom: tipus, persona i data. Res no surt de l’ordinador. Millor en ordinador, amb Chrome o Edge.",
+    "en": "Reads a folder of PDFs and photos, separates each document and names it: type, person and date. Nothing leaves the computer. Best on a computer, with Chrome or Edge.",
+    "fr": "Lit un dossier de PDF et de photos, sépare chaque document et le nomme : type, personne et date. Rien ne quitte l’ordinateur. De préférence sur ordinateur, avec Chrome ou Edge.",
+    "it": "Legge una cartella di PDF e foto, separa ogni documento e gli dà un nome: tipo, persona e data. Nulla esce dal computer. Meglio al computer, con Chrome o Edge."
+   },
+   "zone": "public",
+   "visible": true
   }
  ]
 }

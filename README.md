@@ -28,3 +28,12 @@ Només eines **sense dades de pacient** publicades. Tot el que porti dades reals
 
 - Els fitxers HTML adjunts a WhatsApp no funcionen a l'iPhone (visor sense JavaScript, des de desembre 2026): s'envia l'**enllaç**.
 - Si un dia hi ha domini propi (p. ex. `eines.fertilab.org`), es configura a Settings → Pages → Custom domain; l'adreça `github.io` hi redirigeix.
+
+
+## Versions anteriors
+
+Cada eina pot tenir versions antigues disponibles a `apps/<id>/v/` (enllaç «Versiones» al peu de l'eina).
+Abans de substituir `src/apps/<id>.html` per una versió nova, copia l'actual a `src/versions/<id>/<versió>.html` i executa `python3 tools/build.py`.
+Per tornar enrere: copia la versió bona de `src/versions/` a `src/apps/<id>.html`, build i push.
+
+Al catàleg, `"beta": true` mostra l'etiqueta BETA. `separar-documentos` segueix la mateixa regla que `separar-examenes`: **mai cap document real al repositori.**
