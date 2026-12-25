@@ -28,6 +28,13 @@ BACK = ('<a href="../../" id="__menu" style="position:fixed;left:12px;bottom:12p
 
 BETA = ' <i class="beta">BETA</i>'
 
+DEV = {"all": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
+       "pc": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>'}
+# Avís dins de les eines que són només per a ordinador, quan s'obren en un mòbil
+PCNOTE = ('<div id="__pc" style="display:none;background:#fdf1e3;color:#7a3a05;font:500 15px/1.45 Poppins,system-ui,sans-serif;padding:12px 16px">Esta herramienta es solo para ordenador, con Chrome o Edge. En el móvil puede fallar.</div>'
+          '<style>@media(max-width:760px) and (pointer:coarse){#__pc{display:block!important}#__menu{position:static!important;width:max-content;margin:12px 16px 0}}</style>'
+          '<script>{const m=document.getElementById("__pc");const T={ca:"Aquesta eina és només per a ordinador, amb Chrome o Edge. Al mòbil pot fallar.",en:"This tool is for computers only, with Chrome or Edge. It may fail on a phone.",fr:"Cet outil est réservé à l’ordinateur, avec Chrome ou Edge. Il peut échouer sur mobile.",it:"Questo strumento è solo per computer, con Chrome o Edge. Sul telefono può non funzionare."};try{const l=localStorage.getItem("xca-lang");if(T[l])m.textContent=T[l]}catch(e){}}</script>')
+
 def versions(a, cur):
     """Versions anteriors: src/versions/<id>/<versió>.html → apps/<id>/v/<versió>/ i una llista a apps/<id>/v/"""
     d = P("src", "versions", a["id"])
@@ -79,6 +86,8 @@ def main():
             logo_uri = lg.group(1)
         h = versions(a, h)
         h = re.sub(r"</body>", BACK + "</body>", h, count=1, flags=re.I)
+        if a.get("device") == "pc":
+            h = h.replace("<body>", "<body>" + PCNOTE, 1)
         os.makedirs(P("apps", a["id"]), exist_ok=True)
         open(P("apps", a["id"], "index.html"), "w", encoding="utf-8").write(h)
     if fonts_css:
@@ -95,9 +104,9 @@ def main():
     cards = "".join(
         f'<a class="app" data-id="{a["id"]}" href="apps/{a["id"]}/?v={re.sub(r"[^0-9.]", "", a["ver"].split(" ")[0])}">'
         f'<div class="ic">{bundle.ICONS[a["icon"]]}</div><b>{html.escape(a["name"]["es"])}{BETA if a.get("beta") else ""}</b>'
-        f'<span>{html.escape(a["desc"]["es"])}</span><div class="ft"><span class="v">{html.escape(a["ver"])}</span>'
+        f'<span class="d">{html.escape(a["desc"]["es"])}</span><div class="dv {a["device"]}">{DEV[a["device"]]}<em>{x["dev_" + a["device"]]}</em></div><div class="ft"><span class="v">{html.escape(a["ver"])}</span>'
         f'<span class="go">{x["open"]} →</span></div></a>' for a in apps)
-    js_apps = [{k: a[k] for k in ("id", "lkey", "name", "desc", "newtab", "beta") if k in a} for a in apps]
+    js_apps = [{k: a[k] for k in ("id", "lkey", "name", "desc", "newtab", "beta", "device") if k in a} for a in apps]
     page = (WEB.replace("__CARDS__", cards).replace("__TTL__", x["title"]).replace("__INTRO__", x["intro"])
             .replace("__DL__", x["download"]).replace("__LOGO__", logo_file)
             .replace("__VER__", f"Central v{cver} · {today}")
@@ -135,15 +144,16 @@ h1{margin:0;font-family:Lora,Georgia,serif;font-weight:700;font-size:clamp(28px,
 header p{margin:8px 0 0;color:var(--mute);max-width:62ch}
 main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(14px,2vw,24px)}
-.app{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:4px 18px;color:inherit;text-decoration:none;background:var(--field);border:1px solid transparent;border-radius:24px;padding:22px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.app{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:4px 18px;color:inherit;text-decoration:none;background:var(--field);border:1px solid transparent;border-radius:24px;padding:22px;transition:border-color .2s,transform .2s,box-shadow .2s}
 .app:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,88,167,.12)}
-.ic{grid-row:span 3;width:64px;height:64px;border-radius:18px;background:var(--bg);color:var(--deep);display:grid;place-items:center}
+.ic{grid-row:span 4;width:64px;height:64px;border-radius:18px;background:var(--bg);color:var(--deep);display:grid;place-items:center}
 .ic svg{width:38px;height:38px}
 .app b{font-size:19px;font-weight:600;line-height:1.25}
 .app span{font-size:15px;color:var(--mute)}
 .beta{display:inline-block;vertical-align:2px;font:600 11px Poppins,system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:#c3272b;border-radius:6px;padding:2px 7px}
+.app .dv{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:14px;font-weight:500;color:var(--deep)}.app .dv.pc{color:#7a3a05}.app .dv em{font-style:normal}.app .dv svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .app .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
-.app .v{font-size:13px;white-space:nowrap}
+.app .v{font-size:13px;line-height:1.35}
 .app .go{font-size:14px;font-weight:500;color:#fff;background:var(--deep);border-radius:999px;padding:6px 16px;white-space:nowrap}
 .dl{display:inline-block;margin-top:22px;font-size:14px;color:var(--acc)}
 footer{max-width:1240px;margin:0 auto;padding:6px max(5vw,16px) 22px;text-align:center}
@@ -180,7 +190,7 @@ function render(){
   const x=T[lang];document.documentElement.lang=lang;
   $('t-title').textContent=x.title;$('t-intro').textContent=x.intro;$('t-dl').textContent=x.download;
   APPS.forEach(a=>{const c=document.querySelector('.app[data-id="'+a.id+'"]');if(!c)return;
-    const n=c.querySelector('b');n.textContent=a.name[lang];if(a.beta)n.insertAdjacentHTML('beforeend',' <i class="beta">BETA</i>');c.querySelector('span').textContent=a.desc[lang];c.querySelector('.go').textContent=x.open+' →'});
+    const n=c.querySelector('b');n.textContent=a.name[lang];if(a.beta)n.insertAdjacentHTML('beforeend',' <i class="beta">BETA</i>');c.querySelector('.d').textContent=a.desc[lang];c.querySelector('.dv em').textContent=x['dev_'+a.device];c.querySelector('.go').textContent=x.open+' →'});
   document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   try{localStorage.setItem(HKEY,lang);APPS.forEach(a=>localStorage.setItem(a.lkey,lang))}catch(e){}
 }

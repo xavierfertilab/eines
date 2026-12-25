@@ -1,6 +1,6 @@
 {
   "central": {
-    "version": "2.4",
+    "version": "2.5",
     "texts": {
       "es": {
         "title": "Herramientas",
@@ -9,8 +9,10 @@
         "dev": "Desarrollado por",
         "close": "Cerrar",
         "intro_offline": "Elige una herramienta. Todas van dentro de este archivo y funcionan sin conexión.",
-        "intro": "Elige una herramienta. Funcionan en el móvil y en el ordenador; no guardan datos de pacientes.",
-        "download": "Descargar versión sin conexión"
+        "intro": "Elige una herramienta. En cada una verás si sirve para el móvil o solo para el ordenador. No guardan datos de pacientes.",
+        "download": "Descargar versión sin conexión",
+        "dev_all": "Móvil y ordenador",
+        "dev_pc": "Solo ordenador · Chrome o Edge"
       },
       "ca": {
         "title": "Eines",
@@ -19,8 +21,10 @@
         "dev": "Desenvolupat per",
         "close": "Tancar",
         "intro_offline": "Tria una eina. Totes van dins d’aquest fitxer i funcionen sense connexió.",
-        "intro": "Tria una eina. Funcionen al mòbil i a l’ordinador; no desen dades de pacients.",
-        "download": "Descarregar versió sense connexió"
+        "intro": "Tria una eina. A cadascuna veuràs si serveix per al mòbil o només per a l’ordinador. No desen dades de pacients.",
+        "download": "Descarregar versió sense connexió",
+        "dev_all": "Mòbil i ordinador",
+        "dev_pc": "Només ordinador · Chrome o Edge"
       },
       "en": {
         "title": "Tools",
@@ -29,8 +33,10 @@
         "dev": "Developed by",
         "close": "Close",
         "intro_offline": "Choose a tool. They are all inside this file and work offline.",
-        "intro": "Choose a tool. They work on phone and computer and store no patient data.",
-        "download": "Download offline version"
+        "intro": "Choose a tool. Each one shows whether it works on a phone or only on a computer. They store no patient data.",
+        "download": "Download offline version",
+        "dev_all": "Phone and computer",
+        "dev_pc": "Computer only · Chrome or Edge"
       },
       "fr": {
         "title": "Outils",
@@ -39,8 +45,10 @@
         "dev": "Développé par",
         "close": "Fermer",
         "intro_offline": "Choisissez un outil. Ils sont tous dans ce fichier et fonctionnent hors ligne.",
-        "intro": "Choisissez un outil. Ils fonctionnent sur mobile et ordinateur et n’enregistrent aucune donnée de patient.",
-        "download": "Télécharger la version hors ligne"
+        "intro": "Choisissez un outil. Chacun indique s’il fonctionne sur mobile ou seulement sur ordinateur. Aucune donnée de patient n’est enregistrée.",
+        "download": "Télécharger la version hors ligne",
+        "dev_all": "Mobile et ordinateur",
+        "dev_pc": "Ordinateur uniquement · Chrome ou Edge"
       },
       "it": {
         "title": "Strumenti",
@@ -49,8 +57,10 @@
         "dev": "Sviluppato da",
         "close": "Chiudi",
         "intro_offline": "Scegli uno strumento. Sono tutti in questo file e funzionano offline.",
-        "intro": "Scegli uno strumento. Funzionano su telefono e computer e non salvano dati dei pazienti.",
-        "download": "Scarica la versione offline"
+        "intro": "Scegli uno strumento. Ognuno indica se funziona sul telefono o solo sul computer. Non salvano dati dei pazienti.",
+        "download": "Scarica la versione offline",
+        "dev_all": "Telefono e computer",
+        "dev_pc": "Solo computer · Chrome o Edge"
       }
     }
   },
@@ -75,7 +85,8 @@
         "it": "Regolo ostetrico digitale: settimane di gravidanza, data presunta del parto e date dei controlli, dall’UM, dal pick-up o dal transfer."
       },
       "zone": "public",
-      "visible": true
+      "visible": true,
+      "device": "all"
     },
     {
       "id": "medicacion",
@@ -97,7 +108,8 @@
         "it": "Indica il giorno e l’ora di ogni assunzione, contando all’indietro dall’ora della procedura."
       },
       "zone": "public",
-      "visible": true
+      "visible": true,
+      "device": "all"
     },
     {
       "id": "separar-examenes",
@@ -125,7 +137,8 @@
       "moved": {
         "to": "separar-documentos",
         "query": "?modo=persona"
-      }
+      },
+      "device": "pc"
     },
     {
       "id": "separar-documentos",
@@ -142,15 +155,16 @@
         "it": "Classificatore di documenti"
       },
       "desc": {
-        "es": "Ordena una carpeta de PDF y fotos de dos formas: un PDF por persona, o cada documento separado con tipo, persona y fecha. Los documentos no salen del ordenador. Mejor en ordenador, con Chrome o Edge.",
-        "ca": "Ordena una carpeta de PDF i fotos de dues maneres: un PDF per persona, o cada document separat amb tipus, persona i data. Els documents no surten de l’ordinador. Millor en ordinador, amb Chrome o Edge.",
-        "en": "Sorts a folder of PDFs and photos in two ways: one PDF per person, or each document separated with type, person and date. The documents never leave the computer. Best on a computer, with Chrome or Edge.",
-        "fr": "Classe un dossier de PDF et de photos de deux façons : un PDF par personne, ou chaque document séparé avec type, personne et date. Les documents ne quittent pas l’ordinateur. De préférence sur ordinateur, avec Chrome ou Edge.",
-        "it": "Ordina una cartella di PDF e foto in due modi: un PDF per persona, o ogni documento separato con tipo, persona e data. I documenti non escono dal computer. Meglio al computer, con Chrome o Edge."
+        "es": "Ordena una carpeta de PDF y fotos de dos formas: un PDF por persona, o cada documento separado con tipo, persona y fecha. Los documentos no salen del ordenador.",
+        "ca": "Ordena una carpeta de PDF i fotos de dues maneres: un PDF per persona, o cada document separat amb tipus, persona i data. Els documents no surten de l’ordinador.",
+        "en": "Sorts a folder of PDFs and photos in two ways: one PDF per person, or each document separated with type, person and date. The documents never leave the computer.",
+        "fr": "Classe un dossier de PDF et de photos de deux façons : un PDF par personne, ou chaque document séparé avec type, personne et date. Les documents ne quittent pas l’ordinateur.",
+        "it": "Ordina una cartella di PDF e foto in due modi: un PDF per persona, o ogni documento separato con tipo, persona e data. I documenti non escono dal computer."
       },
       "zone": "public",
       "visible": true,
-      "also": "separar-examenes"
+      "also": "separar-examenes",
+      "device": "pc"
     }
   ]
 }
