@@ -1,0 +1,22 @@
+{
+ "gestacion": {
+  "v": "1.4",
+  "url": "https://xavierfertilab.github.io/eines/apps/gestacion/"
+ },
+ "medicacion": {
+  "v": "1.13",
+  "url": "https://xavierfertilab.github.io/eines/apps/medicacion/"
+ },
+ "separar-documentos": {
+  "v": "0.4",
+  "url": "https://xavierfertilab.github.io/eines/apps/separar-documentos/"
+ },
+ "central": {
+  "v": "2.6",
+  "url": "https://xavierfertilab.github.io/eines/"
+ },
+ "sin-conexion": {
+  "v": "2.6",
+  "url": "https://xavierfertilab.github.io/eines/dist/eines-fertilab.html"
+ }
+}

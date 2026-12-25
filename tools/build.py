@@ -16,6 +16,7 @@ import base64, datetime, html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import bundle  # constructor del fitxer únic (sense connexió)
+import vercheck  # «¿Es la última versión?» al número de versió del peu
 
 P = lambda *a: os.path.join(ROOT, *a)
 FONT_RE = re.compile(r"<style>\s*/\* Fuentes incrustadas.*?</style>", re.S)
@@ -84,7 +85,7 @@ def main():
         lg = LOGO_RE.search(h)
         if lg and logo_uri is None:
             logo_uri = lg.group(1)
-        h = versions(a, h)
+        h = vercheck.inject(versions(a, h), a["id"])
         h = re.sub(r"</body>", BACK + "</body>", h, count=1, flags=re.I)
         if a.get("device") == "pc":
             h = h.replace("<body>", "<body>" + PCNOTE, 1)
@@ -111,7 +112,13 @@ def main():
             .replace("__DL__", x["download"]).replace("__LOGO__", logo_file)
             .replace("__VER__", f"Central v{cver} · {today}")
             .replace("__APPS__", json.dumps(js_apps, ensure_ascii=False)).replace("__T__", json.dumps(T, ensure_ascii=False)))
-    open(P("index.html"), "w", encoding="utf-8").write(page)
+    open(P("index.html"), "w", encoding="utf-8").write(vercheck.inject(page, "central"))
+    # El que llegeixen els botons de versió
+    num = lambda s: re.search(r"\d+\.\d+", s).group(0)
+    vj = {a["id"]: {"v": num(a["ver"]), "url": f'{vercheck.BASE}apps/{a["id"]}/'} for a in apps}
+    vj["central"] = {"v": cver, "url": vercheck.BASE}
+    vj["sin-conexion"] = {"v": cver, "url": vercheck.BASE + "dist/eines-fertilab.html"}
+    json.dump(vj, open(P("versiones.json"), "w", encoding="utf-8"), indent=1)
 
     # Versió sense connexió (un sol fitxer)
     bundle.APPS = [a for a in apps if a.get("offline", True)]  # "offline": false → massa gran per al fitxer únic

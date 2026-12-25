@@ -6,6 +6,7 @@ La carpeta conté un fitxer per app, amb el nom <id>.html (vegeu APPS), baixat d
 Les fonts i el logo es reutilitzen de la primera app que els porti.
 """
 import base64, re, sys, datetime, os, json
+import vercheck
 
 APPS = [
  {"id": "gestacion", "slug": "cf5213e8-fd07-43be-9f49-4b7f2e4b801a", "lkey": "gestCalc.lang", "icon": "cal",
@@ -172,6 +173,7 @@ def main(src, out, hubver):
             logo = m.group(0) if m else ""
         v = re.search(r"v\d+\.\d+ · \d{2}/\d{2}/\d{4}", h)
         apps.append({k: a[k] for k in ("id", "lkey", "icon", "name", "desc")} | {"ver": v.group(0) if v else ""})
+        h = vercheck.inject(h, a["id"])
         if fonts and fonts in h:
             h = h.replace(fonts, '<!--HUBFONTS-->')
         payloads.append(f'<script type="application/octet-stream" id="app-{a["id"]}">{base64.b64encode(h.encode("utf-8")).decode()}</script>')
@@ -184,6 +186,7 @@ def main(src, out, hubver):
          .replace("__APPS__", json.dumps(apps, ensure_ascii=False))
          .replace("__T__", json.dumps(T, ensure_ascii=False))
          .replace("__ICONS__", json.dumps(ICONS)))
+    s = vercheck.inject(s, "sin-conexion")
     open(out, "w", encoding="utf-8").write(s)
     print(out, len(s.encode()) // 1024, "KB", [(x["id"], x["ver"]) for x in apps])
 

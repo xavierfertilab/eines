@@ -28,3 +28,5 @@ open('doc/app.gen.html','w',encoding='utf8').write(head+css+open('doc/src/body.h
 b=open('build.py',encoding='utf8').read()
 b=one(b,"open('src/app.html'","open('doc/app.gen.html'");b=one(b,"open('src/match.js').read()","open('src/match.js').read()+open('doc/src/names.js').read()+open('doc/src/detect.js').read()");b=one(b,"open('src/main.js')","open('doc/main.gen.js')");b=one(b,'out/De quien es cada pagina.html','out/Separar documentos.html')
 exec(compile(b,'build','exec'))
+import sys;sys.path.insert(0,'/home/claude/eines/tools');import vercheck
+_f='out/Separar documentos.html';_h=vercheck.inject(open(_f,encoding='utf8').read(),'separar-documentos');open(_f,'w',encoding='utf8').write(_h)
