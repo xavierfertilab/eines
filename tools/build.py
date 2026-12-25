@@ -41,6 +41,9 @@ def versions(a, cur):
         os.makedirs(P("apps", a["id"], "v", v), exist_ok=True)
         open(P("apps", a["id"], "v", v, "index.html"), "w", encoding="utf-8").write(
             re.sub(r"</body>", BACK.replace("../../", "../").replace("← Menú", "← Versión anterior") + "</body>", h, count=1, flags=re.I))
+    if a.get("also"):  # eina que s'ha integrat en aquesta
+        o = next(x for x in CAT["apps"] if x["id"] == a["also"])
+        rows += f'<li><a href="../../{o["id"]}/v/">{html.escape(o["name"]["es"])}</a> (herramienta anterior)</li>'
     open(P("apps", a["id"], "v", "index.html"), "w", encoding="utf-8").write(
         '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
         f'<title>Versiones</title><link rel="stylesheet" href="../../../shared/fonts.css"><style>body{{font:17px/1.7 Poppins,system-ui,sans-serif;color:#1d2b44;margin:0 auto;max-width:640px;padding:32px 20px}}h1{{font-family:Lora,Georgia,serif;color:#2558a7;line-height:1.2}}a{{color:#1f6fc0}}</style></head>'
@@ -48,7 +51,16 @@ def versions(a, cur):
     return cur.replace("<!--VERS-->", ' · <a href="v/" style="color:inherit">Versiones</a>')
 
 def main():
-    cat = json.load(open(P("catalog.json"), encoding="utf-8"))
+    global CAT
+    cat = CAT = json.load(open(P("catalog.json"), encoding="utf-8"))
+    # Eines integrades en una altra: l'enllaç antic hi porta i les versions es conserven
+    for a in cat["apps"]:
+        if a.get("moved"):
+            n = next(x for x in cat["apps"] if x["id"] == a["moved"]["to"]); u = f'../{n["id"]}/{a["moved"]["query"]}'
+            versions(dict(a, ver=n["name"]["es"]), "")
+            open(P("apps", a["id"], "index.html"), "w", encoding="utf-8").write(
+                f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={u}">'
+                f'<title>{html.escape(n["name"]["es"])}</title></head><body><p><a href="{u}">{html.escape(n["name"]["es"])}</a></p></body></html>')
     apps = [a for a in cat["apps"] if a.get("visible", True) and a.get("zone", "public") == "public"]
     T = cat["central"]["texts"]
     cver = cat["central"]["version"]

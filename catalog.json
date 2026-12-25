@@ -1,151 +1,156 @@
 {
- "central": {
-  "version": "2.3",
-  "texts": {
-   "es": {
-    "title": "Herramientas",
-    "open": "Abrir",
-    "back": "Herramientas",
-    "dev": "Desarrollado por",
-    "close": "Cerrar",
-    "intro_offline": "Elige una herramienta. Todas van dentro de este archivo y funcionan sin conexión.",
-    "intro": "Elige una herramienta. Funcionan en el móvil y en el ordenador; no guardan datos de pacientes.",
-    "download": "Descargar versión sin conexión"
-   },
-   "ca": {
-    "title": "Eines",
-    "open": "Obrir",
-    "back": "Eines",
-    "dev": "Desenvolupat per",
-    "close": "Tancar",
-    "intro_offline": "Tria una eina. Totes van dins d’aquest fitxer i funcionen sense connexió.",
-    "intro": "Tria una eina. Funcionen al mòbil i a l’ordinador; no desen dades de pacients.",
-    "download": "Descarregar versió sense connexió"
-   },
-   "en": {
-    "title": "Tools",
-    "open": "Open",
-    "back": "Tools",
-    "dev": "Developed by",
-    "close": "Close",
-    "intro_offline": "Choose a tool. They are all inside this file and work offline.",
-    "intro": "Choose a tool. They work on phone and computer and store no patient data.",
-    "download": "Download offline version"
-   },
-   "fr": {
-    "title": "Outils",
-    "open": "Ouvrir",
-    "back": "Outils",
-    "dev": "Développé par",
-    "close": "Fermer",
-    "intro_offline": "Choisissez un outil. Ils sont tous dans ce fichier et fonctionnent hors ligne.",
-    "intro": "Choisissez un outil. Ils fonctionnent sur mobile et ordinateur et n’enregistrent aucune donnée de patient.",
-    "download": "Télécharger la version hors ligne"
-   },
-   "it": {
-    "title": "Strumenti",
-    "open": "Apri",
-    "back": "Strumenti",
-    "dev": "Sviluppato da",
-    "close": "Chiudi",
-    "intro_offline": "Scegli uno strumento. Sono tutti in questo file e funzionano offline.",
-    "intro": "Scegli uno strumento. Funzionano su telefono e computer e non salvano dati dei pazienti.",
-    "download": "Scarica la versione offline"
-   }
-  }
- },
- "apps": [
-  {
-   "id": "gestacion",
-   "slug": "cf5213e8-fd07-43be-9f49-4b7f2e4b801a",
-   "lkey": "gestCalc.lang",
-   "icon": "cal",
-   "name": {
-    "es": "Calculadora gestacional",
-    "ca": "Calculadora gestacional",
-    "en": "Pregnancy calculator",
-    "fr": "Calculateur de grossesse",
-    "it": "Calcolatore gestazionale"
-   },
-   "desc": {
-    "es": "Gestograma digital: semanas de embarazo, fecha probable de parto y fechas de los controles, a partir de la FUR, la punción o la transferencia.",
-    "ca": "Gestograma digital: setmanes d’embaràs, data probable de part i dates dels controls, a partir de la DUR, la punció o la transferència.",
-    "en": "Digital pregnancy wheel: weeks of pregnancy, due date and check-up dates, from the LMP, egg retrieval or embryo transfer.",
-    "fr": "Disque de grossesse numérique : terme, date prévue d’accouchement et dates des examens, à partir de la DDR, de la ponction ou du transfert.",
-    "it": "Regolo ostetrico digitale: settimane di gravidanza, data presunta del parto e date dei controlli, dall’UM, dal pick-up o dal transfer."
-   },
-   "zone": "public",
-   "visible": true
+  "central": {
+    "version": "2.4",
+    "texts": {
+      "es": {
+        "title": "Herramientas",
+        "open": "Abrir",
+        "back": "Herramientas",
+        "dev": "Desarrollado por",
+        "close": "Cerrar",
+        "intro_offline": "Elige una herramienta. Todas van dentro de este archivo y funcionan sin conexión.",
+        "intro": "Elige una herramienta. Funcionan en el móvil y en el ordenador; no guardan datos de pacientes.",
+        "download": "Descargar versión sin conexión"
+      },
+      "ca": {
+        "title": "Eines",
+        "open": "Obrir",
+        "back": "Eines",
+        "dev": "Desenvolupat per",
+        "close": "Tancar",
+        "intro_offline": "Tria una eina. Totes van dins d’aquest fitxer i funcionen sense connexió.",
+        "intro": "Tria una eina. Funcionen al mòbil i a l’ordinador; no desen dades de pacients.",
+        "download": "Descarregar versió sense connexió"
+      },
+      "en": {
+        "title": "Tools",
+        "open": "Open",
+        "back": "Tools",
+        "dev": "Developed by",
+        "close": "Close",
+        "intro_offline": "Choose a tool. They are all inside this file and work offline.",
+        "intro": "Choose a tool. They work on phone and computer and store no patient data.",
+        "download": "Download offline version"
+      },
+      "fr": {
+        "title": "Outils",
+        "open": "Ouvrir",
+        "back": "Outils",
+        "dev": "Développé par",
+        "close": "Fermer",
+        "intro_offline": "Choisissez un outil. Ils sont tous dans ce fichier et fonctionnent hors ligne.",
+        "intro": "Choisissez un outil. Ils fonctionnent sur mobile et ordinateur et n’enregistrent aucune donnée de patient.",
+        "download": "Télécharger la version hors ligne"
+      },
+      "it": {
+        "title": "Strumenti",
+        "open": "Apri",
+        "back": "Strumenti",
+        "dev": "Sviluppato da",
+        "close": "Chiudi",
+        "intro_offline": "Scegli uno strumento. Sono tutti in questo file e funzionano offline.",
+        "intro": "Scegli uno strumento. Funzionano su telefono e computer e non salvano dati dei pazienti.",
+        "download": "Scarica la versione offline"
+      }
+    }
   },
-  {
-   "id": "medicacion",
-   "slug": "478699c0-381e-499e-9973-74a8cad1345c",
-   "lkey": "medTiming.lang",
-   "icon": "clock",
-   "name": {
-    "es": "Calculadora de horas de medicación",
-    "ca": "Calculadora d’hores de medicació",
-    "en": "Medication time calculator",
-    "fr": "Calculateur des heures de prise",
-    "it": "Calcolatore degli orari dei farmaci"
-   },
-   "desc": {
-    "es": "Indica el día y la hora de cada toma, contando hacia atrás desde la hora del procedimiento.",
-    "ca": "Indica el dia i l’hora de cada presa, comptant enrere des de l’hora del procediment.",
-    "en": "Gives the day and time of each dose, counting back from the time of the procedure.",
-    "fr": "Indique le jour et l’heure de chaque prise, à rebours depuis l’heure de l’intervention.",
-    "it": "Indica il giorno e l’ora di ogni assunzione, contando all’indietro dall’ora della procedura."
-   },
-   "zone": "public",
-   "visible": true
-  },
-  {
-   "id": "separar-examenes",
-   "lkey": "xca-lang",
-   "icon": "split",
-   "offline": false,
-   "name": {
-    "es": "Clasificador por paciente",
-    "ca": "Classificador per pacient",
-    "en": "Sort by patient",
-    "fr": "Classement par patient",
-    "it": "Classificatore per paziente"
-   },
-   "desc": {
-    "es": "Separa un PDF con exámenes mezclados en un archivo para la paciente y otro para la pareja. Busca los nombres en cada página. El documento no sale del ordenador. Mejor en ordenador, con Chrome o Edge.",
-    "ca": "Separa un PDF amb exàmens barrejats en un arxiu per a la pacient i un altre per a la parella. Busca els noms a cada pàgina. El document no surt de l’ordinador. Millor en ordinador, amb Chrome o Edge.",
-    "en": "Splits a PDF of mixed tests into one file for the patient and one for the partner. Finds the names on each page. The document never leaves the computer. In Spanish and Catalan. Best on a computer, with Chrome or Edge.",
-    "fr": "Sépare un PDF d’examens mélangés en un fichier pour la patiente et un autre pour le partenaire. Cherche les noms sur chaque page. Le document ne quitte pas l’ordinateur. En espagnol et catalan. De préférence sur ordinateur, avec Chrome ou Edge.",
-    "it": "Divide un PDF con esami mescolati in un file per la paziente e uno per il partner. Cerca i nomi in ogni pagina. Il documento non esce dal computer. In spagnolo e catalano. Meglio al computer, con Chrome o Edge."
-   },
-   "zone": "public",
-   "visible": true,
-   "newtab": true,
-   "beta": true
-  },
-  {
-   "id": "separar-documentos",
-   "lkey": "xca-lang",
-   "icon": "folder",
-   "offline": false,
-   "newtab": true,
-   "beta": true,
-   "name": {
-    "es": "Clasificador de documentos",
-    "ca": "Classificador de documents",
-    "en": "Document sorter",
-    "fr": "Classement de documents",
-    "it": "Classificatore di documenti"
-   },
-   "desc": {
-    "es": "Lee una carpeta de PDF y fotos, separa cada documento y le pone nombre: tipo, persona y fecha. Los documentos no salen del ordenador. Mejor en ordenador, con Chrome o Edge.",
-    "ca": "Llegeix una carpeta de PDF i fotos, separa cada document i li posa nom: tipus, persona i data. Els documents no surten de l’ordinador. Millor en ordinador, amb Chrome o Edge.",
-    "en": "Reads a folder of PDFs and photos, separates each document and names it: type, person and date. The documents never leave the computer. Best on a computer, with Chrome or Edge.",
-    "fr": "Lit un dossier de PDF et de photos, sépare chaque document et le nomme : type, personne et date. Les documents ne quittent pas l’ordinateur. De préférence sur ordinateur, avec Chrome ou Edge.",
-    "it": "Legge una cartella di PDF e foto, separa ogni documento e gli dà un nome: tipo, persona e data. I documenti non escono dal computer. Meglio al computer, con Chrome o Edge."
-   },
-   "zone": "public",
-   "visible": true
-  }
- ]
+  "apps": [
+    {
+      "id": "gestacion",
+      "slug": "cf5213e8-fd07-43be-9f49-4b7f2e4b801a",
+      "lkey": "gestCalc.lang",
+      "icon": "cal",
+      "name": {
+        "es": "Calculadora gestacional",
+        "ca": "Calculadora gestacional",
+        "en": "Pregnancy calculator",
+        "fr": "Calculateur de grossesse",
+        "it": "Calcolatore gestazionale"
+      },
+      "desc": {
+        "es": "Gestograma digital: semanas de embarazo, fecha probable de parto y fechas de los controles, a partir de la FUR, la punción o la transferencia.",
+        "ca": "Gestograma digital: setmanes d’embaràs, data probable de part i dates dels controls, a partir de la DUR, la punció o la transferència.",
+        "en": "Digital pregnancy wheel: weeks of pregnancy, due date and check-up dates, from the LMP, egg retrieval or embryo transfer.",
+        "fr": "Disque de grossesse numérique : terme, date prévue d’accouchement et dates des examens, à partir de la DDR, de la ponction ou du transfert.",
+        "it": "Regolo ostetrico digitale: settimane di gravidanza, data presunta del parto e date dei controlli, dall’UM, dal pick-up o dal transfer."
+      },
+      "zone": "public",
+      "visible": true
+    },
+    {
+      "id": "medicacion",
+      "slug": "478699c0-381e-499e-9973-74a8cad1345c",
+      "lkey": "medTiming.lang",
+      "icon": "clock",
+      "name": {
+        "es": "Calculadora de horas de medicación",
+        "ca": "Calculadora d’hores de medicació",
+        "en": "Medication time calculator",
+        "fr": "Calculateur des heures de prise",
+        "it": "Calcolatore degli orari dei farmaci"
+      },
+      "desc": {
+        "es": "Indica el día y la hora de cada toma, contando hacia atrás desde la hora del procedimiento.",
+        "ca": "Indica el dia i l’hora de cada presa, comptant enrere des de l’hora del procediment.",
+        "en": "Gives the day and time of each dose, counting back from the time of the procedure.",
+        "fr": "Indique le jour et l’heure de chaque prise, à rebours depuis l’heure de l’intervention.",
+        "it": "Indica il giorno e l’ora di ogni assunzione, contando all’indietro dall’ora della procedura."
+      },
+      "zone": "public",
+      "visible": true
+    },
+    {
+      "id": "separar-examenes",
+      "lkey": "xca-lang",
+      "icon": "split",
+      "offline": false,
+      "name": {
+        "es": "Clasificador por paciente",
+        "ca": "Classificador per pacient",
+        "en": "Sort by patient",
+        "fr": "Classement par patient",
+        "it": "Classificatore per paziente"
+      },
+      "desc": {
+        "es": "Separa un PDF con exámenes mezclados en un archivo para la paciente y otro para la pareja. Busca los nombres en cada página. El documento no sale del ordenador. Mejor en ordenador, con Chrome o Edge.",
+        "ca": "Separa un PDF amb exàmens barrejats en un arxiu per a la pacient i un altre per a la parella. Busca els noms a cada pàgina. El document no surt de l’ordinador. Millor en ordinador, amb Chrome o Edge.",
+        "en": "Splits a PDF of mixed tests into one file for the patient and one for the partner. Finds the names on each page. The document never leaves the computer. In Spanish and Catalan. Best on a computer, with Chrome or Edge.",
+        "fr": "Sépare un PDF d’examens mélangés en un fichier pour la patiente et un autre pour le partenaire. Cherche les noms sur chaque page. Le document ne quitte pas l’ordinateur. En espagnol et catalan. De préférence sur ordinateur, avec Chrome ou Edge.",
+        "it": "Divide un PDF con esami mescolati in un file per la paziente e uno per il partner. Cerca i nomi in ogni pagina. Il documento non esce dal computer. In spagnolo e catalano. Meglio al computer, con Chrome o Edge."
+      },
+      "zone": "public",
+      "visible": false,
+      "newtab": true,
+      "beta": true,
+      "moved": {
+        "to": "separar-documentos",
+        "query": "?modo=persona"
+      }
+    },
+    {
+      "id": "separar-documentos",
+      "lkey": "xca-lang",
+      "icon": "folder",
+      "offline": false,
+      "newtab": true,
+      "beta": true,
+      "name": {
+        "es": "Clasificador de documentos",
+        "ca": "Classificador de documents",
+        "en": "Document sorter",
+        "fr": "Classement de documents",
+        "it": "Classificatore di documenti"
+      },
+      "desc": {
+        "es": "Ordena una carpeta de PDF y fotos de dos formas: un PDF por persona, o cada documento separado con tipo, persona y fecha. Los documentos no salen del ordenador. Mejor en ordenador, con Chrome o Edge.",
+        "ca": "Ordena una carpeta de PDF i fotos de dues maneres: un PDF per persona, o cada document separat amb tipus, persona i data. Els documents no surten de l’ordinador. Millor en ordinador, amb Chrome o Edge.",
+        "en": "Sorts a folder of PDFs and photos in two ways: one PDF per person, or each document separated with type, person and date. The documents never leave the computer. Best on a computer, with Chrome or Edge.",
+        "fr": "Classe un dossier de PDF et de photos de deux façons : un PDF par personne, ou chaque document séparé avec type, personne et date. Les documents ne quittent pas l’ordinateur. De préférence sur ordinateur, avec Chrome ou Edge.",
+        "it": "Ordina una cartella di PDF e foto in due modi: un PDF per persona, o ogni documento separato con tipo, persona e data. I documenti non escono dal computer. Meglio al computer, con Chrome o Edge."
+      },
+      "zone": "public",
+      "visible": true,
+      "also": "separar-examenes"
+    }
+  ]
 }

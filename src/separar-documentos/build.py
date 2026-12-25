@@ -1,9 +1,9 @@
-"""Genera ../apps/separar-documentos.html (cal node_modules a ../separar-examenes, com diu el seu build.py). Aprofita la lectura de PDF, l'OCR i la cerca de noms de l'eina «¿De quién es cada página?»."""
+"""Genera ../out/Separar documentos.html. Aprofita la lectura de PDF, l'OCR i la cerca de noms de l'eina «¿De quién es cada página?»."""
 import re,os
-os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','separar-examenes'))
+os.chdir('/home/claude/sep')
 def one(s,k,v):
     assert s.count(k)==1,(s.count(k),k[:80]);return s.replace(k,v)
-m=open('main.js',encoding='utf8').read();core=m[m.index('/* ---- piezas incrustadas ---- */'):m.index('/* ---- clasificación ---- */')]
+m=open('src/main.js',encoding='utf8').read();core=m[m.index('/* ---- piezas incrustadas ---- */'):m.index('/* ---- clasificación ---- */')]
 # renglones con posición, además de las palabras
 core=one(core," return runs.flatMap(r=>Match.split("," P.lines=segs(runs.map(r=>({s:r.s,x:r.x/v.width,y:r.y/v.height,w:(r.X-r.x)/v.width,h:(r.Y-r.y)/v.height})),v.height/v.width);\n return runs.flatMap(r=>Match.split(")
 core=one(core,"async function textWords(","""// Une los trozos vecinos de un mismo renglón; un hueco grande separa columnas
@@ -19,12 +19,12 @@ assert core.count('pdf.getPage(P.no)')==2;core=core.replace('pdf.getPage(P.no)',
 core=one(core,'m.GlobalWorkerOptions.workerPort=new Worker(url([b]));','PW=m.PDFWorker.fromPort({port:new Worker(url([b]))});')
 core=one(core,'if(r.all>4&&!find({words:r.words}).any)','if(r.all>4&&people().some(a=>a.length)&&!find({words:r.words}).any)')
 core=one(core,'if(letters<60||img>.3){','if((letters<60&&!(letters>=15&&img<.02))||img>.3){')
-open('../separar-documentos/main.gen.js','w',encoding='utf8').write(open('../separar-documentos/text.js',encoding='utf8').read()+core+open('../separar-documentos/ui.js',encoding='utf8').read())
-a=open('app.html',encoding='utf8').read();css=a[a.index('<style>\n:root'):a.index('</style>',a.index('<style>\n:root'))]
-css+=open('../separar-documentos/extra.css',encoding='utf8').read()+'</style>\n</head>\n'
+open('doc/main.gen.js','w',encoding='utf8').write(open('doc/src/text.js',encoding='utf8').read()+core+open('doc/src/ui.js',encoding='utf8').read().replace('/*PER*/',open('doc/src/per.js',encoding='utf8').read()))
+a=open('src/app.html',encoding='utf8').read();css=a[a.index('<style>\n:root'):a.index('</style>',a.index('<style>\n:root'))]
+css+=open('doc/src/extra.css',encoding='utf8').read()+'</style>\n</head>\n'
 head=a[:a.index('<title>')]+'<title>Clasificador de documentos</title>\n<style>/*FONTS*/</style>\n'
 tail='<!--PAYLOADS-->\n<script>/*TESS*/</script>\n<script>/*PDFLIB*/</script>\n<script>/*MATCH*/</script>\n<script>/*MAIN*/</script>\n</body></html>\n'
-open('../separar-documentos/app.gen.html','w',encoding='utf8').write(head+css+open('../separar-documentos/body.html',encoding='utf8').read()+tail)
+open('doc/app.gen.html','w',encoding='utf8').write(head+css+open('doc/src/body.html',encoding='utf8').read()+tail)
 b=open('build.py',encoding='utf8').read()
-b=one(b,"open('app.html'","open('../separar-documentos/app.gen.html'");b=one(b,"open('match.js').read()","open('match.js').read()+open('../separar-documentos/names.js').read()+open('../separar-documentos/detect.js').read()");b=one(b,"open('main.js')","open('../separar-documentos/main.gen.js')");b=b.replace('../apps/separar-examenes.html','../apps/separar-documentos.html')
+b=one(b,"open('src/app.html'","open('doc/app.gen.html'");b=one(b,"open('src/match.js').read()","open('src/match.js').read()+open('doc/src/names.js').read()+open('doc/src/detect.js').read()");b=one(b,"open('src/main.js')","open('doc/main.gen.js')");b=one(b,'out/De quien es cada pagina.html','out/Separar documentos.html')
 exec(compile(b,'build','exec'))
