@@ -42,3 +42,13 @@ select.nd,.ndb{color:#7b8698;font-style:italic}.nd option{color:var(--ink);font-
 
 /* formulario + LOPD, documentos de identidad y fotos */
 .kt{--c:#56611a}.idc{--c:#1a6a80}.ft{--c:#a8246f}.ses select{flex:1}.fw{margin:0 0 4px 14px;color:var(--ink)}.fw select{margin:3px 0 0}#va.cat .sug{border-width:3px;box-shadow:0 0 0 3px #f3cfe3}.dr small.mis{color:#8e1a1d;font-weight:500}
+/* fecha elegida y botón para quitarla */
+.hl.fe{border:2px solid #b87d00;background:rgba(255,205,40,.38)}.drw{display:flex;gap:6px;align-items:center}.drw>:first-child{flex:1}.drw .ib{flex:none;width:38px;height:38px;border:1px solid #b9cfe8;border-radius:12px;background:#fff}.nof{min-height:42px;display:flex;align-items:center;padding:6px 11px;border:1px dashed #9fb0c6;border-radius:12px;color:var(--mute);text-decoration:line-through;font-size:15px}.fd small.dmk{color:#7a5200}
+
+/* configuración de tipos */
+.cfg{border:1px solid var(--line);border-radius:22px;padding:14px 20px}.cfg summary{cursor:pointer;font-size:18px;font-weight:600;min-height:32px}.cfg h3{margin:18px 0 0}.cfg h3 label{margin:0}
+.tr{display:grid;grid-template-columns:22px minmax(150px,230px) 1fr 38px;gap:6px 14px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.tr>input[type=checkbox]{width:20px;height:20px;margin:0}.tn b{font-weight:600;font-size:15px;overflow-wrap:anywhere}.tn input{margin:0;min-height:38px;font-size:15px;font-weight:600;width:100%}.tn small{color:var(--mute);font-size:12.5px}.tr.off .tn b,.tr.off .tn input,.tr.off .tw>span{text-decoration:line-through;color:var(--mute)}
+.tw{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--mute)}.tw>span{flex:1 1 260px}.tw .nw{width:190px;margin:0;min-height:36px;font-size:14px}
+.ta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;border-top:1px solid var(--line);padding:12px 0 0}.ta b{font-weight:600}.ta input{flex:1 1 180px;width:auto;margin:0;min-height:42px}#te:empty{display:none}
+.tx textarea{width:100%;box-sizing:border-box;font:14px/1.5 ui-monospace,Consolas,monospace;border:1px solid #b9cfe8;border-radius:12px;padding:10px 12px;margin:8px 0;resize:vertical;color:var(--ink);background:#fff}.tx textarea[readonly]{background:#f3f6fa}.dbs2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.tm{margin:14px 0 4px;font-size:15px}.tm a{color:var(--acc);font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){.tr{grid-template-columns:22px 1fr 38px}.tw{grid-column:2/-1;grid-row:2}}
