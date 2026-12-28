@@ -28,14 +28,16 @@ function info(P,i){const{A,B}=find(P);P.A=A;P.B=B;P.oth=null;P.who=A.strong.leng
  return P.inf={state:P.state,who:P.who,oth:P.oth,d:P.d,foto:!!P.foto,how:P.how,q:P.q,start:P.sp===1,single:srcs[P.src].n===1&&srcs[P.src].img}}
 const plainI=i=>({state:pages[i].state,who:pages[i].who,oth:pages[i].oth,d:pages[i].d,foto:!!pages[i].foto,how:pages[i].how,q:pages[i].q});
 function propose(){const z=found.find(q=>Names.same(q.name,$('mn').value));if(z&&z.sex&&!sxHand)$('sx').value=z.sex==='F'?'f':'m';const g=Detect.group(pages.map(info));docs=g.docs.map(mk);out=new Set(g.out);sel.clear();dirty=false}
+// El formulario de vitrificación es de una sola persona
+const soloK=l=>(l||[]).some(i=>pages[i].d.solo);
 // El formulario con la LOPD y los consentimientos son siempre de los dos (si hay pareja)
-const both=()=>$('pn').value.trim()&&$('mn').value.trim(),defWho=(ty,w)=>Detect.isK(ty)||(ty==='CONSENTIMIENTO'&&w!=='z')?both()?'x':$('pn').value.trim()?'p':'m':w||'';
-const mk=d=>({foto:!!d.foto,id:++seq,pages:d.pages,type:d.type||'',auto:d.type||'',who:defWho(d.type,d.who),oth:d.oth||'',date:d.date||'',alt:d.dates||[],tests:d.tests||[],soft:new Set(d.soft||[]),maybe:d.maybe||[],dt:!!d.typeDoubt,dd:!!d.dateDoubt,ok:false,hand:{}});
+const both=()=>$('pn').value.trim()&&$('mn').value.trim(),defWho=(ty,w,l)=>Detect.isK(ty)||(ty==='CONSENTIMIENTO'&&w!=='z')?both()&&!soloK(l)?'x':$('pn').value.trim()?'p':'m':w||'';
+const mk=d=>({foto:!!d.foto,id:++seq,pages:d.pages,type:d.type||'',auto:d.type||'',who:defWho(d.type,d.who,d.pages),oth:d.oth||'',date:d.date||'',alt:d.dates||[],tests:d.tests||[],soft:new Set(d.soft||[]),maybe:d.maybe||[],dt:!!d.typeDoubt,dd:!!d.dateDoubt,ok:false,hand:{}});
 // Vuelve a leer los datos de un documento cuando cambian sus páginas; respeta lo escrito a mano
-function redo(d){d.pages.sort((a,b)=>a-b);const g=Detect.group(d.pages.map(plainI)).docs,x=g.find(z=>z.type)||g[0];if(!x)return;const w=g.find(z=>z.who),best=g.filter(z=>z.date).sort((a,b)=>b.dq-a.dq)[0],h=d.hand;
- if(!h.type){const ks=new Set(d.pages.map(i=>pages[i].d.kit).filter(Boolean));d.type=x.kit&&ks.size?Detect.kitName(ks):x.type||'';d.auto=d.type;d.dt=x.typeDoubt;d.foto=!!x.foto}if(!h.who){d.who=defWho(d.type,w?w.who:'');d.oth=w&&w.oth||''}if(!h.date){d.date=best&&!noDate(d)?best.date:'';d.dd=!!(best&&best.dateDoubt)}
+function redo(d){d.pages.sort((a,b)=>a-b);const g=Detect.group(d.pages.map(plainI)).docs,x=g.find(z=>z.type)||g[0];if(!x){if(!d.hand.type&&d.pages.some(i=>pages[i].d.info)){d.type=d.auto='INFORMACIÓN';d.who=d.who||'p'}return}const w=g.find(z=>z.who),best=g.filter(z=>z.date).sort((a,b)=>b.dq-a.dq)[0],h=d.hand;
+ if(!h.type){const ks=new Set(d.pages.map(i=>pages[i].d.kit).filter(Boolean));d.type=x.kit&&ks.size?Detect.kitName(ks):x.type||'';d.auto=d.type;d.dt=x.typeDoubt;d.foto=!!x.foto}if(!h.who){d.who=defWho(d.type,w?w.who:'',d.pages);d.oth=w&&w.oth||''}if(!h.date){d.date=best&&!noDate(d)?best.date:'';d.dd=!!(best&&best.dateDoubt)}
  d.alt=[];d.tests=[];for(const z of g){for(const q of z.dates)if(!d.alt.some(w=>w.iso===q.iso))d.alt.push(q);for(const q of z.tests)if(!d.tests.includes(q))d.tests.push(q)}}
-const isID=d=>Detect.ID.includes(d.type),isF=d=>d.type==='FOTO',noDate=d=>isID(d)||isF(d)||Detect.isK(d.type);
+const isID=d=>Detect.ID.includes(d.type),isF=d=>d.type==='FOTO',noDate=d=>isID(d)||isF(d)||d.type==='INFORMACIÓN'||Detect.isK(d.type);
 const missK=l=>{const a=l.map(i=>pages[i].d);for(const d of a)if(d.kit)a.kitLast=d.kit;return Detect.kitMiss(a).map(([k,m,n])=>`${tn(k)} ${m.map(x=>x+'/'+n).join(', ')}`).join(' · ')};
 // t = imprescindible, q = falta un dato, k = comprobar
 function issues(d){const o=[];if(!d.type)o.push(['t',t.i_type]);if(d.ok)return o;if(!d.who){if(!isF(d))o.push(['q',t.i_who])}else if(d.who==='z'&&!d.hand.who)o.push(['q',f('i_oth',d.oth)]);if(!noDate(d)&&d.type&&!d.date)o.push(['q',t.i_date]);
@@ -82,8 +84,8 @@ function tile(i,d){const P=pages[i],bx=el('div','th '+(d?hue(d)+(soft(d,i)?' sof
  if(d&&i!==d.pages[0])tp.append(icon('c',`${t.cut} (${N})`,()=>cutAt(i),'x'+i));
  tp.append(icon('r',`${t.rr}: ${N}`,()=>rotate(i,90),'t'+i),d?icon('x',`${t.excl}: ${N}`,()=>exclude([i]),'d'+i):icon('u',`${t.incl}: ${N}`,()=>include(i),'d'+i));
  const b=btn('mn','',()=>open(i),'g'+i),im=el('span','im');if(P.thumb){const g=el('img');g.src=P.thumb;g.alt='';im.append(g)}if(turn(P))im.append(el('span','bdg',t.badge));
- const cp=el('span','cap');cp.append(el('b','',N));const n=P.state==='blank'?t.blank:P.state!=='ok'&&!P.d.type?t.unread:d&&soft(d,i)?t.cont:'';if(n)cp.append(el('small','',n));if(srcs.length>1)cp.append(el('small','fn',srcs[P.src].name));b.append(im,cp);bx.append(tp,b);return bx}
-const set=(d,k,v)=>{dirty=true;d.hand[k]=1;d[k]=v;if(k==='type'){d.dt=false;if(!d.hand.who)d.who=defWho(v,d.who)}if(k==='date')d.dd=false};
+ const cp=el('span','cap');cp.append(el('b','',N));const n=P.state==='blank'?t.blank:P.d.info?t.infop:P.state!=='ok'&&!P.d.type?t.unread:d&&soft(d,i)?t.cont:'';if(n)cp.append(el('small','',n));if(srcs.length>1)cp.append(el('small','fn',srcs[P.src].name));b.append(im,cp);bx.append(tp,b);return bx}
+const set=(d,k,v)=>{dirty=true;d.hand[k]=1;d[k]=v;if(k==='type'){d.dt=false;if(!d.hand.who)d.who=defWho(v,d.who,d.pages)}if(k==='date')d.dd=false};
 const focusK=k=>{const e=[...document.querySelectorAll(`[data-k="${k}"]`)].pop();if(e){e.focus();try{e.showPicker&&e.type==='date'&&e.showPicker()}catch{}}};
 const opts=(s,a,v)=>{for(const[x,y]of a){const o=el('option','',y);o.value=x;s.append(o)}s.value=v};
 // Los tres campos (tipo, persona, fecha), iguales en la lista y en la vista ampliada
@@ -132,7 +134,7 @@ async function analyze(){const me=++run;stage='busy';msg=null;skipped=skipped.fi
  if(run!==me)return;srcs=good;if(!srcs.length)return fail('none');pages=srcs.flatMap((s,k)=>Array.from({length:s.n},(_,j)=>({src:k,sp:j+1,rot:0,words:[],lines:[]})));pages.forEach((P,i)=>P.no=i+1);
  let next=0,done=0;const t0=Date.now(),lanes=Math.max(1,Math.min(4,Math.floor((navigator.hardwareConcurrency||2)/2)));
  const tick=()=>{const s=(Date.now()-t0)/1000,m=Math.round(s/done*(pages.length-done)/60);$('pb').style.width=100*done/pages.length+'%';$('pt').textContent=f('reading',done,pages.length)+(s>15&&done>1&&done<pages.length?' · '+(m<1?t.left0:f('left',m)):'')};$('pt').textContent=f('reading',0,pages.length);
- await Promise.all(Array.from({length:lanes},async(_,k)=>{while(next<pages.length&&run===me){const P=pages[next++];await readPage(P,async()=>{if(!pool)$('pt').textContent=t.prep;return(await getPool())[k]});if(run===me){P.names=Names.scan(P.lines||[]);done++;tick()}}}));
+ await Promise.all(Array.from({length:lanes},async(_,k)=>{while(next<pages.length&&run===me){const P=pages[next++];await readPage(P,async()=>{if(!pool)$('pt').textContent=t.prep;return(await getPool())[k]});if(run===me){P.names=Detect.page(P.lines||[]).info?[]:Names.scan(P.lines||[]);done++;tick()}}}));
  if(run!==me)return;who()}
 /* ---- ¿quiénes son? ---- */
 let guess={};
@@ -153,7 +155,7 @@ async function open(i){cur=i;const P=pages[i];if(!$('dlg').open)$('dlg').showMod
  const box=$('pg').clientWidth-32;c.style.width=Math.min(box,c.width,c.width/c.height*1500)+'px';sh.replaceChildren(c);const seen=new Set();
  for(const[k,h]of[['p',P.A],['m',P.B]])for(const s of h.strong)for(const j of s.ix){const w=P.words[j],id=k+Math.round(w.x*60)+'_'+Math.round(w.y*90);if(seen.has(id))continue;seen.add(id);let z=w;for(let q=0;q<(P.turn||0);q+=90)z={x:1-z.y-z.h,y:z.x,w:z.h,h:z.w};const e=el('i','hl '+k);e.style.cssText=`left:calc(${z.x*100}% - 4px);top:calc(${z.y*100}% - 4px);width:calc(${z.w*100}% + 8px);height:calc(${z.h*100}% + 8px)`;sh.append(e)}$('pg').scrollTop=0}
 function side(){if(mode==='p')return sideP();$('va').className='';const P=pages[cur],d=docOf(cur);$('vt').textContent=`${t.page} ${P.no} / ${pages.length}`;$('vd').textContent=srcs[P.src].path;const w=$('vf');w.replaceChildren(el('h3','',d?`${t.doc} ${docs.indexOf(d)+1} · ${pgl(d.pages)}`:t.excld));if(d){w.append(fields(d,'v',cur));for(const e of[warn(d,'v'),learnBox(d)])if(e)w.append(e);w.append(el('p','fnm',fnames().get(d)))}
- const y=[];if(P.state==='blank')y.push(t.blank);else{if(P.state!=='ok'&&!P.d.type)y.push(t.w_un);y.push(P.how==='ocr'?t.ocr:t.txt)}if(P.rot)y.push(t.rot);if(P.turn)y.push(t.turned);$('why').textContent=y.join(' ');
+ const y=[];if(P.state==='blank')y.push(t.blank);else{if(P.d.info)y.push(t.y_inf);if(P.state!=='ok'&&!P.d.type)y.push(t.w_un);y.push(P.how==='ocr'?t.ocr:t.txt)}if(P.rot)y.push(t.rot);if(P.turn)y.push(t.turned);$('why').textContent=y.join(' ');
  const a=[];if(d&&cur!==d.pages[0])a.push(btn('b',t.cut,()=>cutAt(cur),'v1'));if(d&&cur===d.pages[0]&&docs.indexOf(d)>0)a.push(btn('b',t.join,()=>join(d),'v2'));a.push(d?btn('b',t.excl,()=>exclude([cur]),'v3'):btn('b',t.incl,()=>include(cur),'v3'));$('va').replaceChildren(...a);
  const q=pend().filter(z=>z!==d);$('np').hidden=!q.length;$('prev').disabled=cur===0;$('next').disabled=cur===pages.length-1}
 $('np').onclick=()=>{if(mode==='p'){const q=pendP(),n=q.find(i=>i>cur)??q[0];if(n!==undefined)open(n);return}const d=docOf(cur),q=pend().filter(z=>z!==d),n=q.find(z=>z.pages[0]>cur)||q[0];if(n)open(n.pages[0])};
