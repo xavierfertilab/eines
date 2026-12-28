@@ -45,7 +45,7 @@ function issues(d){const o=[];if(!d.type)o.push(['t',t.i_type]);if(d.ok)return o
 const pend=()=>docs.filter(d=>issues(d).length);
 const clean1=n=>nfc(n).replace(/[’']/g,' ').replace(/[^\p{L}\p{M}\d ._()+-]/gu,' ').replace(/\s+/g,' ').replace(/^[ .]+|[ .]+$/g,'')||'documento';
 const whoN=d=>d.who==='x'?nm('p')+' + '+nm('m'):d.who==='z'?d.oth:d.who?nm(d.who):'';
-const base=d=>[d.type?tn(d.type,FL):t.notype,whoN(d),noDate(d)?'':d.date].filter(Boolean).join(' - ');
+const base=d=>[isID(d)?'ID':d.type?tn(d.type,FL):t.notype,whoN(d),noDate(d)?'':d.date].filter(Boolean).join(' - ');
 // «FOTO ELLA - Nombre 01»; sin persona, «FOTO 01»
 const fotoN=(w,o)=>{const q=FW[LG.indexOf(FL)],h=$('sx').value!=='f',n=w==='x'?nm('p')+' + '+nm('m'):w==='z'?o:w?nm(w):'';return clean1([tn('FOTO',FL)+(w==='p'?' '+q[0]:w==='m'?' '+q[h?1:2]:''),n].filter(Boolean).join(' - ')).slice(0,150)};
 const cnt2=(n,b)=>{const k='#'+b.toLowerCase();n[k]=(n[k]||0)+1;return`${b} ${String(n[k]).padStart(2,'0')}`};

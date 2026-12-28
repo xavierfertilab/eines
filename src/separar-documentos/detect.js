@@ -17,6 +17,8 @@ const T={
 'RECETA':[/\b(receta medica|recepta medica|ordonnance|ricetta medica|prescription)\b/,9],
 'INFORME MÉDICO':[/\b(informe (medic\w*|clinic\w*|d'alta|de alta|de consulta|quirurgic\w*)|rapport medical|compte[- ]rendu (medical|de consultation|operatoire|d'hospitalisation|d'intervention)|relazione (medica|clinica)|lettera di dimissione|(medical|clinical) (report|summary|letter)|discharge summary|operative report|certifica(do|t|to) medic\w*|medical certificate)\b/,10],
 'ANALÍTICA':[/\b(analitic\w*|analisis (clinic\w*|de sang\w*)|analisis? (cliniques?|de sang)|analyses? (de |d')?(biologi\w*|sang\w*|medical\w*|laborato\w*)|biologie medicale|resultats? d'analyses?|esami? (di laboratorio|del sangue|ematochimic\w*)|referto (di laboratorio|analisi)|blood (tests?|results|work)|(laboratory|lab) (reports?|results|tests?)|laborator\w+ (de analisis|d'analisis|analisi|de biologi\w*)|analisi (di laboratorio|del sangue|cliniche|chimico\w*))\b/,6]};
+const IDK=[/\b(nacionalidad|nacionalitat|nationality|nationalite|cittadinanza|staatsangehorigkeit)\b/,/\bid(esp|fra)|\bc<?ita|\bp<[a-z]{3}/,/\b(num\.? ?(de )?sopor\w*|soport|num\.? sopor\w*|idesp\w*)\b/,/\b(valido hasta|validez|valid until|date of expiry|expiry|date d'expir\w*|valable jusqu\w*|scadenza|fecha de caducidad)\b/,/\b(documento nacional|documento de identidad|identity card|carte nationale|carte d'ident\w*|carta d'ident\w*|republique francaise|repubblica italiana|ministero dell'interno|reino de espana)\b/,/\b(lugar de nacimiento|lloc de naixement)[^]*\b(domicilio|domicili)\b|\b(domicilio|domicili)[^]*\b(lugar de nacimiento|lloc de naixement)\b/],
+IDF=[/\b(apellidos?|cognoms|surname|nom|cognome)\b/,/\b(nombre|given names?|prenoms?|nome)\b/,/\b(sexo?|sexe|sesso)\b/,/\b(fecha de nacimiento|data de naixement|date of birth|date de naissance|data di nascita|luogo e data)\b/,/\b\d{8} ?-?[a-z]\b/];
 const PASS=/\b(pasaporte|passaport|passeport|passaporto|passport)\b/,DNI=/\b(documento nacional de identidad|document nacional d'identitat|carte nationale d'identite|carte d'identite|carta d'identita|identity card|national identity|permiso de residencia|permis de residencia|titre de sejour|permesso di soggiorno|residence permit)\b/;
 // Pruebas de una analítica, agrupadas como en la lista de exámenes de base
 const LAB={
@@ -95,6 +97,8 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  const mrz=L.map(l=>l.s.replace(/\s/g,'').replace(/[«‹]/g,'<')).find(s=>(s.match(/</g)||[]).length>=4&&/^[A-Z0-9<]{15,}$/i.test(s));
  if(mrz)add(/^P[<A-Z]/.test(mrz)&&!/^PA?[0-9]/.test(mrz)?'PASAPORTE':'DNI',28);
  if(words<110)for(const l of L){if(PASS.test(l.f)&&(l.f.match(/\p{L}+/gu)||[]).length<=6&&!/dni|nie\b|n[ºo°]/.test(l.f))add('PASAPORTE',18);if(DNI.test(l.f))add('DNI',18)}
+ // DNI o pasaporte mal leído: varios campos propios de un documento de identidad, con poco texto y sin resultados
+ if(words<110&&marks<2&&!sc.DNI&&!sc.PASAPORTE){const own=IDK.filter(r=>r.test(all)).length,fld=IDF.filter(r=>r.test(all)).length;if(own>=2||(own&&own+fld>=3))add(PASS.test(all)?'PASAPORTE':'DNI',17)}
  const pl=L.map(l=>' '+plain(l.s)+' ');for(const c of opt.custom||[])if(pl.some(s=>s.includes(' '+c.phrase+' ')))add(c.type,40);
  let r=Object.entries(sc).filter(e=>e[1]>=10).sort((a,b)=>b[1]-a[1]);
  // Un título concreto manda sobre «analítica» o «informe», que son genéricos
