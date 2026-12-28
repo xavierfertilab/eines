@@ -82,7 +82,7 @@ function findDates(L0,today){const o=[];
    if(!lab){const left=L.filter(z=>z!==l&&row(z,l)&&z.x+z.w<=l.x+.01&&l.x-z.x-z.w<.3&&!dates(z.f).length).sort((a,b)=>b.x-a.x)[0];if(d===ds[0]&&left)lab=kind(left.f.slice(-48))}
    if(!lab){const up=L.filter(z=>z!==l&&z.y<l.y&&l.y-z.y<Math.max(.035,l.h*3)&&over(z,l)>-.005&&!dates(z.f).length).sort((a,b)=>b.y-a.y||over(b,l)-over(a,l))[0];if(up&&up.f.length<45)lab=kind(up.f)}
    if(!lab)lab={k:'?',q:3};if(lab.k==='x'||d.iso>today)continue;const age=(+today.slice(0,4))-(+d.iso.slice(0,4));if(age>12&&lab.q<6)continue;
-   o.push({iso:d.iso,k:lab.k,q:lab.q,amb:d.amb,age})}}
+   const n=l.f.length||1;o.push({iso:d.iso,k:lab.k,q:lab.q,amb:d.amb,age,box:{x:l.x+l.w*d.i/n,y:l.y,w:l.w*(d.e-d.i)/n,h:l.h}})}}
  o.sort((a,b)=>b.q-a.q||(a.iso<b.iso?-1:1));const u=[];for(const d of o)if(!u.some(z=>z.iso===d.iso))u.push(d);return u}
 /* ---- página ---- */
 const PN=/(?:\b(?:pagina|pag|page|p|hoja|full|fulla|foglio|feuille|sheet)\b\.?\s?(?:n[ºo°]?\s?)?:?\s?)(\d{1,2})\s?(?:de|d'|of|sur|di|\/)\s?(\d{1,2})(?!\d|\s?\/)/;
