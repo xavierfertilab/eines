@@ -106,7 +106,9 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  // DNI o pasaporte mal leído: varios campos propios de un documento de identidad, con poco texto y sin resultados
  if(words<110&&marks<2&&!sc.DNI&&!sc.PASAPORTE){const own=IDK.filter(r=>r.test(all)).length,fld=IDF.filter(r=>r.test(all)).length;if(own>=2||(own&&own+fld>=3))add(PASS.test(all)?'PASAPORTE':'DNI',17)}
  const weak=L.some(l=>l.y<.4&&!/[\d:]/.test(l.f)&&(l.f.match(/\p{L}+/gu)||[]).length<=6&&RES.test(l.f));
- const pl=L.map(l=>' '+plain(l.s)+' ');for(const c of opt.custom||[])if(pl.some(s=>s.includes(' '+c.phrase+' ')))add(c.type,40);
+ const pl=L.map(l=>' '+plain(l.s)+' ');const nw=s=>s.trim().split(' ').length;for(const c of opt.custom||[])if(pl.some(s=>s.includes(' '+c.phrase+' ')&&nw(s)<=nw(c.phrase)+6))add(c.type,40);
+ // Tipos que la persona ha desactivado: no se proponen, y queda el siguiente
+ const off=opt.off||[];for(const t of off)delete sc[t];
  let r=Object.entries(sc).filter(e=>e[1]>=10).sort((a,b)=>b[1]-a[1]);
  // Un título concreto manda sobre «analítica» o «informe», que son genéricos
  const gen=t=>t==='ANALÍTICA'||t==='INFORME MÉDICO',spec=r.find(e=>!gen(e[0])&&e[1]>=15);
@@ -124,7 +126,7 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  let pn=null,k=all.match(PN);if(k)pn={n:+k[1],of:+k[2]};else for(const l of L)if((l.y<.12||l.y>.88)&&(k=l.f.match(/^\s*(\d{1,2})\s?\/\s?(\d{1,2})\s*$/)))pn={n:+k[1],of:+k[2]};
  if(pn&&(pn.n<1||pn.n>pn.of||pn.of>60))pn=null;
  const titles=[];for(const l of L.filter(l=>l.y<.55&&!/\d/.test(l.s)).sort((a,b)=>(b.h>med*1.25)-(a.h>med*1.25)||a.y-b.y)){const p=plain(l.s),n=p.split(' ').length;if(p.length>=5&&n<=8&&!titles.some(z=>z.p===p))titles.push({p,s:l.s.trim()})}
- return{type:inf?'INFORMACIÓN':kt||type,kit:kt,info:inf,weak,solo:kt==='FORM'&&SOLO.test(one),typeDoubt:!kt&&!inf&&typeDoubt,score:r[0]?r[0][1]:0,dates:ds,date:top?top.iso:null,dq:top?top.q:0,dateDoubt:!!dateDoubt,tests:!kt&&type==='ANALÍTICA'?tests:[],pn,titled:titled||!!kt,titles:titles.slice(0,14)}}
+ return{type:inf?'INFORMACIÓN':kt||type,kit:kt,info:inf,weak:weak&&!off.includes('RESULTADOS'),solo:kt==='FORM'&&SOLO.test(one),typeDoubt:!kt&&!inf&&typeDoubt,score:r[0]?r[0][1]:0,dates:ds,date:top?top.iso:null,dq:top?top.q:0,dateDoubt:!!dateDoubt,tests:!kt&&type==='ANALÍTICA'?tests:[],pn,titled:titled||!!kt,titles:titles.slice(0,14)}}
 /* ---- agrupación ---- I: [{state, who:'p'|'m'|'x'|null, d:page()}] */
 const bad=s=>s!=='ok'&&s!=='blank';
 const sameWho=(a,b)=>!a||!b||a===b||(a==='x'&&b!=='z')||(b==='x'&&a!=='z');
