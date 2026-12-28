@@ -271,7 +271,7 @@ if(typeof module!=='undefined')module.exports=Match;
 const Names=(()=>{
 const F=typeof Match!=='undefined'?Match.fold:require('../../src/match.js').fold;
 const PART=new Set('de del la las los i y e da do dos das di della van von der den du des le lo san santa mc mac el al ben bin'.split(' '));
-const STOP=new Set('fecha edad sexo dni nie nif nhc date nee ne nata nato nat data naixement nacimiento naissance nascita historia numero num doctor doctora dr dra dott medico medica facultativo solicitante prescripteur medecin laboratorio laboratoire informe referto telefono tel direccion adresse domicilio episodio muestra peticion paciente pacient patient patiente paziente pareja nombre apellidos cognoms nom prenom nome cognome name surname sex sexe sesso age eta edat birth born dob id ref dossier procedencia servicio hospital clinica centro centre center mutua entidad compania fertilab barcelona espana france italia madame monsieur mme mlle sra sr sig signora signor mrs mr ms adresse resultados resultats results risultati analisis analitica hemograma ecografia seminograma nacionalidad nacionalitat nationality nationalite cittadinanza esp fra ita'.split(' '));
+const STOP=new Set('fecha edad sexo dni nie nif nhc date nee ne nata nato nat data naixement nacimiento naissance nascita historia numero num doctor doctora dr dra dott medico medica facultativo solicitante prescripteur medecin laboratorio laboratoire informe referto telefono tel direccion adresse domicilio episodio muestra peticion paciente pacient patient patiente paziente pareja nombre apellidos cognoms nom prenom nome cognome name surname sex sexe sesso age eta edat birth born dob id ref dossier procedencia servicio hospital clinica centro centre center mutua entidad compania fertilab barcelona espana france italia madame monsieur mme mlle sra sr sig signora signor mrs mr ms adresse resultados resultats results risultati analisis analitica hemograma ecografia seminograma nacionalidad nacionalitat nationality nationalite cittadinanza esp fra ita ivf fiv icsi iui iac iad fet tec pma ropa pgt pgta amh dob mrn md phd physician cycle ciclo cicle treatment tratamiento traitement trattamento protocol protocolo protocole report rapport female male'.split(' '));
 const cap=w=>w.toLowerCase().replace(/(^|[-'’])\p{L}/gu,c=>c.toUpperCase());
 const title=s=>s.split(' ').map((w,i)=>PART.has(F(w))&&i?w.toLowerCase():cap(w)).join(' ');
 // Toma palabras de nombre desde el principio de un texto
@@ -288,10 +288,10 @@ const L1=/\b(paciente|pacient|patiente?|paziente|nombre y apellidos|apellidos y 
 const TI=/^\s*(mme|madame|mlle|mrs|sra|sig\.? ?ra|signora|mr|monsieur|m|sr|sig|signor)\.?\s+(?=\S)/;
 const SU=/\b(apellidos?|cognoms?|cognome|surname|last name|family name|nom de famille|nom de naissance|noms?)\b\s*(?:\/[^:]*)?[:.]?\s*/,GI=/\b(nombres?|noms?|prenoms?|prenom\(s\)|nome|first name|given names?)\b\s*(?:\/[^:]*)?[:.]?\s*/;
 const over=(a,b)=>Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x);
-function scan(lines){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({...l,f:F(l.s).replace(/[’`´]/g,"'")})),out=[],add=(w,src,q,sex)=>{const r=real(w);if(r.length<2||r.length>6||r.some(x=>F(x).length>18))return;const n=title(w.join(' '));if(!out.some(o=>F(o.name)===F(n)&&o.src===src))out.push({name:n,src,q,sex:sex||null})};
+function scan(lines){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({...l,f:F(l.s).replace(/[’`´]/g,"'")})),out=[],add=(w,src,q,sex,ord)=>{const r=real(w);if(r.length<2||r.length>6||r.some(x=>F(x).length>18))return;const n=title(w.join(' '));if(!out.some(o=>F(o.name)===F(n)&&o.src===src))out.push({name:n,src,q,sex:sex||null,ord:!!ord})};
  // 1. Código de lectura mecánica
  const Z=L.map(l=>l.s.replace(/\s/g,'').replace(/[«‹(]/g,'<').toUpperCase()).filter(s=>s.length>=14&&(s.match(/</g)||[]).length>=2);let sex=null;for(const z of Z){const k=z.match(/\d{6}[\dO]([MF])[\dO]{6}/);if(k)sex=k[1]}
- const mrz=(s,g)=>{const cl=x=>x.replace(/0/g,'O').replace(/1/g,'I').split('<').filter(y=>/^[A-Z]{2,}$/.test(y)&&!/^(K|C|L|S)+$/.test(y));const a=cl(s),b=cl(g).slice(0,4);if(a.length&&b.length)add([...b,...a],'mrz',6,sex)};
+ const mrz=(s,g)=>{const cl=x=>x.replace(/0/g,'O').replace(/1/g,'I').split('<').filter(y=>/^[A-Z]{2,}$/.test(y)&&!/^(K|C|L|S)+$/.test(y));const a=cl(s),b=cl(g).slice(0,4);if(a.length&&b.length)add([...b,...a],'mrz',6,sex,1)};
  for(let i=0;i<Z.length;i++){const z=Z[i];let k;if(k=z.match(/^P[<A-Z][A-Z<]{3}([A-Z<0]+?)<<([A-Z<0]+?)(?:<<|$)/))mrz(k[1],k[2]);
   else if((k=z.match(/^ID?FRA([A-Z<]{2,25}?)<{2,}/))&&Z[i+1]){const g=Z[i+1].match(/^[A-Z0-9]{12,13}([A-Z]{2,}(?:<{1,2}[A-Z]{2,})*)<*/);if(g)mrz(k[1],g[1].replace(/<<.*/,''))}
   else if(!/\d{4}/.test(z)&&(k=z.match(/^([A-Z][A-Z<0]+?)<<([A-Z][A-Z<0]*?)(?:<<|<*$)/)))mrz(k[1],k[2])}
@@ -308,15 +308,17 @@ function scan(lines){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({...l,f:F(
   if(isS&&!S){const re=fr?/\b(nom de famille|nom de naissance|noms?)\b(?!s?\w)\s*(?:\/[^:]*)?[:.]?\s*/:SU;S=val(l,re,1);if(S)S.l=l}
   if(isG&&!G){const re=fr?/\bprenoms?(\(s\))?\s*(?:\/[^:]*)?[:.]?\s*/:GI;G=val(l,re,1)}}
  if(S&&G){if(card){const d=L.filter(z=>z.y>S.l.y&&z.y-S.l.y<.12&&over(z,S.l)>-.02&&!/\b(nombre|nom|prenom|nome|sexo|sex)\b/.test(z.f)).sort((a,b)=>a.y-b.y);if(d[1]&&d[0]&&take(d[0].s).w.join()===S.w.join()&&d[1].y-d[0].y<.035){const e=take(d[1].s).w;if(e.length===1&&F(e[0])!==F(G.w[0]))S.w=[...S.w,...e]}}
-  if(F(S.w.join(' '))!==F(G.w.join(' ')))add([...G.w.slice(0,3),...S.w],card?'id':'label',card?4:2)}
+  if(F(S.w.join(' '))!==F(G.w.join(' ')))add([...G.w.slice(0,3),...S.w],card?'id':'label',card?4:2,null,1)}
  return out}
 const tk=n=>[...new Set((F(n).match(/\p{L}+/gu)||[]).filter(t=>t.length>1&&!PART.has(t)))];
 const d1=(a,b)=>{if(a===b)return true;if(a.length<5||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;let x=a.length,y=b.length;while(x>i&&y>i&&a[x-1]===b[y-1]){x--;y--}return x-i<=1&&y-i<=1};
 const same=(a,b)=>{const A=tk(a),B=tk(b),e=A.filter(t=>B.includes(t)).length,n=A.filter(t=>B.some(z=>d1(t,z)||(e>=2&&t.length>=3&&z.length>=3&&d1(t+'##',z+'##')))).length;return n>=2&&(n>=Math.min(A.length,B.length)||n>=3)};
 // Agrupa las menciones: [{name, n, w, sex, src, at:[{i,src}]}], de más a menos seguras. it: [{i, found:[…]}]
-function people(it){const g=[];for(const{i,found}of it)for(const c of[...found].sort((a,b)=>b.q-a.q)){let z=g.find(z=>z.all.some(n=>same(n,c.name)));if(!z)g.push(z={all:[],w:0,at:[],sx:{}});z.all.push(c.name);if(!z.at.some(a=>a.i===i))z.w+=c.q;z.at.push({i,src:c.src,q:c.q});if(c.sex)z.sx[c.sex]=(z.sx[c.sex]||0)+c.q}
+function people(it){const g=[];for(const{i,found}of it)for(const c of[...found].sort((a,b)=>b.q-a.q)){let z=g.find(z=>z.all.some(n=>same(n,c.name)));if(!z)g.push(z={all:[],ok:[],w:0,at:[],sx:{}});z.all.push(c.name);if(c.ord)z.ok.push({n:c.name,q:c.q});if(!z.at.some(a=>a.i===i))z.w+=c.q;z.at.push({i,src:c.src,q:c.q});if(c.sex)z.sx[c.sex]=(z.sx[c.sex]||0)+c.q}
  return g.map(z=>{const cnt={};z.all.forEach(n=>cnt[F(n)]=(cnt[F(n)]||0)+1);const ac={};z.all.forEach(n=>n.split(/[ -]/).forEach(w=>{if(F(w)!==w.toLowerCase())ac[F(w)]=w}));
-  let best=[...z.all].sort((a,b)=>tk(b).length-tk(a).length||cnt[F(b)]-cnt[F(a)])[0];best=best.split(' ').map(w=>w.split('-').map(p=>ac[F(p)]||p).join('-')).join(' ');const top=[...z.at].sort((a,b)=>b.q-a.q)[0];
+  // Manda el documento de identidad (se sabe qué es nombre y qué apellido); si no hay, campos separados; si no, la mención más completa
+  const sup=n=>tk(n).filter(t=>z.all.filter(m=>tk(m).includes(t)).length>1).length,top0=Math.max(0,...z.ok.map(o=>o.q));
+  let best=z.ok.filter(o=>o.q===top0).map(o=>o.n).sort((a,b)=>sup(b)-sup(a)||tk(b).length-tk(a).length)[0]||[...z.all].sort((a,b)=>tk(b).length-tk(a).length||cnt[F(b)]-cnt[F(a)])[0];best=best.split(' ').map(w=>w.split('-').map(p=>ac[F(p)]||p).join('-')).join(' ');const top=[...z.at].sort((a,b)=>b.q-a.q)[0];
   return{name:best,w:z.w,n:new Set(z.at.map(a=>a.i)).size,sex:(z.sx.F||0)>(z.sx.M||0)?'F':z.sx.M?'M':null,src:top.src,i:top.i,at:z.at}}).sort((a,b)=>b.w-a.w)}
 return{scan,people,same,tk,title}})();
 if(typeof module!=='undefined')module.exports=Names;
