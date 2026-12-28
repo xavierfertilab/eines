@@ -14,6 +14,10 @@ const T={
 'MAMOGRAFÍA':[/\b(mamografi\w+|mammograph\w+|mammografi\w+|mammogram)\b/,11],
 'ELECTROCARDIOGRAMA':[/\b(electrocardiogram\w*|elettrocardiogramm\w*|e[ck]g)\b/,10],
 'CONSENTIMIENTO':[/\b(consentim\w+ informa\w+|consentiment informat|consentement (eclaire|libre)|consenso informato|informed consent|consent form)\b/,11],
+// Pauta de estimulación o de medicación. «Protocolo: 1234» y «protocollo n.» son números de referencia, no cuentan
+'PROTOCOLO':[/\b(proto[ck]ol\w* (de |d'|di |of |per |para |pour |for |zur |da )?(la |el |l'|les |las )?(estimul\w*|stimol\w*|stimul\w*|tra[ct]tam\w*|trait\w*|tratam\w*|treatment|medica\w*|preparaci?\w*|transfer\w*|crio\w*|cryo\w*|fiv\w*|ivf|d?ivf|icsi|fet|tec|ovodon\w*|ovorecep\w*|egg donation|antagonist\w*|agonist\w*|largo|llarg|corto|curt|lungo|long|court|short|ivf)|(stimulation|treatment|medication|ivf|divf|icsi|fet|transfer|antagonist|agonist|long|short) protocol|(stimulations|behandlungs)(protokoll|plan)|(treatment|medication|stimulation) (plan|schedule|calendar)|day plan of using medic\w*|(plan|pla|pauta|calendario|calendari|calendrier|piano) (de |di |del |du )?(la )?(tratamiento|tractament|traitement|trattamento|tratamento|estimulaci\w*|stimulation|stimolazione|medicaci\w*)|piano terapeutico)\b(?!\s*(:|n[ºo°.]|num))|^\W*proto[ck]ol\w*\W*$/,11],
+// Resultado de un tratamiento anterior. Los títulos generales («Report», «Resultados») van en RES
+'RESULTADOS':[/\b((treatment|cycle|ivf|divf|icsi|embryology|embryo|laboratory cycle) (report|results?|summary|outcome)|(informe|resultad\w*|resultats?|rapport|compte[- ]rendu|bilan|resum\w*|relazione|risultat[oi]|referto|relatorio) (de |del |d'|di |du |des |della |sul |do )?(la |el |l'|les )?(tratamiento|tractament|traitement|trattamento|tratamento|ciclos?|cicle|cycle|fiv\w*|ivf|icsi|tentative|embriolog\w*|embryolog\w*)|behandlungs(bericht|ergebnis\w*))\b/,12],
 'RECETA':[/\b(receta medica|recepta medica|ordonnance|ricetta medica|prescription)\b/,9],
 'INFORME MÉDICO':[/\b(informe (medic\w*|clinic\w*|d'alta|de alta|de consulta|quirurgic\w*)|rapport medical|compte[- ]rendu (medical|de consultation|operatoire|d'hospitalisation|d'intervention)|relazione (medica|clinica)|lettera di dimissione|(medical|clinical) (report|summary|letter)|discharge summary|operative report|certifica(do|t|to) medic\w*|medical certificate)\b/,10],
 'ANALÍTICA':[/\b(analitic\w*|analisis (clinic\w*|de sang\w*)|analisis? (cliniques?|de sang)|analyses? (de |d')?(biologi\w*|sang\w*|medical\w*|laborato\w*)|biologie medicale|resultats? d'analyses?|esami? (di laboratorio|del sangue|ematochimic\w*)|referto (di laboratorio|analisi)|blood (tests?|results|work)|(laboratory|lab) (reports?|results|tests?)|laborator\w+ (de analisis|d'analisis|analisi|de biologi\w*)|analisi (di laboratorio|del sangue|cliniche|chimico\w*))\b/,6]};
@@ -48,6 +52,8 @@ const KIT=['FORM','LOPD','FENOTIPOS'],KP=[
  [/fenotip|phenotyp/,/color de pelo|hair colou?r|couleur des|colore dei capelli/,/tipo de pelo|hair type|type de cheveux|tipo di capelli/,/color de ojos|eye colou?r|yeux|occhi/,/caucasi/,/pelirrojo|castano|dark brown|chatain|roux/]]];
 // Papeles de la clínica que no son de la paciente: lista de exámenes de base y presupuestos. No se incluyen
 const INFO=/lista general de examenes medicos|general list of basic medical|liste generale des (tests|examens) medicaux|analisi mediche di base|validita dalla data.*trattamento|presupuesto valido|(condiciones de|observaciones.{0,9}) ?este presupuesto|este presupuesto no incluye|presupuesto.*visita online o presencial/,INFO2=/devis valable|preventivo valido|(quote|quotation|budget|estimate) valid/;
+// Título general de resultados: solo decide si no se reconoce nada más concreto en todo el documento
+const RES=/^\W*((final |patient |test |exam |examination |diagnostic )?(report|results?)|(test |exam |examination )results?|(informe( de)? )?(los )?resultad\w*( .+)?|resultats?( .+)?|results? of .+|report (of|on) .+|risultat[oi]( .+)?|referto( .+)?|ergebnis\w*|befund\w*|bericht|relatorio( .+)?|rapport|informe)\W*$/;
 const flat=s=>s.replace(/\s+/g,' ');
 const SOLO=/vitrificacion de ovulos|vitrification d'ovocytes|egg freezing|vitrificazione d'ovociti/;
 function kit(all){const s=all.replace(/\s+/g,' ');let b=null;for(const[k,A,B]of KP){const a=A.filter(r=>r.test(s)).length,v=a*2+B.filter(r=>r.test(s)).length;if(v<3||(k!=='FENOTIPOS'&&!a)||(k==='LOPD'&&!/fertila/.test(s)))continue;if(!b||v>b.v)b={k,v}}return b&&b.k}
@@ -99,6 +105,7 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  if(words<110)for(const l of L){if(PASS.test(l.f)&&(l.f.match(/\p{L}+/gu)||[]).length<=6&&!/dni|nie\b|n[ºo°]/.test(l.f))add('PASAPORTE',18);if(DNI.test(l.f))add('DNI',18)}
  // DNI o pasaporte mal leído: varios campos propios de un documento de identidad, con poco texto y sin resultados
  if(words<110&&marks<2&&!sc.DNI&&!sc.PASAPORTE){const own=IDK.filter(r=>r.test(all)).length,fld=IDF.filter(r=>r.test(all)).length;if(own>=2||(own&&own+fld>=3))add(PASS.test(all)?'PASAPORTE':'DNI',17)}
+ const weak=L.some(l=>l.y<.4&&!/[\d:]/.test(l.f)&&(l.f.match(/\p{L}+/gu)||[]).length<=6&&RES.test(l.f));
  const pl=L.map(l=>' '+plain(l.s)+' ');for(const c of opt.custom||[])if(pl.some(s=>s.includes(' '+c.phrase+' ')))add(c.type,40);
  let r=Object.entries(sc).filter(e=>e[1]>=10).sort((a,b)=>b[1]-a[1]);
  // Un título concreto manda sobre «analítica» o «informe», que son genéricos
@@ -117,7 +124,7 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  let pn=null,k=all.match(PN);if(k)pn={n:+k[1],of:+k[2]};else for(const l of L)if((l.y<.12||l.y>.88)&&(k=l.f.match(/^\s*(\d{1,2})\s?\/\s?(\d{1,2})\s*$/)))pn={n:+k[1],of:+k[2]};
  if(pn&&(pn.n<1||pn.n>pn.of||pn.of>60))pn=null;
  const titles=[];for(const l of L.filter(l=>l.y<.55&&!/\d/.test(l.s)).sort((a,b)=>(b.h>med*1.25)-(a.h>med*1.25)||a.y-b.y)){const p=plain(l.s),n=p.split(' ').length;if(p.length>=5&&n<=8&&!titles.some(z=>z.p===p))titles.push({p,s:l.s.trim()})}
- return{type:inf?'INFORMACIÓN':kt||type,kit:kt,info:inf,solo:kt==='FORM'&&SOLO.test(one),typeDoubt:!kt&&!inf&&typeDoubt,score:r[0]?r[0][1]:0,dates:ds,date:top?top.iso:null,dq:top?top.q:0,dateDoubt:!!dateDoubt,tests:!kt&&type==='ANALÍTICA'?tests:[],pn,titled:titled||!!kt,titles:titles.slice(0,14)}}
+ return{type:inf?'INFORMACIÓN':kt||type,kit:kt,info:inf,weak,solo:kt==='FORM'&&SOLO.test(one),typeDoubt:!kt&&!inf&&typeDoubt,score:r[0]?r[0][1]:0,dates:ds,date:top?top.iso:null,dq:top?top.q:0,dateDoubt:!!dateDoubt,tests:!kt&&type==='ANALÍTICA'?tests:[],pn,titled:titled||!!kt,titles:titles.slice(0,14)}}
 /* ---- agrupación ---- I: [{state, who:'p'|'m'|'x'|null, d:page()}] */
 const bad=s=>s!=='ok'&&s!=='blank';
 const sameWho=(a,b)=>!a||!b||a===b||(a==='x'&&b!=='z')||(b==='x'&&a!=='z');
@@ -148,6 +155,7 @@ function group(I){const docs=[],out=[];let D=null;
   if(go&&!seq&&x.how==='ocr'&&!ID.includes(D.type)&&!d.dates.length&&D.dates.length&&(d.titled||(!d.type&&x.q<.8)))D.maybe.push(i);
   if(go){D.pages.push(i);if(!info||!d.type)D.soft.push(i);take(D,i,x)}
   else{open(i,{type:d.type,typeDoubt:d.typeDoubt});take(D,i,x)}});
+ for(const z of docs)if(!z.type&&!z.un&&z.pages.some(i=>I[i].d.weak))z.type='RESULTADOS';
  for(const z of docs)if(z.kit)z.pages.sort((a,b)=>a-b);docs.sort((a,b)=>a.pages[0]-b.pages[0]);return{docs,out}}
 return{page,group,plain,isK,KIT,kitName,kitMiss,TYPES:['FORM + LOPD + FENOTIPOS','FORM + LOPD',...KIT,'FOTO','ANALÍTICA','DNI','PASAPORTE',...Object.keys(T).filter(t=>t!=='ANALÍTICA')],ID,dates,F}})();
 if(typeof module!=='undefined')module.exports=Detect;
