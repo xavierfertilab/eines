@@ -148,6 +148,9 @@ select.nd,.ndb{color:#7b8698;font-style:italic}.nd option{color:var(--ink);font-
 
 .modo{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.modo legend{font-size:18px;font-weight:600;padding:0;margin-bottom:10px}.modo label{display:flex;gap:12px;align-items:flex-start;margin:0;padding:14px 18px;border:2px solid var(--line);border-radius:18px;cursor:pointer;color:var(--ink)}.modo label:has(:checked){border-color:var(--deep);background:var(--field)}.modo label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}.modo input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--deep)}.modo b{display:block;font-size:16.5px;font-weight:600}.modo small{display:block;font-size:14px;font-weight:400;color:var(--mute);line-height:1.45}.modo .note{grid-column:1/-1}@media(max-width:600px){.modo{grid-template-columns:1fr}}
 .per{display:grid;gap:20px}#selb .fl{flex:1 1 100%}.th .cap span{display:block}.th.pl .cap,.th.ml .cap{color:var(--k)}#va .fl{margin-top:4px}.cat{gap:7px}#va.cat .b{border-radius:12px}
+
+/* formulario + LOPD, documentos de identidad y fotos */
+.kt{--c:#56611a}.idc{--c:#1a6a80}.ft{--c:#a8246f}.ses select{flex:1}.fw{margin:0 0 4px 14px;color:var(--ink)}.fw select{margin:3px 0 0}#va.cat .sug{border-width:3px;box-shadow:0 0 0 3px #f3cfe3}.dr small.mis{color:#8e1a1d;font-weight:500}
 </style>
 </head>
 <body>
@@ -160,7 +163,7 @@ select.nd,.ndb{color:#7b8698;font-style:italic}.nd option{color:var(--ink);font-
 <div class="setup" id="setup">
  <div class="drop" id="drop"><b id="dt"></b><span id="ds0"></span><div class="dbs"><button class="b" id="bf" type="button" data-t="bf"></button><button class="b" id="ba" type="button" data-t="ba"></button><button class="lk" id="rm" type="button" data-t="rmall" hidden></button></div></div>
  <div class="card p"><h2><label for="pn" data-t="pat"></label></h2><input type="text" id="pn" autocomplete="off" spellcheck="false" aria-describedby="nh"></div>
- <div class="card m"><h2><label for="mn" data-t="par"></label></h2><input type="text" id="mn" autocomplete="off" spellcheck="false" aria-describedby="nh"></div>
+ <div class="card m"><h2><label for="mn" data-t="par"></label></h2><input type="text" id="mn" autocomplete="off" spellcheck="false" aria-describedby="nh"><label class="ses" for="sx"><span data-t="isl"></span><select id="sx"></select></label></div>
  <input type="file" id="file" accept="application/pdf,.pdf,image/jpeg,.jpg,.jpeg,image/png,.png,.heic" multiple hidden><input type="file" id="dir" webkitdirectory hidden>
 </div>
 <p class="note" id="nh" data-t="nameh" style="margin-top:-12px"></p>
@@ -183,9 +186,9 @@ select.nd,.ndb{color:#7b8698;font-style:italic}.nd option{color:var(--ink);font-
   <p class="note" id="svh"></p><p class="note okm" id="done" role="status" hidden></p></div>
 </section>
 <section class="rules" id="rd" aria-labelledby="rt"><h2 id="rt" data-t="rt"></h2><div class="rg"><div><h3 data-t="r1"></h3><p data-t="r1t"></p></div><div><h3 data-t="r2"></h3><p data-t="r2t"></p></div><div><h3 data-t="r3"></h3><p data-t="r3t"></p></div><div><h3 data-t="r4"></h3><p data-t="r4t"></p></div></div></section>
-<section class="rules" id="rp" aria-labelledby="q0"><h2 id="q0" data-t="q0"></h2><label class="ses" for="sx"><span data-t="isl"></span><select id="sx"></select></label><div class="rg"><div><h3 data-t="q1"></h3><p data-t="q1t"></p></div><div><h3><label for="sn" data-t="q2"></label></h3><select id="sn"></select><p data-t="q2t"></p></div><div><h3><label for="sb" data-t="q3"></label></h3><select id="sb"></select><p data-t="q3t"></p></div><div><h3 data-t="q4"></h3><p data-t="q4t"></p></div></div></section>
+<section class="rules" id="rp" aria-labelledby="q0"><h2 id="q0" data-t="q0"></h2><div class="rg"><div><h3 data-t="q1"></h3><p data-t="q1t"></p></div><div><h3><label for="sn" data-t="q2"></label></h3><select id="sn"></select><p data-t="q2t"></p></div><div><h3><label for="sb" data-t="q3"></label></h3><select id="sb"></select><p data-t="q3t"></p></div><div><h3 data-t="q4"></h3><p data-t="q4t"></p></div><div><h3 data-t="q5"></h3><p data-t="q5t"></p></div></div></section>
 </main>
-<footer><div class="langs" id="langs" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ESP</button><button type="button" data-l="ca">CAT</button><button type="button" data-l="en">ENG</button><button type="button" data-l="fr">FR</button><button type="button" data-l="it">ITA</button></div><div><button type="button" id="__vb">v0.6 beta · 28/12/2026 ↻</button><span id="__vm" role="status"></span> · <a href="mailto:xavier.costa@fertilab.org" style="color:inherit;font-weight:600">XCA</a><!--VERS--></div></footer>
+<footer><div class="langs" id="langs" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ESP</button><button type="button" data-l="ca">CAT</button><button type="button" data-l="en">ENG</button><button type="button" data-l="fr">FR</button><button type="button" data-l="it">ITA</button></div><div><button type="button" id="__vb">v0.7 beta · 28/12/2026 ↻</button><span id="__vm" role="status"></span> · <a href="mailto:xavier.costa@fertilab.org" style="color:inherit;font-weight:600">XCA</a><!--VERS--></div></footer>
 <dialog id="dlg"><div class="vw"><div class="pg" id="pg" tabindex="0"><div class="sheet" id="sheet"></div></div><div class="side"><div class="vh"><div><h2 id="vt"></h2><p id="vd"></p></div><button class="b" id="close" type="button" data-t="close"></button></div><div id="vf"></div>
 <div id="va"></div><div class="turn"><button class="b" id="rl" type="button">↺ <span data-t="rl"></span></button><button class="b" id="rr" type="button">↻ <span data-t="rr"></span></button></div><p id="why"></p>
 <div class="nav"><button class="b" id="prev" type="button" data-t="prev"></button><button class="b" id="next" type="button" data-t="next"></button></div><button class="b pri" id="np" type="button" data-t="nextp"></button></div></div></dialog>
@@ -355,6 +358,18 @@ const ST={'SEMINOGRAMA':'seminogram espermiogram espermogram spermogram spermiog
 for(const k in ST)ST[k]=ST[k].split(' ');
 function d1(a,b){if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;let x=a.length,y=b.length;while(x>i&&y>i&&a[x-1]===b[y-1]){x--;y--}return x-i<=1&&y-i<=1}
 const near=(f,st)=>{const w=f.match(/\p{L}+/gu)||[];if(!w.length||w.length>8)return false;const q=w.join('');return st.some(s=>q.includes(s)||w.some(z=>z.length>=s.length-1&&(d1(z.slice(0,s.length),s)||d1(z,s))))};
+// Formulario de inscripción, LOPD y hoja de fenotipos de Fertilab: cada página se reconoce sola. [parte, seguras (2 puntos), de apoyo (1 punto)]
+const KIT=['FORMULARIO','LOPD','FENOTIPOS'],KP=[
+['FORMULARIO',[/formular(io|i) (de |d')inscripcio|registration form|formulaire d'inscription|(modulo|formulario) d(i|') ?(iscrizione|registrazione)/,/como nos ha conocido|com ens ha conegut|how did you (hear|find)|comment nous avez[- ]vous connu|come ci ha conosciut/,/ginecologo de referencia|gynecologue (de reference|referent)|(reference|referring) gyn(a)?ecologist|ginecologo di (riferimento|fiducia)/,/autorizo a fertilab|j'autorise fertilab|authori[sz]e fertilab|autorizzo fertilab/,/(edad de su primera|su ultima) menstruacion|age (of|at) (your )?first (menstruation|period)|age des? (vos )?premieres? regles|eta della? (sua )?prima mestruazione/,/cuantos cigarrillos|how many cigarettes|combien de cigarettes|quante sigarette/,/tipo de tecnica|type of technique|type de technique|tipo di tecnica/,/realizado otra\/?s tecnicas|intentando tener un hijo/],
+ [/datos de la pareja/,/datos de la paciente/,/lugar de nacimiento|place of birth|lieu de naissance|luogo di nascita/,/estado civil|marital status|etat civil|situation familiale|stato civile/,/datos clinicos|clinical data|donnees cliniques|dati clinici/,/alergias ?\/ ?intolerancias|allergies|allergie/,/embarazos precedentes|previous pregnancies|grossesses precedentes|gravidanze precedenti/,/tecnicas de r\.?a\.?\b|reproduccion asistida|assisted reproduc|procreation medicalement|procreazione/,/toma alcohol|drink alcohol|alcool/,/embriones obtenidos|embryos|embryons|embrioni/]],
+['LOPD',[/lopd(gdd)? ?[-–—] ?rgpd/,/autorizo que el intercambio/,/destinatarios de los datos|recipients of the|destinataires des donnees|destinatari dei dati/,/finalidad del tratamiento|purpose of (the )?(data )?(processing|treatment)|finalite du traitement|finalita del trattamento/,/autorizacion para el tratamiento de datos|authori[sz]ation for the (processing|treatment)|autorisation (pour le|de) traitement|autorizzazione al trattamento/],
+ [/lopd/,/rgpd|gdpr/,/proteccion de datos|data protection|protection des donnees|protezione dei dati/,/responsable del tratamiento|data controller|responsable du traitement|titolare del trattamento/,/derechos del interesado/,/plazo de conservacion/]],
+['FENOTIPOS',[/hoja de fenotipos?|phenotypes? (sheet|form)|fiche (de |des )?phenotyp|(scheda|foglio) (dei |di )?fenotip/],
+ [/fenotip|phenotyp/,/color de pelo|hair colou?r|couleur des? cheveux|colore (dei )?capelli/,/tipo de pelo|hair type|type de cheveux|tipo di capelli/,/color de ojos|eye colou?r|couleur des yeux|colore (degli )?occhi/,/caucasi/,/pelirrojo|castano|red ?head|chatain|roux|castano/]]];
+function kit(all){const s=all.replace(/\s+/g,' ');let b=null;for(const[k,A,B]of KP){const a=A.filter(r=>r.test(s)).length,v=a*2+B.filter(r=>r.test(s)).length;if(v<3||(k!=='FENOTIPOS'&&!a)||(k==='LOPD'&&!/fertila/.test(s)))continue;if(!b||v>b.v)b={k,v}}return b&&b.k}
+const isK=t=>!!t&&t.split(' + ').every(x=>KIT.includes(x)),kitName=s=>KIT.filter(k=>s.has(k)).join(' + ');
+// Páginas numeradas que faltan en cada parte: [[parte, [números], total]]. a: [page()]
+function kitMiss(a){const o=[];for(const k of['FORMULARIO','LOPD']){const q=a.filter(d=>d.kit===k),of=Math.max(0,...q.map(d=>d.pn?d.pn.of:0));if(!of)continue;const h=new Set(q.filter(d=>d.pn).map(d=>d.pn.n)),free=q.filter(d=>!d.pn).length+a.filter(d=>!d.kit&&k===a.kitLast).length,m=[];for(let n=1;n<=of;n++)if(!h.has(n))m.push(n);if(m.length>free)o.push([k,m,of])}return o}
 const FUT=/\b(proxim\w*|prochain\w*|prossim\w*|next|solicit\w*|sol·?licit\w*|pendiente|pendent|recomend\w*|recoman\w*|a realiser|da eseguire|prevu\w*|programad\w*|previa|anterior|precedent\w*)\b/;
 /* ---- fechas ---- */
 const MO={};'ene enero gen gener gennaio jan january janv janvier|feb febrero febrer febbraio february fev fevr fevrier febr|mar marzo marc mars march|abr abril apr april aprile avr avril|may mayo maig mai mag maggio|jun junio juny june juin giu giugno|jul julio juliol july juil juillet lug luglio|ago agosto agost aug august aout|sep sept septiembre setiembre setembre september septembre set settembre|oct octubre october octobre ott ottobre|nov noviembre novembre november|dic diciembre dicembre dec december decembre des desembre'.split('|').forEach((g,i)=>g.split(' ').forEach(m=>MO[m]=i+1));
@@ -406,7 +421,8 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  const type=r.length?r[0][0]:null,two=r.filter(e=>!gen(e[0]));
  const typeDoubt=!!type&&!gen(type)&&two.length>1&&two[1][1]>=r[0][1]-2&&r[0][1]<28;
  const titled=!!type&&!!T[type]&&L.some(l=>l.y<.4&&(T[type][0].test(l.f)||(ST[type]&&near(l.f,ST[type]))));
- let ds=ID.includes(type)?[]:findDates(L,today);const top=ds[0];
+ const kt=marks>=5||ID.includes(type)?null:kit(all);
+ let ds=ID.includes(type)||kt?[]:findDates(L,today);const top=ds[0];
  const en=(all.match(/\b(the|and|date|patient name|results?|collected|report)\b/g)||[]).length>=2&&!/\b(fecha|datos|nombre|nom|cognome|resultats)\b/.test(all);
  const dateDoubt=!!top&&((top.q<=3&&(ds.length>1||top.age>5))||(ds[1]&&ds[1].q===top.q)||(en&&top.amb)
   // hay una línea de «extracción» con cifras que no se han podido leer como fecha
@@ -414,7 +430,7 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  let pn=null,k=all.match(PN);if(k)pn={n:+k[1],of:+k[2]};else for(const l of L)if((l.y<.12||l.y>.88)&&(k=l.f.match(/^\s*(\d{1,2})\s?\/\s?(\d{1,2})\s*$/)))pn={n:+k[1],of:+k[2]};
  if(pn&&(pn.n<1||pn.n>pn.of||pn.of>60))pn=null;
  const titles=[];for(const l of L.filter(l=>l.y<.55&&!/\d/.test(l.s)).sort((a,b)=>(b.h>med*1.25)-(a.h>med*1.25)||a.y-b.y)){const p=plain(l.s),n=p.split(' ').length;if(p.length>=5&&n<=8&&!titles.some(z=>z.p===p))titles.push({p,s:l.s.trim()})}
- return{type,typeDoubt,score:r[0]?r[0][1]:0,dates:ds,date:top?top.iso:null,dq:top?top.q:0,dateDoubt:!!dateDoubt,tests:type==='ANALÍTICA'?tests:[],pn,titled,titles:titles.slice(0,14)}}
+ return{type:kt||type,kit:kt,typeDoubt:!kt&&typeDoubt,score:r[0]?r[0][1]:0,dates:ds,date:top?top.iso:null,dq:top?top.q:0,dateDoubt:!!dateDoubt,tests:!kt&&type==='ANALÍTICA'?tests:[],pn,titled:titled||!!kt,titles:titles.slice(0,14)}}
 /* ---- agrupación ---- I: [{state, who:'p'|'m'|'x'|null, d:page()}] */
 const bad=s=>s!=='ok'&&s!=='blank';
 const sameWho=(a,b)=>!a||!b||a===b||(a==='x'&&b!=='z')||(b==='x'&&a!=='z');
@@ -422,12 +438,17 @@ const sameDate=(D,d)=>{if(!d.dates.length||!D.dates.length)return true;if(d.date
 function group(I){const docs=[],out=[];let D=null;
  const open=(i,o)=>{D={pages:[i],type:null,typeDoubt:false,who:null,date:null,dq:0,dateDoubt:false,dates:[],tests:[],last:null,un:false,soft:[],maybe:[],single:!!I[i].single,...o};docs.push(D)};
  const take=(D,i,x)=>{const d=x.d;if(!D.who&&x.who){D.who=x.who;D.oth=x.oth}if(!ID.includes(D.type)&&(d.dq>D.dq)){D.date=d.date;D.dq=d.dq;D.dateDoubt=d.dateDoubt||(x.how==='ocr'&&x.q<.8&&d.dq<9)}for(const z of d.dates)if(!D.dates.some(q=>q.iso===z.iso))D.dates.push(z);for(const g of d.tests)if(!D.tests.includes(g))D.tests.push(g);if(d.pn)D.last=d.pn};
+ // El formulario, la LOPD y los fenotipos forman un solo documento, aunque lleguen en archivos distintos
+ const kd=()=>D.pages.map(i=>I[i].d),holes=()=>{const a=kd();let l=null;for(const d of a)if(d.kit)l=d.kit;a.kitLast=l;return kitMiss(a).some(z=>z[0]===l)};
  I.forEach((x,i)=>{const d=x.d;if(x.state==='blank'){out.push(i);return}
+  if(d.kit){const K=docs.filter(z=>z.kit&&!(d.pn&&z.pages.some(j=>I[j].d.kit===d.kit&&I[j].d.pn&&I[j].d.pn.n===d.pn.n))).pop();if(K){D=K;D.pages.push(i)}else open(i,{});D.kit=(D.kit||new Set()).add(d.kit);D.type=kitName(D.kit);D.last=d.pn;return}
   // Cada archivo empieza un documento, salvo la otra cara de un DNI en una foto aparte
   const face=x.start&&D&&x.single&&D.single&&ID.includes(D.type)&&D.pages.length===1&&(!d.type||d.type===D.type)&&!d.dates.some(z=>z.q>=7)&&!d.titled&&sameWho(D.who,x.who);
   if(face){D.pages.push(i);D.soft.push(i);take(D,i,x);return}if(x.start)D=null;
   const unread=bad(x.state)&&!d.type;
+  if(D&&D.kit){if(!d.type&&!(unread&&x.foto)&&holes()&&(!d.pn||!D.last||d.pn.of===D.last.of)){const seq=d.pn&&D.last&&d.pn.n===D.last.n+1;D.pages.push(i);D.soft.push(i);if(!seq)D.maybe.push(i);if(d.pn)D.last=d.pn;return}D=null}
   if(unread){if(D&&((IMG.includes(D.type)&&x.state==='few')||(ID.includes(D.type)&&D.pages.length===1))){D.pages.push(i);D.soft.push(i);return}
+   if(x.foto){open(i,{type:'FOTO',foto:true});D=null;return}
    if(D&&D.un){D.pages.push(i);return}open(i,{un:true});return}
   const info=!!(d.type||x.who||d.dates.length);let go,seq=false;
   if(!D)go=false;
@@ -440,8 +461,8 @@ function group(I){const docs=[],out=[];let D=null;
   if(go&&!seq&&x.how==='ocr'&&!ID.includes(D.type)&&!d.dates.length&&D.dates.length&&(d.titled||(!d.type&&x.q<.8)))D.maybe.push(i);
   if(go){D.pages.push(i);if(!info||!d.type)D.soft.push(i);take(D,i,x)}
   else{open(i,{type:d.type,typeDoubt:d.typeDoubt});take(D,i,x)}});
- return{docs,out}}
-return{page,group,plain,TYPES:['ANALÍTICA','DNI','PASAPORTE',...Object.keys(T).filter(t=>t!=='ANALÍTICA')],ID,dates,F}})();
+ for(const z of docs)if(z.kit)z.pages.sort((a,b)=>a-b);docs.sort((a,b)=>a.pages[0]-b.pages[0]);return{docs,out}}
+return{page,group,plain,isK,KIT,kitName,kitMiss,TYPES:['FORMULARIO + LOPD + FENOTIPOS','FORMULARIO + LOPD',...KIT,'FOTO','ANALÍTICA','DNI','PASAPORTE',...Object.keys(T).filter(t=>t!=='ANALÍTICA')],ID,dates,F}})();
 if(typeof module!=='undefined')module.exports=Detect;
 </script>
 <script>(()=>{
@@ -451,7 +472,7 @@ const LG=['es','ca','en','fr','it'];
 const S={
 mt:['¿Qué quieres obtener?','Què vols obtenir?','What do you want to get?','Que voulez-vous obtenir ?','Che cosa vuoi ottenere?'],
 mp:['Un PDF por persona','Un PDF per persona','One PDF per person','Un PDF par personne','Un PDF per persona'],
-mpd:['Junta todo lo de ella en un PDF, todo lo de él en otro y lo de los dos aparte.','Ajunta tot el d’ella en un PDF, tot el d’ell en un altre i el de tots dos a part.','Puts everything of hers in one PDF, everything of his in another, and shared pages apart.','Réunit tout ce qui est à elle dans un PDF, tout ce qui est à lui dans un autre, et les pages communes à part.','Riunisce tutto di lei in un PDF, tutto di lui in un altro e le pagine di entrambi a parte.'],
+mpd:['Junta todo lo de ella en un PDF, todo lo de él en otro y lo de los dos aparte. El formulario, los DNI y las fotos van en PDF propios.','Ajunta tot el d’ella en un PDF, tot el d’ell en un altre i el de tots dos a part. El formulari, els DNI i les fotos van en PDF propis.','Puts everything of hers in one PDF, everything of his in another, and shared pages apart. The form, IDs and photos get their own PDFs.','Réunit tout ce qui est à elle dans un PDF, tout ce qui est à lui dans un autre, et les pages communes à part. Le formulaire, les pièces d’identité et les photos ont leur propre PDF.','Riunisce tutto di lei in un PDF, tutto di lui in un altro e le pagine di entrambi a parte. Il modulo, i documenti d’identità e le foto hanno un PDF proprio.'],
 md:['Un PDF por documento','Un PDF per document','One PDF per document','Un PDF par document','Un PDF per documento'],
 mdd:['Separa cada documento y le pone nombre: tipo, persona y fecha.','Separa cada document i li posa nom: tipus, persona i data.','Separates each document and names it: type, person and date.','Sépare chaque document et le nomme : type, personne et date.','Separa ogni documento e gli dà un nome: tipo, persona e data.'],
 mh:['Lo puedes cambiar después, sin volver a leer los documentos.','Ho pots canviar després, sense tornar a llegir els documents.','You can change this later without reading the documents again.','Vous pourrez changer ensuite sans relire les documents.','Puoi cambiarlo dopo, senza rileggere i documenti.'],
@@ -519,6 +540,7 @@ r4:['Blanco: no incluidas','Blanc: no incloses','White: not included','Blanc : n
 result:['Documentos encontrados','Documents trobats','Documents found','Documents trouvés','Documenti trovati'],copy:['Copiar lista','Copia la llista','Copy list','Copier la liste','Copia elenco'],copied:['Copiado','Copiat','Copied','Copié','Copiato'],again:['Volver a la propuesta inicial','Torna a la proposta inicial','Back to the first proposal','Revenir à la proposition initiale','Torna alla proposta iniziale'],
 page:['Página','Pàgina','Page','Page','Pagina'],pgs:['página|páginas','pàgina|pàgines','page|pages','page|pages','pagina|pagine'],doc:['Documento','Document','Document','Document','Documento'],type:['Tipo','Tipus','Type','Type','Tipo'],person:['Persona','Persona','Person','Personne','Persona'],date:['Fecha','Data','Date','Date','Data'],
 nd:['No detectado','No detectat','Not detected','Non détecté','Non rilevato'],ndf:['No detectada','No detectada','Not detected','Non détectée','Non rilevata'],other:['Escribir otro tipo…','Escriu un altre tipus…','Type another…','Saisir un autre type…','Scrivi un altro tipo…'],typeph:['Escribe el tipo','Escriu el tipus','Type of document','Type de document','Scrivi il tipo'],
+nosp:['Sin especificar','Sense especificar','Not specified','Non précisé','Non specificato'],i_foto:['Parece una foto: compruébalo.','Sembla una foto: comprova-ho.','Looks like a photo: please check.','On dirait une photo : vérifiez.','Sembra una foto: controlla.'],i_miss:['Faltan páginas: {0}.','Falten pàgines: {0}.','Missing pages: {0}.','Pages manquantes : {0}.','Pagine mancanti: {0}.'],y_k:['Es parte del formulario de Fertilab.','És part del formulari de Fertilab.','Part of the Fertilab form.','Fait partie du formulaire Fertilab.','Fa parte del modulo Fertilab.'],y_id:['Es un documento de identidad.','És un document d’identitat.','It is an identity document.','C’est une pièce d’identité.','È un documento d’identità.'],y_c:['Es un consentimiento: va con los dos.','És un consentiment: va amb tots dos.','It is a consent form: it goes with both.','C’est un consentement : il va avec les deux.','È un consenso: va con entrambi.'],fwho:['¿De quién es la foto?','De qui és la foto?','Whose photo is it?','À qui est la photo ?','Di chi è la foto?'],q5:['Formulario, DNI y fotos','Formulari, DNI i fotos','Form, IDs and photos','Formulaire, pièces d’identité et photos','Modulo, documenti d’identità e foto'],q5t:['Van en PDF aparte: el formulario con la LOPD y los fenotipos, el DNI de cada persona y cada foto, numerada.','Van en PDF a part: el formulari amb la LOPD i els fenotips, el DNI de cada persona i cada foto, numerada.','They go in separate PDFs: the form with the LOPD and phenotypes, each person’s ID and each photo, numbered.','Dans des PDF à part : le formulaire avec la LOPD et les phénotypes, la pièce d’identité de chacun et chaque photo, numérotée.','Vanno in PDF a parte: il modulo con la LOPD e i fenotipi, il documento di ogni persona e ogni foto, numerata.'],
 bothp:['Los dos','Tots dos','Both','Les deux','Entrambi'],pother:['Escribir otro nombre…','Escriu un altre nom…','Type another name…','Saisir un autre nom…','Scrivi un altro nome…'],pedit:['Corregir «{0}»…','Corregeix «{0}»…','Correct “{0}”…','Corriger « {0} »…','Correggi «{0}»…'],nameph:['Escribe el nombre','Escriu el nom','Type the name','Saisissez le nom','Scrivi il nome'],
 also:['También sale:','També hi surt:','Also found:','Aussi trouvée :','Trovata anche:'],from:['de la página {0}','de la pàgina {0}','from page {0}','de la page {0}','dalla pagina {0}'],has:['Contiene:','Conté:','Contains:','Contient :','Contiene:'],notype:['SIN TIPO','SENSE TIPUS','NO TYPE','SANS TYPE','SENZA TIPO'],
 k_ext:['extracción','extracció','collection','prélèvement','prelievo'],k_exa:['prueba','prova','exam','examen','esame'],k_inf:['informe','informe','report','compte rendu','referto'],k_rec:['registro','registre','received','enregistrement','registrazione'],k_imp:['impresión','impressió','printed','impression','stampa'],
@@ -539,12 +561,14 @@ load:['Abriendo {0} de {1}…','Obrint {0} de {1}…','Opening {0} of {1}…','O
 prev:['Anterior','Anterior','Previous','Précédente','Precedente'],next:['Siguiente','Següent','Next','Suivante','Successiva'],close:['Cerrar','Tanca','Close','Fermer','Chiudi'],w_un:['Se lee mal: mírala tú.','Es llegeix malament: mira-la tu.','Hard to read: please look at it.','Peu lisible : regardez-la vous-même.','Si legge male: guardala tu.'],ocr:['Leída como imagen (OCR).','Llegida com a imatge (OCR).','Read as an image (OCR).','Lue comme image (OCR).','Letta come immagine (OCR).'],txt:['Leída del texto del PDF.','Llegida del text del PDF.','Read from the PDF text.','Lue dans le texte du PDF.','Letta dal testo del PDF.'],rot:['Estaba girada: se ha enderezado sola.','Estava girada: s’ha redreçat sola.','It was rotated and has been straightened.','Elle était tournée : redressée automatiquement.','Era ruotata: raddrizzata da sola.'],turned:['Girada a mano.','Girada a mà.','Rotated by hand.','Tournée à la main.','Ruotata a mano.'],badge:['Girada','Girada','Rotated','Tournée','Ruotata'],rr:['Girar a la derecha','Gira a la dreta','Rotate right','Tourner à droite','Ruota a destra'],rl:['Girar a la izquierda','Gira a l’esquerra','Rotate left','Tourner à gauche','Ruota a sinistra'],
 pw:['«{0}» tiene contraseña. Escríbela:','«{0}» té contrasenya. Escriu-la:','“{0}” is password-protected. Type the password:','« {0} » est protégé. Saisissez le mot de passe :','«{0}» è protetto. Scrivi la password:'],old:['Este navegador es demasiado antiguo. Usa una versión actual de Chrome o Edge.','Aquest navegador és massa antic. Fes servir una versió actual de Chrome o Edge.','This browser is too old. Use a current version of Chrome or Edge.','Ce navigateur est trop ancien. Utilisez une version récente de Chrome ou Edge.','Questo browser è troppo vecchio. Usa una versione recente di Chrome o Edge.'],env:['Esta vista previa no puede leer documentos. Descarga el archivo y ábrelo con Chrome o Edge.','Aquesta vista prèvia no pot llegir documents. Descarrega el fitxer i obre’l amb Chrome o Edge.','This preview cannot read documents. Download the file and open it with Chrome or Edge.','Cet aperçu ne peut pas lire les documents. Téléchargez le fichier et ouvrez-le avec Chrome ou Edge.','Questa anteprima non può leggere documenti. Scarica il file e aprilo con Chrome o Edge.'],none:['No he podido abrir ningún archivo.','No he pogut obrir cap arxiu.','No file could be opened.','Aucun fichier n’a pu être ouvert.','Nessun file si è potuto aprire.']};
 // Tipos y pruebas en cada idioma; por dentro se usa siempre el castellano
-const TN={'ANALÍTICA':['ANALÍTICA','ANALÍTICA','BLOOD TEST','ANALYSE','ANALISI'],'DNI':['DNI','DNI','ID CARD','CARTE D’IDENTITÉ','CARTA D’IDENTITÀ'],'PASAPORTE':['PASAPORTE','PASSAPORT','PASSPORT','PASSEPORT','PASSAPORTO'],'SEMINOGRAMA':['SEMINOGRAMA','SEMINOGRAMA','SEMEN ANALYSIS','SPERMOGRAMME','SPERMIOGRAMMA'],'FRAGMENTACIÓN ADN':['FRAGMENTACIÓN ADN','FRAGMENTACIÓ ADN','DNA FRAGMENTATION','FRAGMENTATION ADN','FRAMMENTAZIONE DNA'],'ECOGRAFÍA':['ECOGRAFÍA','ECOGRAFIA','ULTRASOUND','ÉCHOGRAPHIE','ECOGRAFIA'],'HISTEROSALPINGOGRAFÍA':['HISTEROSALPINGOGRAFÍA','HISTEROSALPINGOGRAFIA','HYSTEROSALPINGOGRAPHY','HYSTÉROSALPINGOGRAPHIE','ISTEROSALPINGOGRAFIA'],'HISTEROSCOPIA':['HISTEROSCOPIA','HISTEROSCÒPIA','HYSTEROSCOPY','HYSTÉROSCOPIE','ISTEROSCOPIA'],'CITOLOGÍA':['CITOLOGÍA','CITOLOGIA','PAP SMEAR','FROTTIS','PAP TEST'],'CARIOTIPO':['CARIOTIPO','CARIOTIP','KARYOTYPE','CARYOTYPE','CARIOTIPO'],'MAMOGRAFÍA':['MAMOGRAFÍA','MAMOGRAFIA','MAMMOGRAM','MAMMOGRAPHIE','MAMMOGRAFIA'],'ELECTROCARDIOGRAMA':['ELECTROCARDIOGRAMA','ELECTROCARDIOGRAMA','ELECTROCARDIOGRAM','ÉLECTROCARDIOGRAMME','ELETTROCARDIOGRAMMA'],'CONSENTIMIENTO':['CONSENTIMIENTO','CONSENTIMENT','CONSENT','CONSENTEMENT','CONSENSO'],'RECETA':['RECETA','RECEPTA','PRESCRIPTION','ORDONNANCE','RICETTA'],'INFORME MÉDICO':['INFORME MÉDICO','INFORME MÈDIC','MEDICAL REPORT','COMPTE RENDU MÉDICAL','REFERTO MEDICO']};
+const TN={'FORMULARIO':['FORMULARIO','FORMULARI','FORM','FORMULAIRE','MODULO'],'LOPD':['LOPD','LOPD','LOPD','LOPD','LOPD'],'FENOTIPOS':['FENOTIPOS','FENOTIPS','PHENOTYPES','PHÉNOTYPES','FENOTIPI'],'FOTO':['FOTO','FOTO','PHOTO','PHOTO','FOTO'],'ANALÍTICA':['ANALÍTICA','ANALÍTICA','BLOOD TEST','ANALYSE','ANALISI'],'DNI':['DNI','DNI','ID CARD','CARTE D’IDENTITÉ','CARTA D’IDENTITÀ'],'PASAPORTE':['PASAPORTE','PASSAPORT','PASSPORT','PASSEPORT','PASSAPORTO'],'SEMINOGRAMA':['SEMINOGRAMA','SEMINOGRAMA','SEMEN ANALYSIS','SPERMOGRAMME','SPERMIOGRAMMA'],'FRAGMENTACIÓN ADN':['FRAGMENTACIÓN ADN','FRAGMENTACIÓ ADN','DNA FRAGMENTATION','FRAGMENTATION ADN','FRAMMENTAZIONE DNA'],'ECOGRAFÍA':['ECOGRAFÍA','ECOGRAFIA','ULTRASOUND','ÉCHOGRAPHIE','ECOGRAFIA'],'HISTEROSALPINGOGRAFÍA':['HISTEROSALPINGOGRAFÍA','HISTEROSALPINGOGRAFIA','HYSTEROSALPINGOGRAPHY','HYSTÉROSALPINGOGRAPHIE','ISTEROSALPINGOGRAFIA'],'HISTEROSCOPIA':['HISTEROSCOPIA','HISTEROSCÒPIA','HYSTEROSCOPY','HYSTÉROSCOPIE','ISTEROSCOPIA'],'CITOLOGÍA':['CITOLOGÍA','CITOLOGIA','PAP SMEAR','FROTTIS','PAP TEST'],'CARIOTIPO':['CARIOTIPO','CARIOTIP','KARYOTYPE','CARYOTYPE','CARIOTIPO'],'MAMOGRAFÍA':['MAMOGRAFÍA','MAMOGRAFIA','MAMMOGRAM','MAMMOGRAPHIE','MAMMOGRAFIA'],'ELECTROCARDIOGRAMA':['ELECTROCARDIOGRAMA','ELECTROCARDIOGRAMA','ELECTROCARDIOGRAM','ÉLECTROCARDIOGRAMME','ELETTROCARDIOGRAMMA'],'CONSENTIMIENTO':['CONSENTIMIENTO','CONSENTIMENT','CONSENT','CONSENTEMENT','CONSENSO'],'RECETA':['RECETA','RECEPTA','PRESCRIPTION','ORDONNANCE','RICETTA'],'INFORME MÉDICO':['INFORME MÉDICO','INFORME MÈDIC','MEDICAL REPORT','COMPTE RENDU MÉDICAL','REFERTO MEDICO']};
 const GN={'Hemograma':['Hemograma','Hemograma','Blood count','Hémogramme','Emocromo'],'Bioquímica':['Bioquímica','Bioquímica','Biochemistry','Biochimie','Biochimica'],'Coagulación':['Coagulación','Coagulació','Coagulation','Coagulation','Coagulazione'],'Serologías':['Serologías','Serologies','Serologies','Sérologies','Sierologie'],'Toxoplasma, rubéola y CMV':['Toxoplasma, rubéola y CMV','Toxoplasma, rubèola i CMV','Toxoplasma, rubella and CMV','Toxoplasmose, rubéole et CMV','Toxoplasma, rosolia e CMV'],'Hormonas':['Hormonas','Hormones','Hormones','Hormones','Ormoni'],'Tiroides':['Tiroides','Tiroide','Thyroid','Thyroïde','Tiroide'],'Vitamina D':['Vitamina D','Vitamina D','Vitamin D','Vitamine D','Vitamina D'],'Grupo sanguíneo':['Grupo sanguíneo','Grup sanguini','Blood group','Groupe sanguin','Gruppo sanguigno'],'Hemoglobina (electroforesis)':['Electroforesis de hemoglobina','Electroforesi d’hemoglobina','Haemoglobin electrophoresis','Électrophorèse de l’hémoglobine','Elettroforesi dell’emoglobina']};
 const PN=[['EXÁMENES ELLA','EXÁMENES ÉL','EXÁMENES ELLA + ÉL','EXÁMENES ELLA + ELLA'],['EXÀMENS ELLA','EXÀMENS ELL','EXÀMENS ELLA + ELL','EXÀMENS ELLA + ELLA'],['TESTS HER','TESTS HIM','TESTS HER + HIM','TESTS HER + HER'],['EXAMENS ELLE','EXAMENS LUI','EXAMENS ELLE + LUI','EXAMENS ELLE + ELLE'],['ESAMI LEI','ESAMI LUI','ESAMI LEI + LUI','ESAMI LEI + LEI']];
+// Persona en el nombre de las fotos: ella, él, ella si la pareja es otra mujer
+const FW=[['ELLA','ÉL','ELLA PAREJA'],['ELLA','ELL','ELLA PARELLA'],['HER','HIM','HER PARTNER'],['ELLE','LUI','ELLE PARTENAIRE'],['LEI','LUI','LEI PARTNER']];
 const CL=['CLASIFICADOS','CLASSIFICATS','SORTED','CLASSÉS','ORDINATI'];
 const T={};LG.forEach((l,i)=>{T[l]={};for(const k in S)T[l][k]=S[k][i]});
-const tn=(x,l=L)=>TN[x]?TN[x][LG.indexOf(l)]:x,gn=x=>GN[x]?GN[x][LG.indexOf(L)]:x;
+const tn=(x,l=L)=>TN[x]?TN[x][LG.indexOf(l)]:Detect.isK(x)?x.split(' + ').map(z=>tn(z,l)).join(' + '):x,gn=x=>GN[x]?GN[x][LG.indexOf(L)]:x;
 const f=(k,...a)=>{let s=T[L][k];if(s.includes('|')){const p=s.split('|');s=a[0]===1?p[0]:p[1]}return s.replace(/\{(\d)\}/g,(_,i)=>a[i])};
 let L='es',t=T.es,FL='es',srcs=[],skipped=[],roots=[],pages=[],run=0,stage='in',busy=false,cur=0,msg=null,pdfjs=null,PW=null;
 const getPg=P=>srcs[P.src].pdf.getPage(P.sp);
@@ -623,13 +647,16 @@ async function ocr(w,src,psm){const{c,an}=src;if(psm)await w.setParameters({tess
 const turn=P=>(P.rot+(P.turn||0))%360;
 async function thumb(P,page){const r=turn(P),c=await render(page,420,r),b=await new Promise(k=>c.toBlob(k,'image/jpeg',.8));if(r!==turn(P))return;if(P.thumb)URL.revokeObjectURL(P.thumb);P.thumb=URL.createObjectURL(b)}
 async function rotate(i,d){const P=pages[i];P.turn=((P.turn||0)+d+360)%360;await thumb(P,await getPg(P));draw();if($('dlg').open&&cur===i)open(i)}
+// ¿Parece una foto? Poco fondo de papel, color y muchos tonos distintos. Solo sirve para proponerlo: siempre se confirma
+function photo(c){const n=64,k=document.createElement('canvas');k.width=k.height=n;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,n,n);const d=x.getImageData(0,0,n,n).data,b=new Set();let paper=0,col=0;
+ for(let i=0;i<d.length;i+=4){const M=Math.max(d[i],d[i+1],d[i+2]),m=Math.min(d[i],d[i+1],d[i+2]),s=M?(M-m)/M:0;if(m>150&&s<.2)paper++;if(s>.15&&M>40)col++;b.add((d[i]>>4)<<8|(d[i+1]>>4)<<4|d[i+2]>>4)}return paper<n*n*.75&&col>n*n*.18&&b.size>=45}
 async function readPage(P,worker){
  const page=await getPg(P);
  try{
   P.words=await textWords(page,P);const letters=P.words.reduce((a,w)=>a+w.t.length,0),img=await imageArea(page);
   P.how='txt';P.state='ok';
   if((letters<60&&!(letters>=15&&img<.02))||img>.3){
-   const w=await worker();const r0=P.rot;let c=await render(page,2340,r0);
+   const w=await worker();const r0=P.rot;let c=await render(page,2340,r0);if(letters<60)P.foto=photo(c);
    if(letters<60&&ink(c)<.003){P.state=letters?'few':'blank'}
    else{c=clean(c);let r=await ocr(w,c);
     if(!r.ok&&letters<60){let best={good:r.good,rot:r0};for(const e of [90,270,180]){const a=(r0+e)%360,q=await ocr(w,clean(await render(page,1500,a)));if(q.good>best.good*1.5+3)best={good:q.good,rot:a};if(q.ok&&q.good>25)break}
@@ -669,23 +696,29 @@ const E0={strong:[],weak:[]};
 function find(P){const[a,b]=people(),A=a.length?Match.find(P.words,a,b):E0,B=b.length?Match.find(P.words,b,a):E0;return{A,B,any:A.strong.length||B.strong.length}}
 function info(P,i){const{A,B}=find(P);P.A=A;P.B=B;P.oth=null;P.who=A.strong.length&&B.strong.length?'x':A.strong.length?'p':B.strong.length?'m':null;P.d=Detect.page(P.lines||[],{custom});
  if(!P.who&&!A.weak.length&&!B.weak.length){const c=(P.names||[]).filter(n=>n.q>=2).sort((a,b)=>b.q-a.q)[0],mine=[$('pn').value,$('mn').value];if(c&&!mine.some(n=>n&&Names.same(n,c.name))){P.who='z';P.oth=c.name}}
- return{state:P.state,who:P.who,oth:P.oth,d:P.d,how:P.how,q:P.q,start:P.sp===1,single:srcs[P.src].n===1&&srcs[P.src].img}}
-const plainI=i=>({state:pages[i].state,who:pages[i].who,oth:pages[i].oth,d:pages[i].d,how:pages[i].how,q:pages[i].q});
+ return P.inf={state:P.state,who:P.who,oth:P.oth,d:P.d,foto:!!P.foto,how:P.how,q:P.q,start:P.sp===1,single:srcs[P.src].n===1&&srcs[P.src].img}}
+const plainI=i=>({state:pages[i].state,who:pages[i].who,oth:pages[i].oth,d:pages[i].d,foto:!!pages[i].foto,how:pages[i].how,q:pages[i].q});
 function propose(){const z=found.find(q=>Names.same(q.name,$('mn').value));if(z&&z.sex&&!sxHand)$('sx').value=z.sex==='F'?'f':'m';const g=Detect.group(pages.map(info));docs=g.docs.map(mk);out=new Set(g.out);sel.clear();dirty=false}
-const mk=d=>({id:++seq,pages:d.pages,type:d.type||'',auto:d.type||'',who:d.who||'',oth:d.oth||'',date:d.date||'',alt:d.dates||[],tests:d.tests||[],soft:new Set(d.soft||[]),maybe:d.maybe||[],dt:!!d.typeDoubt,dd:!!d.dateDoubt,ok:false,hand:{}});
+// El formulario con la LOPD y los consentimientos son siempre de los dos (si hay pareja)
+const both=()=>$('pn').value.trim()&&$('mn').value.trim(),defWho=(ty,w)=>Detect.isK(ty)||(ty==='CONSENTIMIENTO'&&w!=='z')?both()?'x':$('pn').value.trim()?'p':'m':w||'';
+const mk=d=>({foto:!!d.foto,id:++seq,pages:d.pages,type:d.type||'',auto:d.type||'',who:defWho(d.type,d.who),oth:d.oth||'',date:d.date||'',alt:d.dates||[],tests:d.tests||[],soft:new Set(d.soft||[]),maybe:d.maybe||[],dt:!!d.typeDoubt,dd:!!d.dateDoubt,ok:false,hand:{}});
 // Vuelve a leer los datos de un documento cuando cambian sus páginas; respeta lo escrito a mano
 function redo(d){d.pages.sort((a,b)=>a-b);const g=Detect.group(d.pages.map(plainI)).docs,x=g.find(z=>z.type)||g[0];if(!x)return;const w=g.find(z=>z.who),best=g.filter(z=>z.date).sort((a,b)=>b.dq-a.dq)[0],h=d.hand;
- if(!h.type){d.type=x.type||'';d.auto=d.type;d.dt=x.typeDoubt}if(!h.who){d.who=w?w.who:'';d.oth=w&&w.oth||''}if(!h.date){d.date=best&&!Detect.ID.includes(d.type)?best.date:'';d.dd=!!(best&&best.dateDoubt)}
+ if(!h.type){const ks=new Set(d.pages.map(i=>pages[i].d.kit).filter(Boolean));d.type=x.kit&&ks.size?Detect.kitName(ks):x.type||'';d.auto=d.type;d.dt=x.typeDoubt;d.foto=!!x.foto}if(!h.who){d.who=defWho(d.type,w?w.who:'');d.oth=w&&w.oth||''}if(!h.date){d.date=best&&!noDate(d)?best.date:'';d.dd=!!(best&&best.dateDoubt)}
  d.alt=[];d.tests=[];for(const z of g){for(const q of z.dates)if(!d.alt.some(w=>w.iso===q.iso))d.alt.push(q);for(const q of z.tests)if(!d.tests.includes(q))d.tests.push(q)}}
-const isID=d=>Detect.ID.includes(d.type);
+const isID=d=>Detect.ID.includes(d.type),isF=d=>d.type==='FOTO',noDate=d=>isID(d)||isF(d)||Detect.isK(d.type);
+const missK=l=>{const a=l.map(i=>pages[i].d);for(const d of a)if(d.kit)a.kitLast=d.kit;return Detect.kitMiss(a).map(([k,m,n])=>`${tn(k)} ${m.map(x=>x+'/'+n).join(', ')}`).join(' · ')};
 // t = imprescindible, q = falta un dato, k = comprobar
-function issues(d){const o=[];if(!d.type)o.push(['t',t.i_type]);if(d.ok)return o;if(!d.who)o.push(['q',t.i_who]);else if(d.who==='z'&&!d.hand.who)o.push(['q',f('i_oth',d.oth)]);if(!isID(d)&&d.type&&!d.date)o.push(['q',t.i_date]);
- if(d.dt)o.push(['k',t.i_typed]);if(!isID(d)&&d.type&&d.date&&d.dd)o.push(['k',t.i_dated]);const m=d.maybe.filter(i=>d.pages.includes(i)&&i!==d.pages[0]);if(m.length)o.push(['k',f('i_maybe',m.length,Match.ranges(m.map(i=>i+1)))]);return o}
+function issues(d){const o=[];if(!d.type)o.push(['t',t.i_type]);if(d.ok)return o;if(!d.who){if(!isF(d))o.push(['q',t.i_who])}else if(d.who==='z'&&!d.hand.who)o.push(['q',f('i_oth',d.oth)]);if(!noDate(d)&&d.type&&!d.date)o.push(['q',t.i_date]);
+ if(d.dt)o.push(['k',t.i_typed]);if(!noDate(d)&&d.type&&d.date&&d.dd)o.push(['k',t.i_dated]);if(d.foto&&isF(d)&&!d.hand.type&&!d.hand.who)o.push(['k',t.i_foto]);if(Detect.isK(d.type)){const q=missK(d.pages);if(q)o.push(['k',f('i_miss',q)])}const m=d.maybe.filter(i=>d.pages.includes(i)&&i!==d.pages[0]);if(m.length)o.push(['k',f('i_maybe',m.length,Match.ranges(m.map(i=>i+1)))]);return o}
 const pend=()=>docs.filter(d=>issues(d).length);
 const clean1=n=>nfc(n).replace(/[’']/g,' ').replace(/[^\p{L}\p{M}\d ._()+-]/gu,' ').replace(/\s+/g,' ').replace(/^[ .]+|[ .]+$/g,'')||'documento';
 const whoN=d=>d.who==='x'?nm('p')+' + '+nm('m'):d.who==='z'?d.oth:d.who?nm(d.who):'';
-const base=d=>[d.type?tn(d.type,FL):t.notype,whoN(d),isID(d)?'':d.date].filter(Boolean).join(' - ');
-function fnames(){const n={};return new Map(docs.map(d=>{const b=clean1(base(d)).slice(0,150),k=b.toLowerCase();n[k]=(n[k]||0)+1;return[d,b+(n[k]>1?` (${n[k]})`:'')+'.pdf']}))}
+const base=d=>[d.type?tn(d.type,FL):t.notype,whoN(d),noDate(d)?'':d.date].filter(Boolean).join(' - ');
+// «FOTO ELLA - Nombre 01»; sin persona, «FOTO 01»
+const fotoN=(w,o)=>{const q=FW[LG.indexOf(FL)],h=$('sx').value!=='f',n=w==='x'?nm('p')+' + '+nm('m'):w==='z'?o:w?nm(w):'';return clean1([tn('FOTO',FL)+(w==='p'?' '+q[0]:w==='m'?' '+q[h?1:2]:''),n].filter(Boolean).join(' - ')).slice(0,150)};
+const cnt2=(n,b)=>{const k='#'+b.toLowerCase();n[k]=(n[k]||0)+1;return`${b} ${String(n[k]).padStart(2,'0')}`};
+function fnames(){const n={};return new Map(docs.map(d=>{if(isF(d))return[d,cnt2(n,fotoN(d.who,d.oth))+'.pdf'];const b=clean1(base(d)).slice(0,150),k=b.toLowerCase();n[k]=(n[k]||0)+1;return[d,b+(n[k]>1?` (${n[k]})`:'')+'.pdf']}))}
 const folder=()=>clean1(CL[LG.indexOf(FL)]+' - '+($('pn').value.trim()?nm('p'):nm('m')));
 const es=s=>s?s.split('-').reverse().join('/'):'';
 const docOf=i=>docs.find(d=>d.pages.includes(i));
@@ -721,7 +754,7 @@ function tile(i,d){const P=pages[i],bx=el('div','th '+(d?hue(d)+(soft(d,i)?' sof
  tp.append(icon('r',`${t.rr}: ${N}`,()=>rotate(i,90),'t'+i),d?icon('x',`${t.excl}: ${N}`,()=>exclude([i]),'d'+i):icon('u',`${t.incl}: ${N}`,()=>include(i),'d'+i));
  const b=btn('mn','',()=>open(i),'g'+i),im=el('span','im');if(P.thumb){const g=el('img');g.src=P.thumb;g.alt='';im.append(g)}if(turn(P))im.append(el('span','bdg',t.badge));
  const cp=el('span','cap');cp.append(el('b','',N));const n=P.state==='blank'?t.blank:P.state!=='ok'&&!P.d.type?t.unread:d&&soft(d,i)?t.cont:'';if(n)cp.append(el('small','',n));if(srcs.length>1)cp.append(el('small','fn',srcs[P.src].name));b.append(im,cp);bx.append(tp,b);return bx}
-const set=(d,k,v)=>{dirty=true;d.hand[k]=1;d[k]=v;if(k==='type')d.dt=false;if(k==='date')d.dd=false};
+const set=(d,k,v)=>{dirty=true;d.hand[k]=1;d[k]=v;if(k==='type'){d.dt=false;if(!d.hand.who)d.who=defWho(v,d.who)}if(k==='date')d.dd=false};
 const focusK=k=>{const e=[...document.querySelectorAll(`[data-k="${k}"]`)].pop();if(e){e.focus();try{e.showPicker&&e.type==='date'&&e.showPicker()}catch{}}};
 const opts=(s,a,v)=>{for(const[x,y]of a){const o=el('option','',y);o.value=x;s.append(o)}s.value=v};
 // Los tres campos (tipo, persona, fecha), iguales en la lista y en la vista ampliada
@@ -732,9 +765,9 @@ function fields(d,pre,pg){const w=el('div','df'),wrap=(lab,e,id,note)=>{const b=
  else{ty=el('select',d.type?'':'nd');const ts=[...new Set([...Detect.TYPES,...custom.map(z=>z.type),...docs.map(z=>z.type).filter(Boolean)])].map(z=>[z,tn(z)]).sort((a,b)=>a[1].localeCompare(b[1],L));opts(ty,[['',t.nd],...ts,['*',t.other]],d.type);ty.onchange=()=>{if(ty.value==='*'){d.free=true;draw();focusK(pre+'ty'+d.id)}else{set(d,'type',ty.value);draw()}}}
  w.append(wrap(t.type,ty,'ty',d.type&&!d.hand.type?ownNote(P=>P.d.type===d.type,P=>P.d.type===d.type):''));
  let wh;if(d.wf==='*')wh=text('',t.nameph,v=>{d.wf=0;if(v){d.oth=v;set(d,'who','z')}});else if(d.wf==='e')wh=text(nm(d.who),t.nameph,v=>{d.wf=0;if(v)disp[d.who]=v});
- else{const o=[['',t.nd],['p',nm('p')],['m',nm('m')],['x',t.bothp]];if(d.oth)o.push(['z',d.oth]);if(d.who==='p'||d.who==='m')o.push(['e',f('pedit',nm(d.who))]);o.push(['*',t.pother]);wh=el('select',d.who?'':'nd');opts(wh,o,d.who);wh.onchange=()=>{const v=wh.value;if(v==='e'||v==='*'){d.wf=v;draw();focusK(pre+'wh'+d.id)}else{set(d,'who',v);draw()}}}
+ else{const o=[['',isF(d)?t.nosp:t.nd],['p',nm('p')],['m',nm('m')],['x',t.bothp]];if(d.oth)o.push(['z',d.oth]);if(d.who==='p'||d.who==='m')o.push(['e',f('pedit',nm(d.who))]);o.push(['*',t.pother]);wh=el('select',d.who?'':'nd');opts(wh,o,d.who);wh.onchange=()=>{const v=wh.value;if(v==='e'||v==='*'){d.wf=v;draw();focusK(pre+'wh'+d.id)}else{set(d,'who',v);draw()}}}
  w.append(wrap(t.person,wh,'wh',d.who&&!d.hand.who?ownNote(P=>P.who,P=>P.who===d.who||P.who==='x'):''));
- if(!isID(d)){let da;if(!d.date&&!d.ed){da=btn('ndb',t.ndf,()=>{d.ed=1;draw();focusK(pre+'da'+d.id)})}else{da=el('input');da.type='date';da.value=d.date;da.onchange=()=>{set(d,'date',da.value);d.ed=0;setTimeout(draw,120)};da.onblur=()=>{if(d.ed&&!da.value){d.ed=0;setTimeout(draw,150)}}}
+ if(!noDate(d)){let da;if(!d.date&&!d.ed){da=btn('ndb',t.ndf,()=>{d.ed=1;draw();focusK(pre+'da'+d.id)})}else{da=el('input');da.type='date';da.value=d.date;da.onchange=()=>{set(d,'date',da.value);d.ed=0;setTimeout(draw,120)};da.onblur=()=>{if(d.ed&&!da.value){d.ed=0;setTimeout(draw,150)}}}
   const b=wrap(t.date,da,'da',d.date&&!d.hand.date?ownNote(P=>P.d.dates.some(z=>z.iso===d.date),P=>P.d.dates.some(z=>z.iso===d.date)):''),al=d.alt.filter(z=>z.iso!==d.date).slice(0,4);
   if(al.length){const r=el('div','alt');r.append(el('span','',t.also));for(const z of al)r.append(btn('chip',es(z.iso)+(t['k_'+z.k]?` (${t['k_'+z.k]})`:''),()=>{set(d,'date',z.iso);draw()}));b.append(r)}w.append(b)}
  return w}
@@ -801,7 +834,9 @@ $('rev').onclick=()=>{if(mode==='p')return open(pendP()[0]);const d=pend()[0];if
 /* ---- salida ---- */
 let saving='',doneMsg=null;const canDir=!!window.showDirectoryPicker&&self===top;
 async function lib(s){if(s.lib===undefined||s.lib===null){try{s.lib=s.locked?false:await PDFLib.PDFDocument.load(s.img?s.bytes:await s.file.arrayBuffer())}catch{s.lib=false}}return s.lib}
-async function build(d){const D=PDFLib,o=await D.PDFDocument.create(),by=new Map();for(const i of d.pages){const P=pages[i];if(!by.has(P.src))by.set(P.src,[]);by.get(P.src).push(i)}const got=new Map();
+// En el PDF, el formulario va primero, después la LOPD y los fenotipos, cada parte por número de página
+function ordK(l){let k=0;return l.map((i,j)=>{const d=pages[i].d;if(d.kit)k=Detect.KIT.indexOf(d.kit)*1e6+(d.pn?d.pn.n*1e3:j);else k+=.01;return[k,i]}).sort((a,b)=>a[0]-b[0]).map(z=>z[1])}
+async function build(d0){const d={pages:d0.k==='k'||Detect.isK(d0.type)?ordK(d0.pages):d0.pages};const D=PDFLib,o=await D.PDFDocument.create(),by=new Map();for(const i of d.pages){const P=pages[i];if(!by.has(P.src))by.set(P.src,[]);by.get(P.src).push(i)}const got=new Map();
  for(const[k,l]of by){const s=await lib(srcs[k]);if(s){const c=await o.copyPages(s,l.map(i=>pages[i].sp-1));l.forEach((i,j)=>got.set(i,c[j]))}}
  for(const i of d.pages){const P=pages[i],r=turn(P);let g=got.get(i);if(g){if(r)g.setRotation(D.degrees((g.getRotation().angle+r)%360));o.addPage(g)}else{const pg=await getPg(P),c=await render(pg,2340,r),im=await o.embedJpg(new Uint8Array(await(await new Promise(k=>c.toBlob(k,'image/jpeg',.88))).arrayBuffer())),z=842/Math.max(c.width,c.height);g=o.addPage([c.width*z,c.height*z]);g.drawImage(im,{x:0,y:0,width:c.width*z,height:c.height*z})}}
  return o.save()}
@@ -820,29 +855,41 @@ $('sv').onclick=async()=>{let dir;doneMsg=null;const one=roots.length===1&&roots
 const copy=async(b,s)=>{try{await navigator.clipboard.writeText(s)}catch{const a=el('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent=t.copied;setTimeout(()=>b.textContent=t.copy,1600)};
 $('copy').onclick=e=>copy(e.target,jobs().map(d=>`${d.name}: ${pgl(d.pages)}`).join('\n'));$('lcopy').onclick=e=>copy(e.target,custom.map(c=>`${c.phrase} → ${c.type}`).join('\n'));
 /* ---- un PDF por persona ---- */
-// Destino de cada página: p, m, x (los dos), d (no incluida), r (por decidir), o1, o2… (otros PDF)
-const isO=d=>/^o\d+$/.test(d||''),oN=n=>oth[n]||`${t.otro} ${String(n).padStart(2,'0')}`,HIM=()=>$('sx').value!=='f';
+// Destino de cada página: p, m, x (los dos), d (no incluida), r (por decidir), k (formulario, LOPD y fenotipos), ip/im/ix (DNI o pasaporte), f/fp/fm (foto), o1, o2… (otros PDF)
+const isO=d=>/^o\d+$/.test(d||''),isFo=d=>/^f[pm]?$/.test(d||''),isI=d=>/^i[pmx]$/.test(d||''),oN=n=>oth[n]||`${t.otro} ${String(n).padStart(2,'0')}`,HIM=()=>$('sx').value!=='f';
 // El campo «apellidos / nombre» de un documento de identidad también vale, aunque el nombre salga partido
 const idP=P=>{const h=['p','m'].filter(k=>{const v=$(k+'n').value;return v&&(P.names||[]).some(n=>n.q>=2&&Names.same(n.name,v))});return h.length===1&&!P.who?h[0]:null};
 const catP=P=>idP(P)?idP(P):P.who==='x'?'x':P.who==='p'||P.who==='m'?P.who:P.state==='blank'?'blank':P.state!=='ok'||P.who==='z'||P.A.weak.length||P.B.weak.length?'r':'n';
+// Páginas con destino propio, según el documento al que pertenecen
+let spc=[],hint=[];
+function special(){spc=[];hint=[];const two=both();for(const d of Detect.group(pages.map(P=>P.inf)).docs){const put=(v,h)=>d.pages.forEach(i=>{spc[i]=v;hint[i]=h});
+ if(d.kit){put('k','y_k');d.maybe.forEach(i=>{spc[i]='r';hint[i]=null})}
+ else if(d.type==='FOTO'){if(d.foto)put('r','i_foto');else put(d.who==='p'||d.who==='m'?'f'+d.who:'f')}
+ else if(Detect.ID.includes(d.type)){const w='pmx'.includes(d.who||'-')?d.who:d.pages.map(i=>idP(pages[i])).find(Boolean)||(d.who||two||d.pages.some(i=>pages[i].A.weak.length||pages[i].B.weak.length)?null:$('pn').value.trim()?'p':'m');put(w?'i'+w:'r','y_id')}
+ else if(d.type==='CONSENTIMIENTO'&&d.who!=='z'&&two)d.pages.forEach(i=>{if(pages[i].state==='ok'){spc[i]='x';hint[i]='y_c'}})}}
 // Páginas sin nombre al empezar un archivo: valen si en todo el archivo solo sale una persona
-function first(k){const s=new Set();pages.forEach(P=>{if(P.src===k){const c=catP(P);if('pmx'.includes(c))s.add(c);else if(c==='r')s.add('r')}});return s.size===1&&!s.has('r')?[...s][0].replace('x','p'):null}
-function routeP(){dst=[];tra=[];let tr='p',from=0;pages.forEach((P,i)=>{if(P.sp===1&&srcs.length>1){tr=first(P.src);from='f'}const c=catP(P);let d;tra[i]=null;
+function first(k){const s=new Set();pages.forEach((P,i)=>{if(P.src===k){const z=spc[i],c=isI(z)?z[1]:z?'':catP(P);if(!c)return;if('pmx'.includes(c))s.add(c);else if(c==='r')s.add('r')}});return s.size===1&&!s.has('r')?[...s][0].replace('x','p'):null}
+function routeP(){special();dst=[];tra=[];let tr='p',from=0;pages.forEach((P,i)=>{if(P.sp===1&&srcs.length>1){tr=first(P.src);from='f'}const c=catP(P);let d;tra[i]=null;
  if(P.hand){d=P.hand;if('pmx'.includes(d)){if(c==='r')tr=null;else if(tr||c!=='n'){tr=d==='x'?'p':d;from=i+1}}}
+ else if(spc[i]){d=spc[i];if(d==='r'){if(hint[i]!=='i_foto')tr=null}else if(!isFo(d)){tr=isI(d)&&d[1]!=='x'?d[1]:'p';from=i+1}}
  else if(c==='r'){d='r';tr=null}else if(c==='blank')d=ruleP.blank;
  else if(c==='n'){if(ruleP.n!=='prev')d=ruleP.n;else if(tr){d=tr;tra[i]={from}}else{d='r';tra[i]={ch:1}}}
  else{d=c;tr=d==='x'?'p':d;from=i+1}dst[i]=d})}
-const pc=i=>{const d=dst[i];return isO(d)?'o'+((+d.slice(1)-1)%5+1):d==='x'?'both':d+(tra[i]&&tra[i].from!==undefined&&'pm'.includes(d)?'l':'')};
+const colK=k=>isO(k)?'o'+((+k.slice(1)-1)%5+1):k==='x'?'both':k==='k'?'kt':isFo(k)?'ft':isI(k)?'idc':k;
+const pc=i=>{const d=dst[i];return colK(d)+(tra[i]&&tra[i].from!==undefined&&'pm'.includes(d)?'l':'')};
 const pendP=()=>dst.flatMap((d,i)=>d==='r'?[i]:[]);
 const usedO=()=>[...new Set(dst.filter(isO))].sort((a,b)=>a.slice(1)-b.slice(1)),nextO=()=>{const u=usedO();let n=1;while(u.includes('o'+n))n++;return'o'+n};
-const lab=d=>isO(d)?oN(+d.slice(1)):({p:nm('p'),m:nm('m'),x:t.xk,d:t.excld,r:t.revl})[d];
+const ORD=()=>['k','ip','im','ix','p','m','x','f','fp','fm',...usedO()];
+const kitT=l=>Detect.kitName(new Set(l.map(i=>pages[i].d.kit).filter(Boolean)))||'FORMULARIO + LOPD',idT=(l,g)=>{const s=[...new Set(l.map(i=>pages[i].d.type).filter(x=>Detect.ID.includes(x)))];return(s.length?s:['DNI']).map(x=>tn(x,g)).join(' + ')};
+const lab=d=>isO(d)?oN(+d.slice(1)):d==='k'?tn(kitT(intoP('k')),L):isFo(d)?tn('FOTO')+(d[1]?' · '+nm(d[1]):''):isI(d)?idT(intoP(d),L)+' · '+(d[1]==='x'?t.bothp:nm(d[1])):({p:nm('p'),m:nm('m'),x:t.xk,d:t.excld,r:t.revl})[d];
 function follow(l){const o=new Set();for(const i of l){if(dst[i]!=='r')continue;for(let j=i+1;j<pages.length&&pages[j].src===pages[i].src;j++){const c=catP(pages[j]);if(c==='blank')continue;if(c!=='n'||dst[j]!=='r')break;if(!l.includes(j))o.add(j)}}return[...o].sort((a,b)=>a-b)}
 function assignP(l,to,fo){for(const i of[...l,...(fo&&'pmx'.includes(to)?follow(l):[])]){pages[i].hand=to}draw()}
-const nameP=k=>{const n=PN[LG.indexOf(FL)],h=HIM(),v=q=>$(q+'n').value.trim()?nm(q):'';return clean1(isO(k)?oN(+k.slice(1)):k==='p'?[n[0],v('p')].filter(Boolean).join(' - '):k==='m'?[h?n[1]:n[0],v('m')].filter(Boolean).join(' - '):[h?n[2]:n[3],[v('p'),v('m')].filter(Boolean).join(' + ')].filter(Boolean).join(' - ')).slice(0,170)};
+const nameP=k=>{const n=PN[LG.indexOf(FL)],h=HIM(),v=q=>$(q+'n').value.trim()?nm(q):'';return clean1(isO(k)?oN(+k.slice(1)):k==='k'?[tn(kitT(intoP('k')),FL),[v('p'),v('m')].filter(Boolean).join(' + ')].filter(Boolean).join(' - '):isI(k)?idT(intoP(k),FL)+' - '+(k[1]==='x'?nm('p')+' + '+nm('m'):nm(k[1])):k==='p'?[n[0],v('p')].filter(Boolean).join(' - '):k==='m'?[h?n[1]:n[0],v('m')].filter(Boolean).join(' - '):[h?n[2]:n[3],[v('p'),v('m')].filter(Boolean).join(' + ')].filter(Boolean).join(' - ')).slice(0,170)};
 const intoP=k=>dst.flatMap((d,i)=>d===k?[i]:[]);
-function jobs(){if(mode==='d'){const n=fnames();return docs.map(d=>({pages:d.pages,name:n.get(d)}))}routeP();const c={};return['p','m','x',...usedO()].filter(k=>intoP(k).length).map(k=>{const b=nameP(k),q=b.toLowerCase();c[q]=(c[q]||0)+1;return{k,pages:intoP(k),name:b+(c[q]>1?` (${c[q]})`:'')+'.pdf'}})}
-const kindsP=()=>['p',...($('mn').value.trim()?['m','x']:[]),...usedO(),nextO()];
-function whyP(i){const P=pages[i],o=[],q=tra[i];for(const[k,h]of[['p',P.A],['m',P.B]])if(h.strong.length||idP(P)===k)o.push(f('y_f',nm(k)));else if(h.weak.length&&!idP(P)&&!P.A.strong.length&&!P.B.strong.length)o.push(f('y_m',nm(k)));
+function jobs(){if(mode==='d'){const n=fnames();return docs.map(d=>({pages:d.pages,name:n.get(d)}))}routeP();const c={},ph=i=>({k:dst[i],id:dst[i]+'@'+i,pages:[i],name:cnt2(c,fotoN(dst[i][1]||'',''))+'.pdf'});return ORD().filter(k=>intoP(k).length).flatMap(k=>{if(isFo(k))return intoP(k).map(ph);const b=nameP(k),q=b.toLowerCase();c[q]=(c[q]||0)+1;return{k,id:k,pages:intoP(k),name:b+(c[q]>1?` (${c[q]})`:'')+'.pdf'}})}
+const kindsP=()=>{const m=$('mn').value.trim();return['p',...(m?['m','x']:[]),'k','ip',...(m?['im']:[]),...(intoP('ix').length?['ix']:[]),'f',...usedO(),nextO()]};
+const kindsF=()=>kindsP().flatMap(k=>k==='f'?['f','fp',...($('mn').value.trim()?['fm']:[])]:[k]);
+function whyP(i){const P=pages[i],o=[],q=tra[i];if(hint[i])o.push(t[hint[i]]);for(const[k,h]of[['p',P.A],['m',P.B]])if(h.strong.length||idP(P)===k)o.push(f('y_f',nm(k)));else if(h.weak.length&&!idP(P)&&!P.A.strong.length&&!P.B.strong.length)o.push(f('y_m',nm(k)));
  if(P.who==='z')o.push(f('i_oth',P.oth));if(P.state==='blank')o.push(t.blank+'.');else{if(P.state!=='ok')o.push(t.w_un);else if(!o.length)o.push(t.y_n);if(q&&q.ch)o.push(t.y_ch);else if(q&&q.from>0)o.push(f('y_fr',q.from))}
  return o}
 const capP=i=>{const q=tra[i],P=pages[i];return P.hand?t.hand:q&&q.from!==undefined?(q.from==='f'?t.samef:q.from?f('like',q.from):t.nob):P.state==='blank'?t.blank:P.who==='z'?P.oth:''};
@@ -855,17 +902,18 @@ function marco(){const p=mode==='p';$('docs').hidden=p;$('per').hidden=!p;if(p)$
 function drawP(){routeP();marco();const J=jobs(),pe=pendP(),lock=pe.length>0||!J.length||!!saving,gs=[];
  pages.forEach((P,i)=>{if(!gs.length||P.src!==pages[i-1].src)gs.push(el('span','grp'));const b=btn(pc(i),P.no,()=>open(i),'m'+i);b.title=lab(dst[i]);b.setAttribute('aria-label',`${t.page} ${P.no}: ${b.title}`);gs[gs.length-1].append(b)});$('map').replaceChildren(...gs);
  const row=(c,n,l)=>{const d=el('div',c);d.append(el('dt','',n),el('dd','',l.length?Match.ranges(l.map(i=>i+1)):'–'),el('dd','',l.length?String(l.length):''));return d};
- $('psum').replaceChildren(...['p','m','x',...usedO(),'d','r'].filter(k=>k==='p'||intoP(k).length).map(k=>row(k==='x'?'both':k==='d'?'x0':isO(k)?'o'+((+k.slice(1)-1)%5+1):k,lab(k),intoP(k))));
+ $('psum').replaceChildren(...[...ORD(),'d','r'].filter(k=>k==='p'||intoP(k).length).map(k=>row(k==='d'?'x0':colK(k),lab(k),intoP(k))));
  $('pgrid').replaceChildren(...pages.map((_,i)=>tileP(i)));
- $('pdl').replaceChildren(...J.map(j=>{const r=el('div','dr '+(j.k==='x'?'both':isO(j.k)?'o'+((+j.k.slice(1)-1)%5+1):j.k)),m=el('div');if(isO(j.k)){const n=+j.k.slice(1),e=el('input');e.type='text';e.value=oth[n]||'';e.placeholder=oN(n);e.dataset.k='n'+n;e.setAttribute('aria-label',t.oname);e.oninput=()=>{oth[n]=e.value.trim()};e.onchange=()=>setTimeout(draw,150);m.append(e)}else m.append(el('b','',j.name));
-  m.append(el('small','',pgl(j.pages)));const b=btn('b',t.dl,async()=>{try{down(await build(j),jobs().find(z=>z.k===j.k).name,'application/pdf')}catch(e){oops(e)}},'s'+j.k);b.disabled=lock;b.setAttribute('aria-label',`${t.dl}: ${j.name}`);r.append(el('i'),m,b);return r}));
+ $('pdl').replaceChildren(...J.map(j=>{const r=el('div','dr '+colK(j.k)),m=el('div');if(isO(j.k)){const n=+j.k.slice(1),e=el('input');e.type='text';e.value=oth[n]||'';e.placeholder=oN(n);e.dataset.k='n'+n;e.setAttribute('aria-label',t.oname);e.oninput=()=>{oth[n]=e.value.trim()};e.onchange=()=>setTimeout(draw,150);m.append(e)}else m.append(el('b','',j.name));
+  m.append(el('small','',pgl(j.pages)));if(j.k==='k'){const q=missK(j.pages);if(q)m.append(el('small','mis',f('i_miss',q)))}const b=btn('b',t.dl,async()=>{try{down(await build(j),jobs().find(z=>z.id===j.id).name,'application/pdf')}catch(e){oops(e)}},'s'+j.id);b.disabled=lock;b.setAttribute('aria-label',`${t.dl}: ${j.name}`);r.append(el('i'),m,b);return r}));
  const Q=[...sel].sort((a,b)=>a-b);$('selb').hidden=!Q.length;$('pend').hidden=Q.length>0;$('mn1').hidden=true;$('mx').hidden=false;
- if(Q.length){$('selt').textContent=f('sel',Q.length,Match.ranges(Q.map(i=>i+1)));$('mv').replaceChildren();opts($('mv'),[['',t.mv],...kindsP().map(k=>[k,lab(k)])],'');const fo=follow(Q);$('selw').hidden=!fo.length;if(fo.length)$('selft').textContent=f('foll',fo.length,Match.ranges(fo.map(i=>i+1)))}
+ if(Q.length){$('selt').textContent=f('sel',Q.length,Match.ranges(Q.map(i=>i+1)));$('mv').replaceChildren();opts($('mv'),[['',t.mv],...kindsF().map(k=>[k,lab(k)])],'');const fo=follow(Q);$('selw').hidden=!fo.length;if(fo.length)$('selft').textContent=f('foll',fo.length,Match.ranges(fo.map(i=>i+1)))}
  $('pendt').className=pe.length?'w':'';$('pendt').textContent=saving||(pe.length?f('ppend',pe.length):J.length?f('pready',J.length):t.nodocs);$('rev').hidden=!pe.length;$('sv').hidden=!canDir;$('sv').disabled=$('zip').disabled=lock;$('sv').className='b pri';$('zip').className=canDir?'b':'b pri';$('again').hidden=!pages.some(P=>P.hand);
  $('svh').hidden=!canDir||lock;const one=roots.length===1&&roots[0].dir;$('svh').textContent=one?f('svh1',roots[0].name):t.svh2;$('done').hidden=!doneMsg;$('done').textContent=doneMsg?f(...doneMsg.a):'';$('done').className=doneMsg&&doneMsg.err?'note err':'note okm';if($('dlg').open)side()}
 let folP=true;
 function sideP(){const P=pages[cur],d=dst[cur];$('vt').textContent=`${t.page} ${P.no} / ${pages.length}`;$('vd').textContent=srcs[P.src].path;$('vf').replaceChildren(el('h3','',t.where));
- const A=$('va');A.className='cat';const fo=follow([cur]);A.replaceChildren(...[...kindsP(),'d'].map(k=>{const b=btn(k==='x'?'both':k==='d'?'d':isO(k)?'o'+((+k.slice(1)-1)%5+1):k,k==='d'?t.excl:lab(k),()=>{const s=cur,w=dst[s]==='r';assignP([s],k,folP);if(w){const n=pendP().find(i=>i>s);if(n!==undefined)open(n)}},'v'+k);b.setAttribute('aria-pressed',d===k);return b}));
+ const A=$('va');A.className='cat';const fo=follow([cur]);A.replaceChildren(...[...kindsP(),'d'].map(k=>{const b=btn(colK(k)+(k==='f'&&hint[cur]==='i_foto'&&d==='r'?' sug':''),k==='d'?t.excl:lab(k),()=>{const s=cur,w=dst[s]==='r';assignP([s],k,folP);if(w&&k!=='f'){const n=pendP().find(i=>i>s);if(n!==undefined)open(n)}},'v'+k);b.setAttribute('aria-pressed',d===k||(k==='f'&&isFo(d)));return b}));
+ if(isFo(d)){const l=el('label','fw',t.fwho),s=el('select');s.dataset.k='fw';opts(s,[['f',t.nosp],...kindsF().filter(k=>/^f[pm]$/.test(k)).map(k=>[k,nm(k[1])])],d);s.onchange=()=>assignP([cur],s.value);l.append(s);A.querySelector('.ft').after(l)}
  if(fo.length){const l=el('label','fl'),c=el('input');c.type='checkbox';c.checked=folP;c.onchange=()=>folP=c.checked;l.append(c,el('span','',f('foll',fo.length,Match.ranges(fo.map(i=>i+1)))));A.append(l)}
  const y=whyP(cur);if(P.state!=='blank')y.push(P.how==='ocr'?t.ocr:t.txt);if(P.rot)y.push(t.rot);if(P.turn)y.push(t.turned);$('why').textContent=y.join(' ');
  const q=pendP().filter(i=>i!==cur);$('np').hidden=!q.length;$('prev').disabled=cur===0;$('next').disabled=cur===pages.length-1}
@@ -889,7 +937,7 @@ window.__ln=n=>pages[n-1].lines.map(l=>l.s);
 })();
 </script>
 <style>#__vb{font:inherit;color:inherit;background:none;border:0;padding:6px 2px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}#__vb:focus-visible{outline:3px solid #1f6fc0;outline-offset:2px;border-radius:4px}#__vm:not(:empty){font-weight:600;margin-left:6px}#__vm a{color:#1f6fc0}#__vm.ok{color:#075c47}#__vm.new{color:#7a3a05}#__vm.off{color:#7a3a05}</style>
-<script>(()=>{const ID="separar-documentos",V="0.6",b=document.getElementById("__vb"),m=document.getElementById("__vm");if(!b)return;
+<script>(()=>{const ID="separar-documentos",V="0.7",b=document.getElementById("__vb"),m=document.getElementById("__vm");if(!b)return;
 const T={es:["Comprobar si es la última versión","Comprobando…","✓ Última versión","Hay una nueva: v","Abrir","Sin conexión: no se ha podido comprobar","En pruebas: todavía no está en la web"],ca:["Comprova si és l’última versió","Comprovant…","✓ Última versió","N’hi ha una de nova: v","Obre-la","Sense connexió: no s’ha pogut comprovar","En proves: encara no és a la web"],en:["Check whether this is the latest version","Checking…","✓ Latest version","New version available: v","Open","No connection: could not check","In testing: not on the website yet"],fr:["Vérifier si c’est la dernière version","Vérification…","✓ Dernière version","Nouvelle version : v","Ouvrir","Pas de connexion : vérification impossible","En test : pas encore sur le site"],it:["Controlla se è l’ultima versione","Controllo…","✓ Ultima versione","Nuova versione: v","Apri","Nessuna connessione: controllo non riuscito","In prova: non ancora sul sito"]};
 let s=null;const n=v=>v.split(".").map(Number),mas=(a,c)=>{a=n(a);c=n(c);return a[0]-c[0]||a[1]-c[1]};
 const pinta=()=>{const t=T[document.documentElement.lang]||T.es;b.title=t[0];b.setAttribute("aria-label",b.textContent.replace(" ↻","")+". "+t[0]);m.className="";m.textContent="";if(!s)return;if(s.k==="wait")m.textContent=t[1];else if(s.k==="off"){m.className="off";m.textContent=t[5]}else if(s.k==="none")m.textContent=t[6];else if(s.k==="ok"){m.className="ok";m.textContent=t[2]}else{m.className="new";m.textContent=t[3]+s.v+" · ";const a=document.createElement("a");a.href=s.u;a.textContent=t[4];a.target="_blank";a.rel="noopener";m.append(a)}};

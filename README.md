@@ -37,3 +37,5 @@ Abans de substituir `src/apps/<id>.html` per una versió nova, copia l'actual a 
 Per tornar enrere: copia la versió bona de `src/versions/` a `src/apps/<id>.html`, build i push.
 
 Al catàleg, `"beta": true` mostra l'etiqueta BETA. `separar-documentos` segueix la mateixa regla que `separar-examenes`: **mai cap document real al repositori.**
+
+`separar-documentos` es genera amb `python3 src/separar-documentos/build.py` (les llibreries surten de la v0.6 guardada a `src/versions/`), i després `python3 tools/build.py`.
