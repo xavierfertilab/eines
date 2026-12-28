@@ -17,6 +17,8 @@ const T={
 'RECETA':[/\b(receta medica|recepta medica|ordonnance|ricetta medica|prescription)\b/,9],
 'INFORME MÉDICO':[/\b(informe (medic\w*|clinic\w*|d'alta|de alta|de consulta|quirurgic\w*)|rapport medical|compte[- ]rendu (medical|de consultation|operatoire|d'hospitalisation|d'intervention)|relazione (medica|clinica)|lettera di dimissione|(medical|clinical) (report|summary|letter)|discharge summary|operative report|certifica(do|t|to) medic\w*|medical certificate)\b/,10],
 'ANALÍTICA':[/\b(analitic\w*|analisis (clinic\w*|de sang\w*)|analisis? (cliniques?|de sang)|analyses? (de |d')?(biologi\w*|sang\w*|medical\w*|laborato\w*)|biologie medicale|resultats? d'analyses?|esami? (di laboratorio|del sangue|ematochimic\w*)|referto (di laboratorio|analisi)|blood (tests?|results|work)|(laboratory|lab) (reports?|results|tests?)|laborator\w+ (de analisis|d'analisis|analisi|de biologi\w*)|analisi (di laboratorio|del sangue|cliniche|chimico\w*))\b/,6]};
+const IDK=[/\b(nacionalidad|nacionalitat|nationality|nationalite|cittadinanza|staatsangehorigkeit)\b/,/\bid(esp|fra)|\bc<?ita|\bp<[a-z]{3}/,/\b(num\.? ?(de )?sopor\w*|soport|num\.? sopor\w*|idesp\w*)\b/,/\b(valido hasta|validez|valid until|date of expiry|expiry|date d'expir\w*|valable jusqu\w*|scadenza|fecha de caducidad)\b/,/\b(documento nacional|documento de identidad|identity card|carte nationale|carte d'ident\w*|carta d'ident\w*|republique francaise|repubblica italiana|ministero dell'interno|reino de espana)\b/,/\b(lugar de nacimiento|lloc de naixement)[^]*\b(domicilio|domicili)\b|\b(domicilio|domicili)[^]*\b(lugar de nacimiento|lloc de naixement)\b/],
+IDF=[/\b(apellidos?|cognoms|surname|nom|cognome)\b/,/\b(nombre|given names?|prenoms?|nome)\b/,/\b(sexo?|sexe|sesso)\b/,/\b(fecha de nacimiento|data de naixement|date of birth|date de naissance|data di nascita|luogo e data)\b/,/\b\d{8} ?-?[a-z]\b/];
 const PASS=/\b(pasaporte|passaport|passeport|passaporto|passport)\b/,DNI=/\b(documento nacional de identidad|document nacional d'identitat|carte nationale d'identite|carte d'identite|carta d'identita|identity card|national identity|permiso de residencia|permis de residencia|titre de sejour|permesso di soggiorno|residence permit)\b/;
 // Pruebas de una analítica, agrupadas como en la lista de exámenes de base
 const LAB={
@@ -36,6 +38,22 @@ const ST={'SEMINOGRAMA':'seminogram espermiogram espermogram spermogram spermiog
 for(const k in ST)ST[k]=ST[k].split(' ');
 function d1(a,b){if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;let x=a.length,y=b.length;while(x>i&&y>i&&a[x-1]===b[y-1]){x--;y--}return x-i<=1&&y-i<=1}
 const near=(f,st)=>{const w=f.match(/\p{L}+/gu)||[];if(!w.length||w.length>8)return false;const q=w.join('');return st.some(s=>q.includes(s)||w.some(z=>z.length>=s.length-1&&(d1(z.slice(0,s.length),s)||d1(z,s))))};
+// Formulario de inscripción, LOPD y hoja de fenotipos de Fertilab: cada página se reconoce sola. [parte, seguras (2 puntos), de apoyo (1 punto)]
+const KIT=['FORM','LOPD','FENOTIPOS'],KP=[
+['FORM',[/formular(io|i) (de |d')inscripcio|registration form|formulaire d'inscription|formulario d'iscrizione/,/como nos ha conocido|how did you hear about|comment vous nous avez connus?|come ha conosciuto il/,/ginecologo de referencia|gyn(a)?ecologist of reference|gynecologue de confiance|ginecologo di riferimento/,/autorizo a fertilab|i authori[sz]e fertilab|j'autorise fertilab|autorizzo fertilab/,/primera menstruacion|age of your first period|age de vos premieres regles|eta delle prime mestruazioni/,/ultima menstruacion|last menstrual period date|date de vos dernieres regles|data delle ultime mestruazioni/,/cuantos cigarrillos|how many cigar|combien de cigarettes|quante sigarette/,/tipo de tecnica|technique, year|technique, annee|tecnica, paese/,/realizado otra\/?s? (tecnicas|vitrificac)|done any (fertility|egg freezing)|realise precedemment|realizzato altre tecniche/,/intentando tener un hijo|trying to have a baby|essayez-vous d'avoir|cercando di avere un figlio/],
+ [/datos de la paciente|patient's data|coordonnees de la patiente|dati della paziente/,/datos de la pareja|partner's data|coordonnees du patient|dati del\/la partner/,/lugar de nacimiento|birthplace|lieu de naissance|luogo di nascita/,/estado civil|marital status|situation familiale|stato civile/,/datos clinicos|clinical data|donnees cliniques|dati clinici/,/(alergias|allergies|allergie) ?\/ ?intol/,/embarazos precedentes|previous pregnancies|grossesses precedentes|gravidanze precedenti/,/toma alcohol|drink alcohol|de l'alcool|beve alcolici/,/describa\/?n? en detalle|describe precisely|decrivez en detail|descriva nel dettaglio/,/ovulos obtenidos|obtained oocytes|ovocytes obtenus|ovociti prelevati/]],
+['LOPD',[/lopd(gdd)? ?[-–—] ?(rgpd|gdpr)/,/autorizo que el intercambio|i authori[sz]e the exchange|j'autorise l'echange|autorizzo che lo scambio/,/destinatarios de los datos|recipients of personal data|destinataires des donnees|destinatari dei dati/,/finalidad del tratamiento|purpose for processing|objectif du traitement|finalita del trattamento/,/(autorizacion para el tratamiento|authori[sz]ation for the processing|autorisation pour le traitement|autorizzazione per il trattamento) (de |of |des |dei )/],
+ [/lopd/,/rgpd|gdpr/,/proteccion de datos|data protection|protection des donnees|protezione dei dati/,/responsable del tratamiento|data controller|responsable du traitement|titolare del trattamento/,/derechos del interesado|rights of|droits de|diritti de/,/plazo de conservacion|dpo@fertilab/]],
+['FENOTIPOS',[/hoja de fenotipos|phenotypes form|liste de phenotypes|lista di fenotipi/],
+ [/fenotip|phenotyp/,/color de pelo|hair colou?r|couleur des|colore dei capelli/,/tipo de pelo|hair type|type de cheveux|tipo di capelli/,/color de ojos|eye colou?r|yeux|occhi/,/caucasi/,/pelirrojo|castano|dark brown|chatain|roux/]]];
+// Papeles de la clínica que no son de la paciente: lista de exámenes de base y presupuestos. No se incluyen
+const INFO=/lista general de examenes medicos|general list of basic medical|liste generale des (tests|examens) medicaux|analisi mediche di base|validita dalla data.*trattamento|presupuesto valido|(condiciones de|observaciones.{0,9}) ?este presupuesto|este presupuesto no incluye|presupuesto.*visita online o presencial/,INFO2=/devis valable|preventivo valido|(quote|quotation|budget|estimate) valid/;
+const flat=s=>s.replace(/\s+/g,' ');
+const SOLO=/vitrificacion de ovulos|vitrification d'ovocytes|egg freezing|vitrificazione d'ovociti/;
+function kit(all){const s=all.replace(/\s+/g,' ');let b=null;for(const[k,A,B]of KP){const a=A.filter(r=>r.test(s)).length,v=a*2+B.filter(r=>r.test(s)).length;if(v<3||(k!=='FENOTIPOS'&&!a)||(k==='LOPD'&&!/fertila/.test(s)))continue;if(!b||v>b.v)b={k,v}}return b&&b.k}
+const isK=t=>!!t&&t.split(' + ').every(x=>KIT.includes(x)),kitName=s=>KIT.filter(k=>s.has(k)).join(' + ');
+// Páginas numeradas que faltan en cada parte: [[parte, [números], total]]. a: [page()]
+function kitMiss(a){const o=[];for(const k of['FORM','LOPD']){const q=a.filter(d=>d.kit===k),of=Math.max(0,...q.map(d=>d.pn?d.pn.of:0));if(!of)continue;const h=new Set(q.filter(d=>d.pn).map(d=>d.pn.n)),free=q.filter(d=>!d.pn).length+a.filter(d=>!d.kit&&k===a.kitLast).length,m=[];for(let n=1;n<=of;n++)if(!h.has(n))m.push(n);if(m.length>free)o.push([k,m,of])}return o}
 const FUT=/\b(proxim\w*|prochain\w*|prossim\w*|next|solicit\w*|sol·?licit\w*|pendiente|pendent|recomend\w*|recoman\w*|a realiser|da eseguire|prevu\w*|programad\w*|previa|anterior|precedent\w*)\b/;
 /* ---- fechas ---- */
 const MO={};'ene enero gen gener gennaio jan january janv janvier|feb febrero febrer febbraio february fev fevr fevrier febr|mar marzo marc mars march|abr abril apr april aprile avr avril|may mayo maig mai mag maggio|jun junio juny june juin giu giugno|jul julio juliol july juil juillet lug luglio|ago agosto agost aug august aout|sep sept septiembre setiembre setembre september septembre set settembre|oct octubre october octobre ott ottobre|nov noviembre novembre november|dic diciembre dicembre dec december decembre des desembre'.split('|').forEach((g,i)=>g.split(' ').forEach(m=>MO[m]=i+1));
@@ -79,6 +97,8 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  const mrz=L.map(l=>l.s.replace(/\s/g,'').replace(/[«‹]/g,'<')).find(s=>(s.match(/</g)||[]).length>=4&&/^[A-Z0-9<]{15,}$/i.test(s));
  if(mrz)add(/^P[<A-Z]/.test(mrz)&&!/^PA?[0-9]/.test(mrz)?'PASAPORTE':'DNI',28);
  if(words<110)for(const l of L){if(PASS.test(l.f)&&(l.f.match(/\p{L}+/gu)||[]).length<=6&&!/dni|nie\b|n[ºo°]/.test(l.f))add('PASAPORTE',18);if(DNI.test(l.f))add('DNI',18)}
+ // DNI o pasaporte mal leído: varios campos propios de un documento de identidad, con poco texto y sin resultados
+ if(words<110&&marks<2&&!sc.DNI&&!sc.PASAPORTE){const own=IDK.filter(r=>r.test(all)).length,fld=IDF.filter(r=>r.test(all)).length;if(own>=2||(own&&own+fld>=3))add(PASS.test(all)?'PASAPORTE':'DNI',17)}
  const pl=L.map(l=>' '+plain(l.s)+' ');for(const c of opt.custom||[])if(pl.some(s=>s.includes(' '+c.phrase+' ')))add(c.type,40);
  let r=Object.entries(sc).filter(e=>e[1]>=10).sort((a,b)=>b[1]-a[1]);
  // Un título concreto manda sobre «analítica» o «informe», que son genéricos
@@ -87,7 +107,9 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  const type=r.length?r[0][0]:null,two=r.filter(e=>!gen(e[0]));
  const typeDoubt=!!type&&!gen(type)&&two.length>1&&two[1][1]>=r[0][1]-2&&r[0][1]<28;
  const titled=!!type&&!!T[type]&&L.some(l=>l.y<.4&&(T[type][0].test(l.f)||(ST[type]&&near(l.f,ST[type]))));
- let ds=ID.includes(type)?[]:findDates(L,today);const top=ds[0];
+ const one=flat(all),inf=INFO.test(one)||(INFO2.test(one)&&/fertila/.test(one));
+ const kt=inf||marks>=5?null:kit(all);
+ let ds=ID.includes(type)||kt||inf?[]:findDates(L,today);const top=ds[0];
  const en=(all.match(/\b(the|and|date|patient name|results?|collected|report)\b/g)||[]).length>=2&&!/\b(fecha|datos|nombre|nom|cognome|resultats)\b/.test(all);
  const dateDoubt=!!top&&((top.q<=3&&(ds.length>1||top.age>5))||(ds[1]&&ds[1].q===top.q)||(en&&top.amb)
   // hay una línea de «extracción» con cifras que no se han podido leer como fecha
@@ -95,7 +117,7 @@ function page(lines,opt={}){const L=lines.filter(l=>l.s&&l.s.trim()).map(l=>({..
  let pn=null,k=all.match(PN);if(k)pn={n:+k[1],of:+k[2]};else for(const l of L)if((l.y<.12||l.y>.88)&&(k=l.f.match(/^\s*(\d{1,2})\s?\/\s?(\d{1,2})\s*$/)))pn={n:+k[1],of:+k[2]};
  if(pn&&(pn.n<1||pn.n>pn.of||pn.of>60))pn=null;
  const titles=[];for(const l of L.filter(l=>l.y<.55&&!/\d/.test(l.s)).sort((a,b)=>(b.h>med*1.25)-(a.h>med*1.25)||a.y-b.y)){const p=plain(l.s),n=p.split(' ').length;if(p.length>=5&&n<=8&&!titles.some(z=>z.p===p))titles.push({p,s:l.s.trim()})}
- return{type,typeDoubt,score:r[0]?r[0][1]:0,dates:ds,date:top?top.iso:null,dq:top?top.q:0,dateDoubt:!!dateDoubt,tests:type==='ANALÍTICA'?tests:[],pn,titled,titles:titles.slice(0,14)}}
+ return{type:inf?'INFORMACIÓN':kt||type,kit:kt,info:inf,solo:kt==='FORM'&&SOLO.test(one),typeDoubt:!kt&&!inf&&typeDoubt,score:r[0]?r[0][1]:0,dates:ds,date:top?top.iso:null,dq:top?top.q:0,dateDoubt:!!dateDoubt,tests:!kt&&type==='ANALÍTICA'?tests:[],pn,titled:titled||!!kt,titles:titles.slice(0,14)}}
 /* ---- agrupación ---- I: [{state, who:'p'|'m'|'x'|null, d:page()}] */
 const bad=s=>s!=='ok'&&s!=='blank';
 const sameWho=(a,b)=>!a||!b||a===b||(a==='x'&&b!=='z')||(b==='x'&&a!=='z');
@@ -103,12 +125,17 @@ const sameDate=(D,d)=>{if(!d.dates.length||!D.dates.length)return true;if(d.date
 function group(I){const docs=[],out=[];let D=null;
  const open=(i,o)=>{D={pages:[i],type:null,typeDoubt:false,who:null,date:null,dq:0,dateDoubt:false,dates:[],tests:[],last:null,un:false,soft:[],maybe:[],single:!!I[i].single,...o};docs.push(D)};
  const take=(D,i,x)=>{const d=x.d;if(!D.who&&x.who){D.who=x.who;D.oth=x.oth}if(!ID.includes(D.type)&&(d.dq>D.dq)){D.date=d.date;D.dq=d.dq;D.dateDoubt=d.dateDoubt||(x.how==='ocr'&&x.q<.8&&d.dq<9)}for(const z of d.dates)if(!D.dates.some(q=>q.iso===z.iso))D.dates.push(z);for(const g of d.tests)if(!D.tests.includes(g))D.tests.push(g);if(d.pn)D.last=d.pn};
- I.forEach((x,i)=>{const d=x.d;if(x.state==='blank'){out.push(i);return}
+ // El formulario, la LOPD y los fenotipos forman un solo documento, aunque lleguen en archivos distintos
+ const kd=()=>D.pages.map(i=>I[i].d),holes=()=>{const a=kd();let l=null;for(const d of a)if(d.kit)l=d.kit;a.kitLast=l;return kitMiss(a).some(z=>z[0]===l)};
+ I.forEach((x,i)=>{const d=x.d;if(x.state==='blank'||d.info){out.push(i);return}
+  if(d.kit){const K=docs.filter(z=>z.kit&&!(d.pn&&z.pages.some(j=>I[j].d.kit===d.kit&&I[j].d.pn&&I[j].d.pn.n===d.pn.n))).pop();if(K){D=K;D.pages.push(i)}else open(i,{});D.kit=(D.kit||new Set()).add(d.kit);D.type=kitName(D.kit);if(d.solo)D.solo=true;D.last=d.pn;return}
   // Cada archivo empieza un documento, salvo la otra cara de un DNI en una foto aparte
   const face=x.start&&D&&x.single&&D.single&&ID.includes(D.type)&&D.pages.length===1&&(!d.type||d.type===D.type)&&!d.dates.some(z=>z.q>=7)&&!d.titled&&sameWho(D.who,x.who);
   if(face){D.pages.push(i);D.soft.push(i);take(D,i,x);return}if(x.start)D=null;
   const unread=bad(x.state)&&!d.type;
+  if(D&&D.kit){if(!d.type&&!(unread&&x.foto)&&holes()&&(!d.pn||!D.last||d.pn.of===D.last.of)){const seq=d.pn&&D.last&&d.pn.n===D.last.n+1;D.pages.push(i);D.soft.push(i);if(!seq)D.maybe.push(i);if(d.pn)D.last=d.pn;return}D=null}
   if(unread){if(D&&((IMG.includes(D.type)&&x.state==='few')||(ID.includes(D.type)&&D.pages.length===1))){D.pages.push(i);D.soft.push(i);return}
+   if(x.foto){open(i,{type:'FOTO',foto:true});D=null;return}
    if(D&&D.un){D.pages.push(i);return}open(i,{un:true});return}
   const info=!!(d.type||x.who||d.dates.length);let go,seq=false;
   if(!D)go=false;
@@ -121,6 +148,6 @@ function group(I){const docs=[],out=[];let D=null;
   if(go&&!seq&&x.how==='ocr'&&!ID.includes(D.type)&&!d.dates.length&&D.dates.length&&(d.titled||(!d.type&&x.q<.8)))D.maybe.push(i);
   if(go){D.pages.push(i);if(!info||!d.type)D.soft.push(i);take(D,i,x)}
   else{open(i,{type:d.type,typeDoubt:d.typeDoubt});take(D,i,x)}});
- return{docs,out}}
-return{page,group,plain,TYPES:['ANALÍTICA','DNI','PASAPORTE',...Object.keys(T).filter(t=>t!=='ANALÍTICA')],ID,dates,F}})();
+ for(const z of docs)if(z.kit)z.pages.sort((a,b)=>a-b);docs.sort((a,b)=>a.pages[0]-b.pages[0]);return{docs,out}}
+return{page,group,plain,isK,KIT,kitName,kitMiss,TYPES:['FORM + LOPD + FENOTIPOS','FORM + LOPD',...KIT,'FOTO','ANALÍTICA','DNI','PASAPORTE',...Object.keys(T).filter(t=>t!=='ANALÍTICA')],ID,dates,F}})();
 if(typeof module!=='undefined')module.exports=Detect;

@@ -25,23 +25,31 @@ const E0={strong:[],weak:[]};
 function find(P){const[a,b]=people(),A=a.length?Match.find(P.words,a,b):E0,B=b.length?Match.find(P.words,b,a):E0;return{A,B,any:A.strong.length||B.strong.length}}
 function info(P,i){const{A,B}=find(P);P.A=A;P.B=B;P.oth=null;P.who=A.strong.length&&B.strong.length?'x':A.strong.length?'p':B.strong.length?'m':null;P.d=Detect.page(P.lines||[],{custom});
  if(!P.who&&!A.weak.length&&!B.weak.length){const c=(P.names||[]).filter(n=>n.q>=2).sort((a,b)=>b.q-a.q)[0],mine=[$('pn').value,$('mn').value];if(c&&!mine.some(n=>n&&Names.same(n,c.name))){P.who='z';P.oth=c.name}}
- return{state:P.state,who:P.who,oth:P.oth,d:P.d,how:P.how,q:P.q,start:P.sp===1,single:srcs[P.src].n===1&&srcs[P.src].img}}
-const plainI=i=>({state:pages[i].state,who:pages[i].who,oth:pages[i].oth,d:pages[i].d,how:pages[i].how,q:pages[i].q});
+ return P.inf={state:P.state,who:P.who,oth:P.oth,d:P.d,foto:!!P.foto,how:P.how,q:P.q,start:P.sp===1,single:srcs[P.src].n===1&&srcs[P.src].img}}
+const plainI=i=>({state:pages[i].state,who:pages[i].who,oth:pages[i].oth,d:pages[i].d,foto:!!pages[i].foto,how:pages[i].how,q:pages[i].q});
 function propose(){const z=found.find(q=>Names.same(q.name,$('mn').value));if(z&&z.sex&&!sxHand)$('sx').value=z.sex==='F'?'f':'m';const g=Detect.group(pages.map(info));docs=g.docs.map(mk);out=new Set(g.out);sel.clear();dirty=false}
-const mk=d=>({id:++seq,pages:d.pages,type:d.type||'',auto:d.type||'',who:d.who||'',oth:d.oth||'',date:d.date||'',alt:d.dates||[],tests:d.tests||[],soft:new Set(d.soft||[]),maybe:d.maybe||[],dt:!!d.typeDoubt,dd:!!d.dateDoubt,ok:false,hand:{}});
+// El formulario de vitrificación es de una sola persona
+const soloK=l=>(l||[]).some(i=>pages[i].d.solo);
+// El formulario con la LOPD y los consentimientos son siempre de los dos (si hay pareja)
+const both=()=>$('pn').value.trim()&&$('mn').value.trim(),defWho=(ty,w,l)=>Detect.isK(ty)||(ty==='CONSENTIMIENTO'&&w!=='z')?both()&&!soloK(l)?'x':$('pn').value.trim()?'p':'m':w||'';
+const mk=d=>({foto:!!d.foto,id:++seq,pages:d.pages,type:d.type||'',auto:d.type||'',who:defWho(d.type,d.who,d.pages),oth:d.oth||'',date:d.date||'',alt:d.dates||[],tests:d.tests||[],soft:new Set(d.soft||[]),maybe:d.maybe||[],dt:!!d.typeDoubt,dd:!!d.dateDoubt,ok:false,hand:{}});
 // Vuelve a leer los datos de un documento cuando cambian sus páginas; respeta lo escrito a mano
-function redo(d){d.pages.sort((a,b)=>a-b);const g=Detect.group(d.pages.map(plainI)).docs,x=g.find(z=>z.type)||g[0];if(!x)return;const w=g.find(z=>z.who),best=g.filter(z=>z.date).sort((a,b)=>b.dq-a.dq)[0],h=d.hand;
- if(!h.type){d.type=x.type||'';d.auto=d.type;d.dt=x.typeDoubt}if(!h.who){d.who=w?w.who:'';d.oth=w&&w.oth||''}if(!h.date){d.date=best&&!Detect.ID.includes(d.type)?best.date:'';d.dd=!!(best&&best.dateDoubt)}
+function redo(d){d.pages.sort((a,b)=>a-b);const g=Detect.group(d.pages.map(plainI)).docs,x=g.find(z=>z.type)||g[0];if(!x){if(!d.hand.type&&d.pages.some(i=>pages[i].d.info)){d.type=d.auto='INFORMACIÓN';d.who=d.who||'p'}return}const w=g.find(z=>z.who),best=g.filter(z=>z.date).sort((a,b)=>b.dq-a.dq)[0],h=d.hand;
+ if(!h.type){const ks=new Set(d.pages.map(i=>pages[i].d.kit).filter(Boolean));d.type=x.kit&&ks.size?Detect.kitName(ks):x.type||'';d.auto=d.type;d.dt=x.typeDoubt;d.foto=!!x.foto}if(!h.who){d.who=defWho(d.type,w?w.who:'',d.pages);d.oth=w&&w.oth||''}if(!h.date){d.date=best&&!noDate(d)?best.date:'';d.dd=!!(best&&best.dateDoubt)}
  d.alt=[];d.tests=[];for(const z of g){for(const q of z.dates)if(!d.alt.some(w=>w.iso===q.iso))d.alt.push(q);for(const q of z.tests)if(!d.tests.includes(q))d.tests.push(q)}}
-const isID=d=>Detect.ID.includes(d.type);
+const isID=d=>Detect.ID.includes(d.type),isF=d=>d.type==='FOTO',noDate=d=>isID(d)||isF(d)||d.type==='INFORMACIÓN'||Detect.isK(d.type);
+const missK=l=>{const a=l.map(i=>pages[i].d);for(const d of a)if(d.kit)a.kitLast=d.kit;return Detect.kitMiss(a).map(([k,m,n])=>`${tn(k)} ${m.map(x=>x+'/'+n).join(', ')}`).join(' · ')};
 // t = imprescindible, q = falta un dato, k = comprobar
-function issues(d){const o=[];if(!d.type)o.push(['t',t.i_type]);if(d.ok)return o;if(!d.who)o.push(['q',t.i_who]);else if(d.who==='z'&&!d.hand.who)o.push(['q',f('i_oth',d.oth)]);if(!isID(d)&&d.type&&!d.date)o.push(['q',t.i_date]);
- if(d.dt)o.push(['k',t.i_typed]);if(!isID(d)&&d.type&&d.date&&d.dd)o.push(['k',t.i_dated]);const m=d.maybe.filter(i=>d.pages.includes(i)&&i!==d.pages[0]);if(m.length)o.push(['k',f('i_maybe',m.length,Match.ranges(m.map(i=>i+1)))]);return o}
+function issues(d){const o=[];if(!d.type)o.push(['t',t.i_type]);if(d.ok)return o;if(!d.who){if(!isF(d))o.push(['q',t.i_who])}else if(d.who==='z'&&!d.hand.who)o.push(['q',f('i_oth',d.oth)]);if(!noDate(d)&&d.type&&!d.date)o.push(['q',t.i_date]);
+ if(d.dt)o.push(['k',t.i_typed]);if(!noDate(d)&&d.type&&d.date&&d.dd)o.push(['k',t.i_dated]);if(d.foto&&isF(d)&&!d.hand.type&&!d.hand.who)o.push(['k',t.i_foto]);if(Detect.isK(d.type)){const q=missK(d.pages);if(q)o.push(['k',f('i_miss',q)])}const m=d.maybe.filter(i=>d.pages.includes(i)&&i!==d.pages[0]);if(m.length)o.push(['k',f('i_maybe',m.length,Match.ranges(m.map(i=>i+1)))]);return o}
 const pend=()=>docs.filter(d=>issues(d).length);
 const clean1=n=>nfc(n).replace(/[’']/g,' ').replace(/[^\p{L}\p{M}\d ._()+-]/gu,' ').replace(/\s+/g,' ').replace(/^[ .]+|[ .]+$/g,'')||'documento';
 const whoN=d=>d.who==='x'?nm('p')+' + '+nm('m'):d.who==='z'?d.oth:d.who?nm(d.who):'';
-const base=d=>[d.type?tn(d.type,FL):t.notype,whoN(d),isID(d)?'':d.date].filter(Boolean).join(' - ');
-function fnames(){const n={};return new Map(docs.map(d=>{const b=clean1(base(d)).slice(0,150),k=b.toLowerCase();n[k]=(n[k]||0)+1;return[d,b+(n[k]>1?` (${n[k]})`:'')+'.pdf']}))}
+const base=d=>[isID(d)?'ID':d.type?tn(d.type,FL):t.notype,whoN(d),noDate(d)?'':d.date].filter(Boolean).join(' - ');
+// «FOTO ELLA - Nombre 01»; sin persona, «FOTO 01»
+const fotoN=(w,o)=>{const q=FW[LG.indexOf(FL)],h=$('sx').value!=='f',n=w==='x'?nm('p')+' + '+nm('m'):w==='z'?o:w?nm(w):'';return clean1([tn('FOTO',FL)+(w==='p'?' '+q[0]:w==='m'?' '+q[h?1:2]:''),n].filter(Boolean).join(' - ')).slice(0,150)};
+const cnt2=(n,b)=>{const k='#'+b.toLowerCase();n[k]=(n[k]||0)+1;return`${b} ${String(n[k]).padStart(2,'0')}`};
+function fnames(){const n={};return new Map(docs.map(d=>{if(isF(d))return[d,cnt2(n,fotoN(d.who,d.oth))+'.pdf'];const b=clean1(base(d)).slice(0,150),k=b.toLowerCase();n[k]=(n[k]||0)+1;return[d,b+(n[k]>1?` (${n[k]})`:'')+'.pdf']}))}
 const folder=()=>clean1(CL[LG.indexOf(FL)]+' - '+($('pn').value.trim()?nm('p'):nm('m')));
 const es=s=>s?s.split('-').reverse().join('/'):'';
 const docOf=i=>docs.find(d=>d.pages.includes(i));
@@ -76,8 +84,8 @@ function tile(i,d){const P=pages[i],bx=el('div','th '+(d?hue(d)+(soft(d,i)?' sof
  if(d&&i!==d.pages[0])tp.append(icon('c',`${t.cut} (${N})`,()=>cutAt(i),'x'+i));
  tp.append(icon('r',`${t.rr}: ${N}`,()=>rotate(i,90),'t'+i),d?icon('x',`${t.excl}: ${N}`,()=>exclude([i]),'d'+i):icon('u',`${t.incl}: ${N}`,()=>include(i),'d'+i));
  const b=btn('mn','',()=>open(i),'g'+i),im=el('span','im');if(P.thumb){const g=el('img');g.src=P.thumb;g.alt='';im.append(g)}if(turn(P))im.append(el('span','bdg',t.badge));
- const cp=el('span','cap');cp.append(el('b','',N));const n=P.state==='blank'?t.blank:P.state!=='ok'&&!P.d.type?t.unread:d&&soft(d,i)?t.cont:'';if(n)cp.append(el('small','',n));if(srcs.length>1)cp.append(el('small','fn',srcs[P.src].name));b.append(im,cp);bx.append(tp,b);return bx}
-const set=(d,k,v)=>{dirty=true;d.hand[k]=1;d[k]=v;if(k==='type')d.dt=false;if(k==='date')d.dd=false};
+ const cp=el('span','cap');cp.append(el('b','',N));const n=P.state==='blank'?t.blank:P.d.info?t.infop:P.state!=='ok'&&!P.d.type?t.unread:d&&soft(d,i)?t.cont:'';if(n)cp.append(el('small','',n));if(srcs.length>1)cp.append(el('small','fn',srcs[P.src].name));b.append(im,cp);bx.append(tp,b);return bx}
+const set=(d,k,v)=>{dirty=true;d.hand[k]=1;d[k]=v;if(k==='type'){d.dt=false;if(!d.hand.who)d.who=defWho(v,d.who,d.pages)}if(k==='date')d.dd=false};
 const focusK=k=>{const e=[...document.querySelectorAll(`[data-k="${k}"]`)].pop();if(e){e.focus();try{e.showPicker&&e.type==='date'&&e.showPicker()}catch{}}};
 const opts=(s,a,v)=>{for(const[x,y]of a){const o=el('option','',y);o.value=x;s.append(o)}s.value=v};
 // Los tres campos (tipo, persona, fecha), iguales en la lista y en la vista ampliada
@@ -88,9 +96,9 @@ function fields(d,pre,pg){const w=el('div','df'),wrap=(lab,e,id,note)=>{const b=
  else{ty=el('select',d.type?'':'nd');const ts=[...new Set([...Detect.TYPES,...custom.map(z=>z.type),...docs.map(z=>z.type).filter(Boolean)])].map(z=>[z,tn(z)]).sort((a,b)=>a[1].localeCompare(b[1],L));opts(ty,[['',t.nd],...ts,['*',t.other]],d.type);ty.onchange=()=>{if(ty.value==='*'){d.free=true;draw();focusK(pre+'ty'+d.id)}else{set(d,'type',ty.value);draw()}}}
  w.append(wrap(t.type,ty,'ty',d.type&&!d.hand.type?ownNote(P=>P.d.type===d.type,P=>P.d.type===d.type):''));
  let wh;if(d.wf==='*')wh=text('',t.nameph,v=>{d.wf=0;if(v){d.oth=v;set(d,'who','z')}});else if(d.wf==='e')wh=text(nm(d.who),t.nameph,v=>{d.wf=0;if(v)disp[d.who]=v});
- else{const o=[['',t.nd],['p',nm('p')],['m',nm('m')],['x',t.bothp]];if(d.oth)o.push(['z',d.oth]);if(d.who==='p'||d.who==='m')o.push(['e',f('pedit',nm(d.who))]);o.push(['*',t.pother]);wh=el('select',d.who?'':'nd');opts(wh,o,d.who);wh.onchange=()=>{const v=wh.value;if(v==='e'||v==='*'){d.wf=v;draw();focusK(pre+'wh'+d.id)}else{set(d,'who',v);draw()}}}
+ else{const o=[['',isF(d)?t.nosp:t.nd],['p',nm('p')],['m',nm('m')],['x',t.bothp]];if(d.oth)o.push(['z',d.oth]);if(d.who==='p'||d.who==='m')o.push(['e',f('pedit',nm(d.who))]);o.push(['*',t.pother]);wh=el('select',d.who?'':'nd');opts(wh,o,d.who);wh.onchange=()=>{const v=wh.value;if(v==='e'||v==='*'){d.wf=v;draw();focusK(pre+'wh'+d.id)}else{set(d,'who',v);draw()}}}
  w.append(wrap(t.person,wh,'wh',d.who&&!d.hand.who?ownNote(P=>P.who,P=>P.who===d.who||P.who==='x'):''));
- if(!isID(d)){let da;if(!d.date&&!d.ed){da=btn('ndb',t.ndf,()=>{d.ed=1;draw();focusK(pre+'da'+d.id)})}else{da=el('input');da.type='date';da.value=d.date;da.onchange=()=>{set(d,'date',da.value);d.ed=0;setTimeout(draw,120)};da.onblur=()=>{if(d.ed&&!da.value){d.ed=0;setTimeout(draw,150)}}}
+ if(!noDate(d)){let da;if(!d.date&&!d.ed){da=btn('ndb',t.ndf,()=>{d.ed=1;draw();focusK(pre+'da'+d.id)})}else{da=el('input');da.type='date';da.value=d.date;da.onchange=()=>{set(d,'date',da.value);d.ed=0;setTimeout(draw,120)};da.onblur=()=>{if(d.ed&&!da.value){d.ed=0;setTimeout(draw,150)}}}
   const b=wrap(t.date,da,'da',d.date&&!d.hand.date?ownNote(P=>P.d.dates.some(z=>z.iso===d.date),P=>P.d.dates.some(z=>z.iso===d.date)):''),al=d.alt.filter(z=>z.iso!==d.date).slice(0,4);
   if(al.length){const r=el('div','alt');r.append(el('span','',t.also));for(const z of al)r.append(btn('chip',es(z.iso)+(t['k_'+z.k]?` (${t['k_'+z.k]})`:''),()=>{set(d,'date',z.iso);draw()}));b.append(r)}w.append(b)}
  return w}
@@ -126,7 +134,7 @@ async function analyze(){const me=++run;stage='busy';msg=null;skipped=skipped.fi
  if(run!==me)return;srcs=good;if(!srcs.length)return fail('none');pages=srcs.flatMap((s,k)=>Array.from({length:s.n},(_,j)=>({src:k,sp:j+1,rot:0,words:[],lines:[]})));pages.forEach((P,i)=>P.no=i+1);
  let next=0,done=0;const t0=Date.now(),lanes=Math.max(1,Math.min(4,Math.floor((navigator.hardwareConcurrency||2)/2)));
  const tick=()=>{const s=(Date.now()-t0)/1000,m=Math.round(s/done*(pages.length-done)/60);$('pb').style.width=100*done/pages.length+'%';$('pt').textContent=f('reading',done,pages.length)+(s>15&&done>1&&done<pages.length?' · '+(m<1?t.left0:f('left',m)):'')};$('pt').textContent=f('reading',0,pages.length);
- await Promise.all(Array.from({length:lanes},async(_,k)=>{while(next<pages.length&&run===me){const P=pages[next++];await readPage(P,async()=>{if(!pool)$('pt').textContent=t.prep;return(await getPool())[k]});if(run===me){P.names=Names.scan(P.lines||[]);done++;tick()}}}));
+ await Promise.all(Array.from({length:lanes},async(_,k)=>{while(next<pages.length&&run===me){const P=pages[next++];await readPage(P,async()=>{if(!pool)$('pt').textContent=t.prep;return(await getPool())[k]});if(run===me){P.names=Detect.page(P.lines||[]).info?[]:Names.scan(P.lines||[]);done++;tick()}}}));
  if(run!==me)return;who()}
 /* ---- ¿quiénes son? ---- */
 let guess={};
@@ -147,7 +155,7 @@ async function open(i){cur=i;const P=pages[i];if(!$('dlg').open)$('dlg').showMod
  const box=$('pg').clientWidth-32;c.style.width=Math.min(box,c.width,c.width/c.height*1500)+'px';sh.replaceChildren(c);const seen=new Set();
  for(const[k,h]of[['p',P.A],['m',P.B]])for(const s of h.strong)for(const j of s.ix){const w=P.words[j],id=k+Math.round(w.x*60)+'_'+Math.round(w.y*90);if(seen.has(id))continue;seen.add(id);let z=w;for(let q=0;q<(P.turn||0);q+=90)z={x:1-z.y-z.h,y:z.x,w:z.h,h:z.w};const e=el('i','hl '+k);e.style.cssText=`left:calc(${z.x*100}% - 4px);top:calc(${z.y*100}% - 4px);width:calc(${z.w*100}% + 8px);height:calc(${z.h*100}% + 8px)`;sh.append(e)}$('pg').scrollTop=0}
 function side(){if(mode==='p')return sideP();$('va').className='';const P=pages[cur],d=docOf(cur);$('vt').textContent=`${t.page} ${P.no} / ${pages.length}`;$('vd').textContent=srcs[P.src].path;const w=$('vf');w.replaceChildren(el('h3','',d?`${t.doc} ${docs.indexOf(d)+1} · ${pgl(d.pages)}`:t.excld));if(d){w.append(fields(d,'v',cur));for(const e of[warn(d,'v'),learnBox(d)])if(e)w.append(e);w.append(el('p','fnm',fnames().get(d)))}
- const y=[];if(P.state==='blank')y.push(t.blank);else{if(P.state!=='ok'&&!P.d.type)y.push(t.w_un);y.push(P.how==='ocr'?t.ocr:t.txt)}if(P.rot)y.push(t.rot);if(P.turn)y.push(t.turned);$('why').textContent=y.join(' ');
+ const y=[];if(P.state==='blank')y.push(t.blank);else{if(P.d.info)y.push(t.y_inf);if(P.state!=='ok'&&!P.d.type)y.push(t.w_un);y.push(P.how==='ocr'?t.ocr:t.txt)}if(P.rot)y.push(t.rot);if(P.turn)y.push(t.turned);$('why').textContent=y.join(' ');
  const a=[];if(d&&cur!==d.pages[0])a.push(btn('b',t.cut,()=>cutAt(cur),'v1'));if(d&&cur===d.pages[0]&&docs.indexOf(d)>0)a.push(btn('b',t.join,()=>join(d),'v2'));a.push(d?btn('b',t.excl,()=>exclude([cur]),'v3'):btn('b',t.incl,()=>include(cur),'v3'));$('va').replaceChildren(...a);
  const q=pend().filter(z=>z!==d);$('np').hidden=!q.length;$('prev').disabled=cur===0;$('next').disabled=cur===pages.length-1}
 $('np').onclick=()=>{if(mode==='p'){const q=pendP(),n=q.find(i=>i>cur)??q[0];if(n!==undefined)open(n);return}const d=docOf(cur),q=pend().filter(z=>z!==d),n=q.find(z=>z.pages[0]>cur)||q[0];if(n)open(n.pages[0])};
@@ -157,7 +165,9 @@ $('rev').onclick=()=>{if(mode==='p')return open(pendP()[0]);const d=pend()[0];if
 /* ---- salida ---- */
 let saving='',doneMsg=null;const canDir=!!window.showDirectoryPicker&&self===top;
 async function lib(s){if(s.lib===undefined||s.lib===null){try{s.lib=s.locked?false:await PDFLib.PDFDocument.load(s.img?s.bytes:await s.file.arrayBuffer())}catch{s.lib=false}}return s.lib}
-async function build(d){const D=PDFLib,o=await D.PDFDocument.create(),by=new Map();for(const i of d.pages){const P=pages[i];if(!by.has(P.src))by.set(P.src,[]);by.get(P.src).push(i)}const got=new Map();
+// En el PDF, el formulario va primero, después la LOPD y los fenotipos, cada parte por número de página
+function ordK(l){let k=0;return l.map((i,j)=>{const d=pages[i].d;if(d.kit)k=Detect.KIT.indexOf(d.kit)*1e6+(d.pn?d.pn.n*1e3:j);else k+=.01;return[k,i]}).sort((a,b)=>a[0]-b[0]).map(z=>z[1])}
+async function build(d0){const d={pages:d0.k==='k'||Detect.isK(d0.type)?ordK(d0.pages):d0.pages};const D=PDFLib,o=await D.PDFDocument.create(),by=new Map();for(const i of d.pages){const P=pages[i];if(!by.has(P.src))by.set(P.src,[]);by.get(P.src).push(i)}const got=new Map();
  for(const[k,l]of by){const s=await lib(srcs[k]);if(s){const c=await o.copyPages(s,l.map(i=>pages[i].sp-1));l.forEach((i,j)=>got.set(i,c[j]))}}
  for(const i of d.pages){const P=pages[i],r=turn(P);let g=got.get(i);if(g){if(r)g.setRotation(D.degrees((g.getRotation().angle+r)%360));o.addPage(g)}else{const pg=await getPg(P),c=await render(pg,2340,r),im=await o.embedJpg(new Uint8Array(await(await new Promise(k=>c.toBlob(k,'image/jpeg',.88))).arrayBuffer())),z=842/Math.max(c.width,c.height);g=o.addPage([c.width*z,c.height*z]);g.drawImage(im,{x:0,y:0,width:c.width*z,height:c.height*z})}}
  return o.save()}

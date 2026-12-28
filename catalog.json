@@ -155,11 +155,11 @@
         "it": "Classificatore di documenti"
       },
       "desc": {
-        "es": "Ordena una carpeta de PDF y fotos de dos formas: un PDF por persona, o cada documento separado con tipo, persona y fecha. Los documentos no salen del ordenador.",
-        "ca": "Ordena una carpeta de PDF i fotos de dues maneres: un PDF per persona, o cada document separat amb tipus, persona i data. Els documents no surten de l’ordinador.",
-        "en": "Sorts a folder of PDFs and photos in two ways: one PDF per person, or each document separated with type, person and date. The documents never leave the computer.",
-        "fr": "Classe un dossier de PDF et de photos de deux façons : un PDF par personne, ou chaque document séparé avec type, personne et date. Les documents ne quittent pas l’ordinateur.",
-        "it": "Ordina una cartella di PDF e foto in due modi: un PDF per persona, o ogni documento separato con tipo, persona e data. I documenti non escono dal computer."
+        "es": "Ordena una carpeta de PDF y fotos de dos formas: por persona, o por documento y persona, con tipo y fecha. Los documentos no salen del ordenador.",
+        "ca": "Ordena una carpeta de PDF i fotos de dues maneres: per persona, o per document i persona, amb tipus i data. Els documents no surten de l’ordinador.",
+        "en": "Sorts a folder of PDFs and photos in two ways: by person, or by document and person, with type and date. The documents never leave the computer.",
+        "fr": "Classe un dossier de PDF et de photos de deux façons : par personne, ou par document et personne, avec type et date. Les documents ne quittent pas l’ordinateur.",
+        "it": "Ordina una cartella di PDF e foto in due modi: per persona, o per documento e persona, con tipo e data. I documenti non escono dal computer."
       },
       "zone": "public",
       "visible": true,
