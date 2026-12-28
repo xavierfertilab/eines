@@ -481,7 +481,7 @@ function group(I){const docs=[],out=[];let D=null;
   if(go&&!seq&&x.how==='ocr'&&!ID.includes(D.type)&&!d.dates.length&&D.dates.length&&(d.titled||(!d.type&&x.q<.8)))D.maybe.push(i);
   if(go){D.pages.push(i);if(!info||!d.type)D.soft.push(i);take(D,i,x)}
   else{open(i,{type:d.type,typeDoubt:d.typeDoubt});take(D,i,x)}});
- for(const z of docs)if(!z.type&&!z.un&&z.pages.some(i=>I[i].d.weak))z.type='RESULTADOS';
+ for(const z of docs)if(!z.type&&(z.un?[z.pages[0]]:z.pages).some(i=>I[i].d.weak)){z.type='RESULTADOS';if(z.un&&z.pages.length===1){const x=I[z.pages[0]];z.un=false;z.who=x.who;for(const k of['date','dq','dateDoubt'])z[k]=x.d[k];z.dates=x.d.dates.slice()}}
  for(const z of docs)if(z.kit)z.pages.sort((a,b)=>a-b);docs.sort((a,b)=>a.pages[0]-b.pages[0]);return{docs,out}}
 return{page,group,plain,isK,KIT,kitName,kitMiss,TYPES:['FORM + LOPD + FENOTIPOS','FORM + LOPD',...KIT,'FOTO','ANALÍTICA','DNI','PASAPORTE',...Object.keys(T).filter(t=>t!=='ANALÍTICA')],ID,dates,F}})();
 if(typeof module!=='undefined')module.exports=Detect;
